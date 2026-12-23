@@ -1,0 +1,53 @@
+---
+import Page from '../../layouts/Page.astro';
+import Rule from '../../components/Rule.astro';
+import Clip from '../../components/Clip.astro';
+import { categories } from '../../categories';
+import { address, partsOf, projects } from '../../projects';
+
+const groups = categories.map((c) => ({ ...c, projects: projects.filter((p) => p.data.category === c.id) })).filter((g) => g.projects.length);
+---
+
+<Page title="المشاريع" description="البرامج التي أصلحنا فيها العربية، وما وراء كل منها.">
+  <header class="title" slot="cover">
+    <h1>المشاريع</h1>
+    <Rule />
+    <p>كل مشروع بدأ من مشكلة رأيناها بأعيننا.</p>
+  </header>
+
+  <div class="shelf">
+    {
+      groups.map((group) => (
+        <section>
+          <header>
+            <h2>{group.title}</h2>
+            <p>{group.line}</p>
+          </header>
+          {group.projects.map((p) => (
+            <article>
+              <div>
+                <h3><a href={address(p)}><bdi>{p.data.name}</bdi></a></h3>
+                <p class="problem">{p.data.problem}</p>
+                <p>{p.data.line}.</p>
+                {partsOf(p).length > 0 && (
+                  <p class="where">
+                    {partsOf(p).map((part) => <a href={address(part)}><bdi>{part.data.name}</bdi></a>)}
+                  </p>
+                )}
+              </div>
+              <Clip name={p.data.clip} alt={p.data.alt} to={address(p)} />
+            </article>
+          ))}
+        </section>
+      ))
+    }
+  </div>
+
+  <section class="call">
+    <div>
+      <h2>برنامج تستعمله ولم نصل إليه؟</h2>
+      <p>أخبرنا أي برنامج تنكسر فيه العربية عندك، وماذا كنت تفعل حين انكسرت.</p>
+    </div>
+    <p class="actions"><a class="button" href="/contribute/?kind=idea#form">اقترح برنامجا</a></p>
+  </section>
+</Page>

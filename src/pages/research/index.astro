@@ -1,0 +1,49 @@
+---
+import Page from '../../layouts/Page.astro';
+import Rule from '../../components/Rule.astro';
+import { studies, studyAddress } from '../../projects';
+
+const questions = [
+  { ask: 'كيف تظهر العربية في بقية الطرفيات؟', why: 'جربنا اثنتين فقط. الاختبارات جاهزة، وتشغيلها أمر واحد.', project: 'arabic-terminal-tests', kind: 'result' },
+  { ask: 'هل يمكن البحث بالجذر دون أن تغرق النتائج؟', why: 'أن يجد «كتاب» كلمة «كتب» و«مكتوب». يحتاج إلى معجم مفتوح وإلى طريقة لترتيب النتائج.', project: 'yusr', kind: 'idea' },
+  { ask: 'ماذا يخرج من ملفات PDF في القارئات الأخرى؟', why: 'أصلحنا محركا واحدا وجربناه مع قارئ واحد. وللخطأ نفسه أثر في محركين آخرين على الأقل.', project: 'poppler-arabic', kind: 'result' },
+  { ask: 'كيف ينبغي أن ترتب الجداول العربية في الطرفية؟', why: 'لا تجيب القواعد عن الأعمدة. اخترنا جوابا، ونريد أن نسمع غيره.', project: 'arabic-terminal-tests', kind: 'idea' },
+  { ask: 'ما الذي ينكسر في الفارسية والأردية ولا نراه؟', why: 'عندنا حالات اختبار لهما، لكن من يكتب بهما كل يوم يرى ما لا نرى.', project: '', kind: 'problem' },
+];
+---
+
+<Page title="الأبحاث" description="ما وجدناه حين بحثنا أين تنكسر العربية في البرامج ولماذا.">
+  <header class="title" slot="cover">
+    <h1>الأبحاث</h1>
+    <Rule />
+    <p>ما وجدناه حين سألنا: أين تنكسر العربية، ولماذا؟</p>
+  </header>
+
+  <div class="studies">
+    {
+      studies.map((s) => (
+        <article>
+          <h2><a href={studyAddress(s)}>{s.data.title}</a></h2>
+          <p>{s.data.line}</p>
+        </article>
+      ))
+    }
+  </div>
+
+  <section class="open" id="open">
+    <h2>أسئلة مفتوحة</h2>
+    <p>هذه أسئلة لا نملك جوابها بعد. إن عملت على واحد منها، أو عرفت من عمل عليه، فاكتب لنا.</p>
+    <dl>
+      {
+        questions.map((q) => (
+          <div>
+            <dt>{q.ask}</dt>
+            <dd>
+              {q.why} <a href={`/contribute/?${q.project ? `project=${q.project}&` : ''}kind=${q.kind}#form`} aria-label={`عندي شيء عن: ${q.ask}`}>عندي شيء عن هذا</a>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+</Page>

@@ -1,0 +1,148 @@
+---
+import { render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import Rule from '../../components/Rule.astro';
+import Clip from '../../components/Clip.astro';
+import { categories } from '../../categories';
+import { address, entries, partsOf, projects, root, studies, studyAddress, type Entry } from '../../projects';
+
+export function getStaticPaths() {
+  return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props as { entry: Entry };
+const project = projects.find((p) => root(p) === root(entry))!;
+const parts = partsOf(project);
+const category = categories.find((c) => c.id === project.data.category)!;
+const isPart = entry.data.kind === 'part';
+const title = isPart ? `${project.data.name}: ${entry.data.name}` : entry.data.name;
+const { Content, headings } = await render(entry);
+const sections = headings.filter((h) => h.depth === 2);
+const next = projects[(projects.indexOf(project) + 1) % projects.length];
+const related = studies.filter((s) => project.data.research.includes(s.id));
+const slug = project.data.repo.split('/').pop();
+---
+
+<Page title={title} description={entry.data.line}>
+  <header class="title" slot="cover">
+    <h1 class={/^[a-z]/i.test(project.data.name) ? 'latin' : undefined}><bdi>{project.data.name}</bdi></h1>
+    <Rule />
+    <p>{entry.data.line}</p>
+  </header>
+
+  <article class="project">
+
+    {
+      parts.length > 0 && (
+        <nav class="parts" aria-label={`أقسام ${project.data.name}`}>
+          {[project, ...parts].map((p) => (
+            <a href={address(p)} aria-current={p.id === entry.id ? 'page' : undefined}>
+              {p === project ? 'نظرة عامة' : p.data.name}
+            </a>
+          ))}
+        </nav>
+      )
+    }
+
+    <div class="body">
+      <aside>
+        <dl>
+          <div><dt>الباب</dt><dd>{category.title}</dd></div>
+          <div><dt>يعمل على</dt><dd>{project.data.works}</dd></div>
+          {project.data.basis && <div><dt>أصله</dt><dd><bdi>{project.data.basis}</bdi></dd></div>}
+          <div><dt>الرخصة</dt><dd><bdi>{project.data.license}</bdi></dd></div>
+        </dl>
+        <ul class="do">
+          <li><a href={project.data.repo}>الشفرة على <bdi>GitHub</bdi></a></li>
+          <li><a href={`/contribute/?project=${slug}&kind=problem#form`}>أبلغ عن مشكلة</a></li>
+        </ul>
+        {
+          sections.length > 2 && (
+            <nav class="contents" aria-label="في هذه الصفحة">
+              <h2>في هذه الصفحة</h2>
+              <ul>{sections.map((s) => <li><a href={`#${s.slug}`}>{s.text}</a></li>)}</ul>
+            </nav>
+          )
+        }
+      </aside>
+      <div class="prose">
+        {isPart && <h2 class="part"><bdi>{entry.data.name}</bdi></h2>}
+        {!isPart && <Clip name={project.data.clip} alt={project.data.alt} />}
+        <Content />
+        {
+          related.length > 0 && (
+            <div class="related">
+              <h2>اقرأ عن المشكلة</h2>
+              <ul>{related.map((s) => <li><a href={studyAddress(s)}>{s.data.title}</a></li>)}</ul>
+            </div>
+          )
+        }
+      </div>
+    </div>
+
+    <a class="next" href={address(next)}>
+      <span>المشروع التالي</span>
+      <bdi>{next.data.name}</bdi>
+    </a>
+  </article>
+</Page>
+
+<script>
+  const caption = (p: Element | null, word: string) => {
+    const em = p?.querySelector(':scope > em:only-child');
+    return em?.textContent?.startsWith(word) ? em.textContent : null;
+  };
+  for (const first of document.querySelectorAll<HTMLElement>('.prose p:has(> img)')) {
+    const said = first.nextElementSibling;
+    const second = said?.nextElementSibling ?? null;
+    const then = second?.nextElementSibling ?? null;
+    const before = first.querySelector('img')!;
+    const after = second?.querySelector<HTMLImageElement>(':scope > img');
+    const a = caption(said, 'قبل:');
+    const b = caption(then, 'بعد:');
+    if (!said || !second || !then || !after || !a || !b) continue;
+    if (before.getAttribute('width') !== after.getAttribute('width') || before.getAttribute('height') !== after.getAttribute('height')) continue;
+    const figure = document.createElement('figure');
+    figure.className = 'compare';
+    const stage = document.createElement('div');
+    stage.className = 'stage';
+    const range = document.createElement('input');
+    range.type = 'range';
+    range.dir = 'ltr';
+    range.value = '50';
+    range.setAttribute('aria-label', 'اسحب لتقارن بين قبل وبعد');
+    const move = () => stage.style.setProperty('--at', `${range.value}%`);
+    range.addEventListener('input', move);
+    move();
+    after.classList.add('after');
+    stage.append(before, after, range);
+    const words = document.createElement('figcaption');
+    for (const text of [a, b]) {
+      const span = document.createElement('span');
+      span.textContent = text;
+      words.append(span);
+    }
+    figure.append(stage, words);
+    first.before(figure);
+    for (const old of [first, said, second, then]) old.remove();
+  }
+
+  for (const pre of document.querySelectorAll<HTMLElement>('.prose pre')) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = 'نسخ';
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.textContent?.trimEnd() ?? '');
+        button.textContent = 'تم النسخ';
+      } catch {
+        button.textContent = 'تعذر النسخ';
+      }
+      setTimeout(() => (button.textContent = 'نسخ'), 1600);
+    });
+    const frame = document.createElement('div');
+    frame.className = 'code';
+    pre.replaceWith(frame);
+    frame.append(pre, button);
+  }
+</script>

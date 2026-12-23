@@ -1,0 +1,37 @@
+---
+const first = 'بالعربية';
+---
+
+<div class="demo">
+  <div class="ask">
+    <label for="word">اكتب اسمك</label>
+    <input id="word" type="text" value={first} maxlength="22" autocomplete="off" spellcheck="false" />
+  </div>
+  <div class="halves">
+  <figure class="bad">
+    <figcaption>في برنامج لا يعرف العربية</figcaption>
+    <p data-bad aria-hidden="true">{[...first].join('\u200c')}</p>
+  </figure>
+  <figure class="good">
+    <figcaption>كما ينبغي</figcaption>
+    <p data-good>{first}</p>
+  </figure>
+  </div>
+</div>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('#word')!;
+  const bad = document.querySelector<HTMLElement>('[data-bad]')!;
+  const good = document.querySelector<HTMLElement>('[data-good]')!;
+  const letters = new Intl.Segmenter('ar');
+  const show = () => {
+    const text = input.value.trim() || input.defaultValue;
+    good.textContent = text;
+    bad.textContent = [...letters.segment(text)].map((s) => s.segment).join('\u200c');
+    const size = Math.min(1, 9 / text.length);
+    good.style.setProperty('--fit', String(size));
+    bad.style.setProperty('--fit', String(size));
+  };
+  input.addEventListener('input', show);
+  show();
+</script>

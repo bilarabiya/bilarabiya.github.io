@@ -1,0 +1,130 @@
+---
+import '@fontsource/aref-ruqaa/arabic-400.css';
+import '@fontsource-variable/noto-naskh-arabic';
+import '../styles/main.css';
+import Logo from '../components/Logo.astro';
+import { address, projects, studies, studyAddress } from '../projects';
+
+interface Props {
+  title?: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const full = title ? `${title} | بالعربية` : 'بالعربية';
+const url = new URL(Astro.url.pathname, Astro.site);
+const links = [
+  { to: '/about/', text: 'الفكرة' },
+  { to: '/projects/', text: 'المشاريع' },
+  { to: '/research/', text: 'الأبحاث' },
+  { to: '/contribute/', text: 'شارك' },
+];
+const path = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#192426" />
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem('theme');
+        if (saved) document.documentElement.dataset.theme = saved;
+      } catch {}
+    </script>
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL('/card.png', Astro.site)} />
+    <meta property="og:locale" content="ar" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#content">إلى المحتوى</a>
+    <div class="cover">
+    <header class="top">
+      <a class="home" href="/" aria-label="بالعربية، الصفحة الأولى"><Logo /></a>
+      <div class="tools">
+      <button id="menu" type="button" popovertarget="links" aria-label="القائمة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="one" d="M4 8.500h16" /><path class="two" d="M4 15.500h16" /></svg>
+      </button>
+      <nav id="links" popover aria-label="التنقل">
+        <button class="close" type="button" popovertarget="links" popovertargetaction="hide" aria-label="أغلق القائمة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+        {links.map((l) => <a href={l.to} aria-current={path.startsWith(l.to) ? 'page' : undefined}>{l.text}</a>)}
+      </nav>
+      <button id="theme" type="button" aria-label="المظهر الداكن" title="فاتح أو داكن" aria-pressed="false">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500Z" /></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400" /></svg>
+      </button>
+      </div>
+    </header>
+    <slot name="cover" />
+    </div>
+    <main id="content">
+      <slot />
+    </main>
+    <footer>
+      <div class="map">
+        <div class="us">
+          <a class="home" href="/" aria-label="بالعربية، الصفحة الأولى"><Logo /></a>
+          <p>العربية تعمل على حاسوبك كما ينبغي. برامج حرة، شفرتها مفتوحة لمن أراد أن يقرأها أو يغيرها.</p>
+        </div>
+        <nav aria-label="المشاريع">
+          <h2>المشاريع</h2>
+          <ul>{projects.map((p) => <li><a href={address(p)}><bdi>{p.data.name}</bdi></a></li>)}</ul>
+        </nav>
+        <nav aria-label="الأبحاث">
+          <h2>الأبحاث</h2>
+          <ul>
+            {studies.map((s) => <li><a href={studyAddress(s)}>{s.data.title}</a></li>)}
+            <li><a href="/research/#open">أسئلة مفتوحة</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="شارك">
+          <h2>شارك</h2>
+          <ul>
+            <li><a href="/contribute/?kind=problem#form">أبلغ عن مشكلة</a></li>
+            <li><a href="/contribute/?kind=idea#form">اقترح</a></li>
+            <li><a href="/contribute/#code">ساهم في الشفرة</a></li>
+            <li><a href="https://github.com/bilarabiya"><bdi>GitHub</bdi></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="rights">
+        <p>© {new Date().getFullYear()} بالعربية</p>
+        <p>كل برنامج برخصته الحرة، وتجدها في صفحته.</p>
+      </div>
+    </footer>
+    <script>
+      const button = document.querySelector<HTMLButtonElement>('#theme')!;
+      const root = document.documentElement;
+      const system = matchMedia('(prefers-color-scheme: dark)');
+      const dark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : system.matches);
+      const show = () => {
+        button.setAttribute('aria-pressed', String(dark()));
+      };
+      button.addEventListener('click', () => {
+        const turn = () => {
+          root.dataset.theme = dark() ? 'light' : 'dark';
+          show();
+        };
+        try {
+          localStorage.setItem('theme', dark() ? 'light' : 'dark');
+        } catch {}
+        if (document.startViewTransition) document.startViewTransition(turn);
+        else turn();
+      });
+      system.addEventListener('change', show);
+      show();
+    </script>
+  </body>
+</html>

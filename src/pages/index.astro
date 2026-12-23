@@ -1,0 +1,83 @@
+---
+import Page from '../layouts/Page.astro';
+import Rule from '../components/Rule.astro';
+import Demo from '../components/Demo.astro';
+import Clip from '../components/Clip.astro';
+import { address, projects, studies, studyAddress } from '../projects';
+
+const troubles = [
+  { say: 'تراها مقطعة', wrong: [...'مكتبة'].join('\u200c'), right: 'مكتبة', cut: true, shown: 'على الشاشة', source: 'ما كتبته', text: 'حروف منفصلة تسير من اليسار إلى اليمين في الطرفيات وبرامج كثيرة.', to: '/research/terminal/' },
+  { say: 'تبحث عنها فلا تجدها', wrong: 'احمد', right: 'أَحْمَد', typed: true, shown: 'ما تبحث عنه', source: 'ما في النص', text: 'همزة أو تشكيل أو تاء مربوطة، فيقول لك البرنامج: لا نتائج.', to: '/research/search/' },
+  { say: 'تنسخها فتنعكس', wrong: 'خالل', right: 'خلال', shown: 'ما تلصقه', source: 'ما في الملف', text: 'تنقل جملة من ملف PDF فتلصق كلاما لم يكتبه أحد.', to: '/research/pdf/' },
+];
+---
+
+<Page description="برامج حرة وأبحاث تجعل العربية تعمل على حاسوبك كما ينبغي: متصلة ومرتبة، ويجدها البحث كيفما كتبت.">
+  <section class="hero" slot="cover">
+    <h1>بالعربية</h1>
+    <Rule />
+    <p>العربية تعمل على حاسوبك كما ينبغي</p>
+  </section>
+  <Demo />
+
+  <section class="band">
+    <div class="lead">
+      <h2>لغتك ليست حالة خاصة</h2>
+      <p>
+        العربية لغة مئات الملايين، وما زالت البرامج تعاملها كأنها طلب نادر. فيعتاد الناس أن يتركوا لغتهم حين يجلسون إلى الحاسوب، أو أن
+        يعتذروا عنها. نحن ندرس أين تنكسر العربية ولماذا، ثم نصلحها في الأدوات التي يستعملها الناس فعلا.
+      </p>
+      <p><a href="/about/">الفكرة التي نعمل بها</a></p>
+    </div>
+  </section>
+
+  <section class="troubles">
+    <h2>أين تنكسر؟</h2>
+    <ul>
+      {
+        troubles.map((t) => (
+          <li>
+            <div class="pair">
+              <p><small>{t.shown}</small><span class:list={[!t.typed && 'wrong', t.cut && 'cut']}>{t.wrong}</span></p>
+              <p><small>{t.source}</small><span>{t.right}</span></p>
+            </div>
+            <div>
+              <h3>{t.say}</h3>
+              <p>{t.text}</p>
+              <a href={t.to}>لماذا يحدث هذا؟</a>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="list">
+    <h2>ما بنيناه</h2>
+    <ul>
+      {
+        projects.map((p) => (
+          <li>
+            <Clip name={p.data.clip} alt={p.data.alt} to={address(p)} />
+            <a href={address(p)}>
+              <bdi class="name">{p.data.name}</bdi>
+              <span>{p.data.line}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="more"><a href="/projects/">المشاريع وما وراء كل منها</a></p>
+  </section>
+
+  <section class="call">
+    <div>
+      <h2>رأيت العربية تنكسر؟ أخبرنا</h2>
+      <p>لا تحتاج أن تكون مبرمجا. كلمة لم يجدها البحث، أو صورة لنص مقطع، قد تكون بداية إصلاح ينفع الجميع.</p>
+    </div>
+    <p class="actions">
+      <a class="button" href="/contribute/?kind=problem#form">أبلغ عن مشكلة</a>
+      <a href="/contribute/">طرق أخرى للمشاركة</a>
+    </p>
+  </section>
+</Page>

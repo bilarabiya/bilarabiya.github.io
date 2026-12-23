@@ -1,0 +1,166 @@
+---
+import Page from '../../layouts/Page.astro';
+import Rule from '../../components/Rule.astro';
+import { projects } from '../../projects';
+
+const options = projects.map((p) => ({ slug: p.data.repo.split('/').pop()!, name: p.data.name }));
+---
+
+<Page title="شارك" description="أبلغ عن مشكلة في العربية، أو اقترح، أو أرسل نتيجة تجربة، أو ساهم في الشفرة.">
+  <header class="title" slot="cover">
+    <h1>شارك</h1>
+    <Rule />
+    <p>هذا عمل لا يتم إلا بمن يستعمل العربية كل يوم.</p>
+  </header>
+
+  <section class="ways">
+    <h2>بماذا تشارك؟</h2>
+    <dl>
+      <div>
+        <dt>بما تراه</dt>
+        <dd>كلمة لم يجدها البحث، أو نص ظهر مقطعا، أو ملف نسخت منه فخرج معكوسا. اذكر البرنامج وما كنت تتوقعه، وهذا يكفي.</dd>
+      </div>
+      <div>
+        <dt>بتجربتك</dt>
+        <dd>شغل <a href="/projects/arabic-terminal-tests/">الاختبارات</a> في طرفيتك، أو جرب أحد المشاريع على نظام لم نجربه، وأرسل النتيجة ولو كان كل شيء سليما.</dd>
+      </div>
+      <div>
+        <dt>بعلمك باللغة</dt>
+        <dd>كلمة فصلنا منها حرفا أصليا، أو تعبير في هذا الموقع يمكن أن يكون أوضح، أو مصطلح عندك أحسن منه.</dd>
+      </div>
+      <div>
+        <dt>بالبحث</dt>
+        <dd>خذ سؤالا من <a href="/research/#open">الأسئلة المفتوحة</a>. وإن كتبت عن العربية في الحاسوب فدلنا على ما كتبت.</dd>
+      </div>
+      <div>
+        <dt>بالشفرة</dt>
+        <dd>أصلح حدا من الحدود المعروفة في صفحة أي مشروع. <a href="#code">كيف تبدأ</a>.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="send" id="form">
+    <h2>اكتب لنا</h2>
+    <p>يجهز هذا النموذج رسالتك ثم يفتحها في <bdi>GitHub</bdi> لتراجعها وترسلها بنفسك. تحتاج إلى حساب هناك، وستكون الرسالة منشورة، فلا تكتب فيها ما لا تريد أن يراه الناس.</p>
+    <noscript><p>يحتاج النموذج إلى JavaScript. يمكنك أن تكتب مباشرة في <a href="https://github.com/bilarabiya/.github/issues/new">صفحة الرسائل</a>.</p></noscript>
+    <form>
+      <fieldset>
+        <legend>ماذا عندك؟</legend>
+        <label><input type="radio" name="kind" value="problem" checked /> مشكلة</label>
+        <label><input type="radio" name="kind" value="idea" /> اقتراح</label>
+        <label><input type="radio" name="kind" value="result" /> نتيجة تجربة</label>
+      </fieldset>
+      <p>
+        <label for="project">عن ماذا؟</label>
+        <select id="project" name="project">
+          <option value="">شيء آخر، أو برنامج لم تصلوا إليه</option>
+          {options.map((o) => <option value={o.slug}>{o.name}</option>)}
+        </select>
+      </p>
+      <p>
+        <label for="subject">في جملة واحدة</label>
+        <input id="subject" name="subject" type="text" required maxlength="120" aria-describedby="subject-error" />
+        <span class="error" id="subject-error" hidden>اكتب جملة تصف رسالتك.</span>
+      </p>
+      <p>
+        <label for="details" data-details>ماذا حدث، وماذا كنت تتوقع؟</label>
+        <textarea id="details" name="details" rows="6" maxlength="3500"></textarea>
+      </p>
+      <p data-system>
+        <label for="system">نظامك وإصدار البرنامج، إن عرفته</label>
+        <input id="system" name="system" type="text" maxlength="160" />
+      </p>
+      <p class="actions">
+        <button class="button" type="submit">افتح الرسالة في <bdi>GitHub</bdi></button>
+        <button class="plain" type="button" data-copy>انسخ النص</button>
+        <span role="status"></span>
+      </p>
+    </form>
+  </section>
+
+  <section class="prose long code-help" id="code">
+    <h2>إلى الشفرة</h2>
+    <ol>
+      <li>اختر المشروع، واقرأ «حدود معروفة» في صفحته. هذه أقصر طريق إلى عمل نافع.</li>
+      <li>إن كان التغيير كبيرا فاكتب لنا قبل أن تبدأ، حتى لا يضيع تعبك.</li>
+      <li>أضف اختبارا يفشل قبل إصلاحك وينجح بعده. مثال واحد حقيقي خير من شرح طويل.</li>
+      <li>تأكد أن الإنجليزية بقيت كما كانت، وأن المفاتيح والعادات المألوفة لم تتغير.</li>
+      <li>أرسل طلب الدمج، بالعربية أو بالإنجليزية كما تحب.</li>
+    </ol>
+    <h2>ما الذي نقبله</h2>
+    <p>
+      كل ما يجعل العربية تعمل في برنامج يستعمله الناس، ما دام صغيرا يمكن فهمه، ومجربا، وصادقا في حدوده. وقد نعتذر عن تغيير جيد إن كان يغير
+      ما اعتاده الناس، وسنقول لك السبب.
+    </p>
+  </section>
+</Page>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.send form')!;
+  const field = <T extends HTMLElement>(name: string) => form.elements.namedItem(name) as unknown as T & { value: string };
+  const kinds: Record<string, { name: string; ask: string }> = {
+    problem: { name: 'مشكلة', ask: 'ماذا حدث، وماذا كنت تتوقع؟' },
+    idea: { name: 'اقتراح', ask: 'ما الذي تقترحه، ومن ينتفع به؟' },
+    result: { name: 'نتيجة تجربة', ask: 'ماذا جربت، وماذا رأيت؟' },
+  };
+  const kind = () => field('kind').value || 'problem';
+  const status = form.querySelector<HTMLElement>('[role=status]')!;
+  const error = form.querySelector<HTMLElement>('#subject-error')!;
+  const ask = form.querySelector<HTMLElement>('[data-details]')!;
+  const system = form.querySelector<HTMLElement>('[data-system]')!;
+
+  const query = new URLSearchParams(location.search);
+  const wanted = query.get('kind') ?? '';
+  if (wanted in kinds) field('kind').value = wanted;
+  const about = query.get('project') ?? '';
+  if ([...field<HTMLSelectElement>('project').options].some((o) => o.value === about)) field('project').value = about;
+
+  const update = () => {
+    ask.textContent = kinds[kind()].ask;
+    system.hidden = kind() === 'idea';
+  };
+  form.addEventListener('change', update);
+  update();
+
+  const complete = () => {
+    const empty = !field('subject').value.trim();
+    error.hidden = !empty;
+    field('subject').setAttribute('aria-invalid', String(empty));
+    if (empty) field('subject').focus();
+    return !empty;
+  };
+  field('subject').addEventListener('input', () => {
+    if (!error.hidden) complete();
+  });
+
+  const letter = () => {
+    const parts = [`## ${kinds[kind()].ask}`, field('details').value.trim() || field('subject').value.trim()];
+    if (kind() !== 'idea' && field('system').value.trim()) parts.push('## النظام والإصدار', field('system').value.trim());
+    return { title: `${kinds[kind()].name}: ${field('subject').value.trim()}`, body: parts.join('\n\n') };
+  };
+
+  form.noValidate = true;
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!complete()) return;
+    const url = new URL(`https://github.com/bilarabiya/${field('project').value || '.github'}/issues/new`);
+    const { title, body } = letter();
+    url.searchParams.set('title', title);
+    url.searchParams.set('body', body);
+    if (url.href.length > 7500) {
+      status.textContent = 'النص طويل على الرابط. انسخه والصقه في الصفحة التي ستفتح.';
+      url.searchParams.delete('body');
+    }
+    window.open(url, '_blank', 'noopener');
+  });
+  form.querySelector('[data-copy]')!.addEventListener('click', async () => {
+    if (!complete()) return;
+    const { title, body } = letter();
+    try {
+      await navigator.clipboard.writeText(`${title}\n\n${body}`);
+      status.textContent = 'تم النسخ';
+    } catch {
+      status.textContent = 'تعذر النسخ';
+    }
+  });
+</script>

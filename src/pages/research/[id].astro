@@ -1,0 +1,40 @@
+---
+import { render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import Rule from '../../components/Rule.astro';
+import { address, projects, root, studies, studyAddress, type Study } from '../../projects';
+
+export function getStaticPaths() {
+  return studies.map((study) => ({ params: { id: study.id }, props: { study } }));
+}
+
+const { study } = Astro.props as { study: Study };
+const { Content } = await render(study);
+const made = projects.filter((p) => study.data.projects.includes(root(p)));
+const next = studies[(studies.indexOf(study) + 1) % studies.length];
+const date = new Intl.DateTimeFormat('ar-u-nu-latn', { dateStyle: 'long', timeZone: 'UTC' }).format(study.data.date);
+---
+
+<Page title={study.data.title} description={study.data.line}>
+  <header class="title" slot="cover">
+    <h1>{study.data.title}</h1>
+    <Rule />
+    <p>{study.data.line}</p>
+    <time datetime={study.data.date.toISOString().slice(0, 10)}>{date}</time>
+  </header>
+
+  <article class="study">
+    <div class="prose long">
+      <Content />
+      <div class="related">
+        <h2>ما خرج من هذا البحث</h2>
+        <ul>{made.map((p) => <li><a href={address(p)}><bdi>{p.data.name}</bdi></a>: {p.data.line}</li>)}</ul>
+        <p>وجدت خطأ أو نقصا في هذا المقال؟ <a href="/contribute/?kind=problem#form">أخبرنا</a>.</p>
+      </div>
+    </div>
+    <a class="next" href={studyAddress(next)}>
+      <span>البحث التالي</span>
+      <bdi>{next.data.title}</bdi>
+    </a>
+  </article>
+</Page>

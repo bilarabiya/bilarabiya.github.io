@@ -1,0 +1,16 @@
+{
+  "name": "bilarabiya-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node tests/links.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-naskh-arabic": "^5.3.1",
+    "@fontsource/aref-ruqaa": "^5.3.1",
+    "astro": "^7.5.3"
+  }
+}

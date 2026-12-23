@@ -1,0 +1,52 @@
+---
+interface Props {
+  name: string;
+  alt: string;
+  to?: string;
+}
+const { name, alt, to } = Astro.props;
+const Frame = to ? 'a' : 'div';
+---
+
+<div class="clip">
+  <Frame href={to} tabindex={to ? -1 : undefined} aria-hidden={to ? 'true' : undefined}>
+    <video src={`/clips/${name}.mp4`} poster={`/clips/${name}.webp`} width="1000" height="560" muted loop playsinline preload="none" aria-label={alt}></video>
+  </Frame>
+  <button type="button" aria-label="شغل العرض أو أوقفه" hidden>
+    <svg class="stop" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z" /></svg>
+    <svg class="play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+  </button>
+</div>
+
+<script>
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const held = new WeakSet<Element>();
+  const eye = new IntersectionObserver(
+    (seen) => {
+      for (const { target, isIntersecting } of seen) {
+        const video = target as HTMLVideoElement;
+        if (!isIntersecting) video.pause();
+        else if (!held.has(video)) video.play().catch(() => {});
+      }
+    },
+    { threshold: 0.5 },
+  );
+  for (const box of document.querySelectorAll<HTMLElement>('.clip')) {
+    const video = box.querySelector('video')!;
+    const button = box.querySelector('button')!;
+    video.muted = true;
+    if (calm) held.add(video);
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      if (video.paused) {
+        held.delete(video);
+        video.play().catch(() => {});
+      } else {
+        held.add(video);
+        video.pause();
+      }
+    });
+    for (const change of ['play', 'pause']) video.addEventListener(change, () => box.classList.toggle('playing', !video.paused));
+    eye.observe(video);
+  }
+</script>
