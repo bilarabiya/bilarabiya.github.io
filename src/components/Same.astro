@@ -1,26 +1,39 @@
 ---
-import { topic, levels } from '../reference/topics';
+import { langOf, levels, topic } from '../reference/topics';
 
-const rules = Object.fromEntries(topic.rules.map((r) => [r.name, { title: r.title.ar, level: r.level }]));
-const names = Object.fromEntries(levels.map((l) => [l.id, l.name]));
+const lang = langOf(Astro.url.pathname);
+const rules = Object.fromEntries(topic.rules.map((r) => [r.name, { title: r.title[lang], level: r.level }]));
+const names = Object.fromEntries(levels.map((l) => [l.id, l.name[lang]]));
+const say = {
+  ar: {
+    one: 'كلمة البحث', two: 'الكلمة في النص', script: 'تحتاج هذه التجربة إلى JavaScript. القواعد كلها مكتوبة أسفلها.',
+    empty: 'اكتب كلمتين لتقارن بينهما.', part: 'الأولى جزء من الثانية، فيجدها البحث داخل الكلمات.', no: 'كلمتان مختلفتان، ولا ينبغي أن يخلط البحث بينهما.',
+    yes: 'كلمة واحدة، وينبغي أن يجدها البحث.', exact: 'هما متطابقتان حرفا حرفا.',
+  },
+  en: {
+    one: 'Search for', two: 'Word in the text', script: 'This needs JavaScript. All the rules are written below it.',
+    empty: 'Type two words to compare them.', part: 'The first is part of the second, so a search inside words finds it.', no: 'Two different words. A search should not mix them up.',
+    yes: 'The same word. A search should find it.', exact: 'They are identical, letter for letter.',
+  },
+}[lang];
 ---
 
-<div class="same" data-rules={JSON.stringify(rules)} data-levels={JSON.stringify(names)}>
+<div class="same" data-rules={JSON.stringify(rules)} data-levels={JSON.stringify(names)} data-say={JSON.stringify(say)}>
   <div class="words">
     <p>
-      <label for="one">كلمة البحث</label>
-      <input id="one" type="text" value="احمد" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" />
+      <label for="one">{say.one}</label>
+      <input id="one" type="text" lang="ar" dir="rtl" value="احمد" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" />
     </p>
     <p>
-      <label for="two">الكلمة في النص</label>
-      <input id="two" type="text" value="أَحْمَد" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" />
+      <label for="two">{say.two}</label>
+      <input id="two" type="text" lang="ar" dir="rtl" value="أَحْمَد" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" />
     </p>
   </div>
   <div class="answer" aria-live="polite">
     <p data-verdict></p>
     <ul data-why></ul>
   </div>
-  <noscript><p>تحتاج هذه التجربة إلى JavaScript. القواعد كلها مكتوبة أسفلها.</p></noscript>
+  <noscript><p>{say.script}</p></noscript>
 </div>
 
 <script>
@@ -29,6 +42,7 @@ const names = Object.fromEntries(levels.map((l) => [l.id, l.name]));
   const place = document.querySelector<HTMLElement>('.same')!;
   const rules: Record<string, { title: string; level: string }> = JSON.parse(place.dataset.rules!);
   const levels: Record<string, string> = JSON.parse(place.dataset.levels!);
+  const say: Record<string, string> = JSON.parse(place.dataset.say!);
   const [one, two] = place.querySelectorAll('input');
   const verdict = place.querySelector<HTMLElement>('[data-verdict]')!;
   const why = place.querySelector<HTMLElement>('[data-why]')!;
@@ -38,14 +52,14 @@ const names = Object.fromEntries(levels.map((l) => [l.id, l.name]));
     place.classList.toggle('no', !equal && !empty && !part);
     why.replaceChildren();
     if (empty) {
-      verdict.textContent = 'اكتب كلمتين لتقارن بينهما.';
+      verdict.textContent = say.empty;
       return;
     }
     if (!equal) {
-      verdict.textContent = part ? 'الأولى جزء من الثانية، فيجدها البحث داخل الكلمات.' : 'كلمتان مختلفتان، ولا ينبغي أن يخلط البحث بينهما.';
+      verdict.textContent = part ? say.part : say.no;
       return;
     }
-    verdict.textContent = names.length ? 'كلمة واحدة، وينبغي أن يجدها البحث.' : 'هما متطابقتان حرفا حرفا.';
+    verdict.textContent = names.length ? say.yes : say.exact;
     for (const name of names) {
       const item = document.createElement('li');
       const link = document.createElement('a');

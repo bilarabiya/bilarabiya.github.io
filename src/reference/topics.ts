@@ -3,10 +3,15 @@ import search from './search/rules.json';
 export const repo = 'https://github.com/bilarabiya/arabic-reference';
 export const topic = search;
 
+export type Lang = 'ar' | 'en';
+export type Both = Record<Lang, string>;
+export const langOf = (path: string): Lang => (path.startsWith('/en/') ? 'en' : 'ar');
+export const home = (lang: Lang) => (lang === 'en' ? '/en/reference/search/' : '/reference/search/');
+
 export const levels = [
-  { id: 'basic', name: 'أساسي', line: 'مخالفته خلل في البرنامج.' },
-  { id: 'forgiving', name: 'متسامح', line: 'حروف يكتبها الناس بعضها مكان بعض، وتساوي بينها بيانات يونيكود.' },
-  { id: 'choice', name: 'اختيار', line: 'توصيتنا حيث لا يحسم مصدر رسمي. من خالفها لم يخطئ.' },
+  { id: 'basic', name: { ar: 'أساسي', en: 'Basic' }, line: { ar: 'مخالفته خلل في البرنامج.', en: 'Breaking one is a bug in the program.' } },
+  { id: 'forgiving', name: { ar: 'متسامح', en: 'Forgiving' }, line: { ar: 'حروف يكتبها الناس بعضها مكان بعض، وتساوي بينها بيانات يونيكود.', en: "Letters people write in place of each other, and Unicode's search data treats as equal." } },
+  { id: 'choice', name: { ar: 'اختيار', en: 'Choice' }, line: { ar: 'توصيتنا حيث لا يحسم مصدر رسمي. من خالفها لم يخطئ.', en: 'Our recommendation where no official source decides. Doing otherwise is not a mistake.' } },
 ] as const;
 
 export const later = [
@@ -22,38 +27,58 @@ export interface Law {
   name: string;
   level: (typeof levels)[number]['id'];
   group: string;
-  title: { ar: string; en: string };
+  title: Both;
   short?: string;
-  rule: string;
-  why: string;
+  rule: Both;
+  why: Both;
   examples: { query: string; text: string; match: boolean }[];
   sources: string[];
   check: string;
 }
 export const laws = topic.rules as Law[];
 export const groups = [
-  { id: 'letters', title: 'قواعد الحروف' },
-  { id: 'behaviour', title: 'قواعد السلوك' },
+  { id: 'letters', title: { ar: 'قواعد الحروف', en: 'Letters' } },
+  { id: 'behaviour', title: { ar: 'قواعد السلوك', en: 'Behaviour' } },
 ].map((g) => ({ ...g, laws: laws.filter((r) => r.group === g.id) }));
 
 export const levelOf = (law: Law) => levels.find((l) => l.id === law.level)!;
 
+export const sources = topic.sources as Record<string, { title: Both; url: string }>;
+
 export const parts = [
-  { to: '/reference/search/', text: 'القواعد' },
-  { to: '/reference/search/use/', text: 'طبقها في برنامجك' },
-  { to: '/reference/search/results/', text: 'نتائج البرامج' },
+  { to: '', text: { ar: 'القواعد', en: 'Rules' } },
+  { to: 'use/', text: { ar: 'طبقها في برنامجك', en: 'Use them' } },
+  { to: 'results/', text: { ar: 'نتائج البرامج', en: 'Results' } },
 ];
 
-export const names: Record<string, string> = {
-  '\u200c': 'فاصل خفي', '\u200d': 'واصل خفي', '\u200e': 'اتجاه لليسار', '\u200f': 'اتجاه لليمين', 'ـ': 'تطويل', ' ': 'مسافة',
-  '\u064b': 'فتحتان', '\u064c': 'ضمتان', '\u064d': 'كسرتان', '\u064e': 'فتحة', '\u064f': 'ضمة', '\u0650': 'كسرة', '\u0651': 'شدة', '\u0652': 'سكون',
-  '\u0653': 'مدة', '\u0654': 'همزة فوق', '\u0655': 'همزة تحت', '\u0670': 'ألف صغيرة',
+export const names: Record<string, Both> = {
+  '\u200c': { ar: 'فاصل خفي', en: 'non joiner' },
+  '\u200d': { ar: 'واصل خفي', en: 'joiner' },
+  '\u200e': { ar: 'اتجاه لليسار', en: 'left to right' },
+  '\u200f': { ar: 'اتجاه لليمين', en: 'right to left' },
+  'ـ': { ar: 'تطويل', en: 'tatweel' },
+  ' ': { ar: 'مسافة', en: 'space' },
+  '\u064b': { ar: 'فتحتان', en: 'fathatan' },
+  '\u064c': { ar: 'ضمتان', en: 'dammatan' },
+  '\u064d': { ar: 'كسرتان', en: 'kasratan' },
+  '\u064e': { ar: 'فتحة', en: 'fatha' },
+  '\u064f': { ar: 'ضمة', en: 'damma' },
+  '\u0650': { ar: 'كسرة', en: 'kasra' },
+  '\u0651': { ar: 'شدة', en: 'shadda' },
+  '\u0652': { ar: 'سكون', en: 'sukun' },
+  '\u0653': { ar: 'مدة', en: 'madda' },
+  '\u0654': { ar: 'همزة فوق', en: 'hamza above' },
+  '\u0655': { ar: 'همزة تحت', en: 'hamza below' },
+  '\u0670': { ar: 'ألف صغيرة', en: 'small alef' },
 };
 
-export const unseen = (text: string) => {
+export const unseen = (text: string, lang: Lang) => {
+  const old = { ar: 'أشكال قديمة', en: 'old shapes' };
+  const other = { ar: 'حرف خفي', en: 'invisible character' };
   const found = [...text].flatMap((char) => {
-    if (/[\uFB50-\uFDFF\uFE70-\uFEFC]/.test(char)) return ['أشكال قديمة'];
-    return /[\p{Cf}\u0653-\u0655]/u.test(char) ? [names[char] ?? `حرف خفي ${char.codePointAt(0)!.toString(16).toUpperCase().padStart(4, '0')}`] : [];
+    if (/[\uFB50-\uFDFF\uFE70-\uFEFC]/.test(char)) return [old[lang]];
+    if (!/[\p{Cf}\u0653-\u0655]/u.test(char)) return [];
+    return [names[char]?.[lang] ?? `${other[lang]} ${char.codePointAt(0)!.toString(16).toUpperCase().padStart(4, '0')}`];
   });
-  return [...new Set(found)].join('، ');
+  return [...new Set(found)].join({ ar: '، ', en: ', ' }[lang]);
 };

@@ -1,15 +1,24 @@
 ---
 import Letters from './Letters.astro';
-import { levelOf, topic, unseen, type Law } from '../reference/topics';
+import Say from './Say.astro';
+import { langOf, levelOf, sources, unseen, type Both, type Law } from '../reference/topics';
 
 interface Case { rule: string; modes: string[]; query: string; text: string; matches: [number, number][] }
 interface Props { law: Law; cases: Case[] }
 const { law, cases } = Astro.props;
+const lang = langOf(Astro.url.pathname);
 const level = levelOf(law);
-const sources = topic.sources as Record<string, { title: string; url: string }>;
-const modes: Record<string, string> = { forgiving: 'المتسامح', strict: 'الدقيق', words: 'الكلمة الكاملة' };
+const modes: Record<string, Both> = {
+  forgiving: { ar: 'المتسامح', en: 'forgiving' },
+  strict: { ar: 'الدقيق', en: 'strict' },
+  words: { ar: 'الكلمة الكاملة', en: 'whole words' },
+};
+const say = {
+  ar: { copy: 'انسخ الرابط', of: 'انسخ رابط القاعدة: ', yes: 'تجد', no: 'لا تجد', letters: 'الحروف', why: 'لماذا؟', source: 'المصدر', test: 'الاختبار', look: 'تفحص بالنظر، ولا حالات لها.', none: 'لا تجد في: ', both: 'في الوضعين', has: 'فيه: ' },
+  en: { copy: 'Copy link', of: 'Copy the link to: ', yes: 'finds', no: 'does not find', letters: 'Letters', why: 'Why?', source: 'Source', test: 'Tests', look: 'Checked by looking, so it has no cases.', none: 'No match in: ', both: 'both modes', has: 'Contains: ' },
+}[lang];
 const n = cases.length;
-const total = n === 1 ? 'حالة واحدة' : n === 2 ? 'حالتان' : n <= 10 ? `${n} حالات` : `${n} حالة`;
+const total = lang === 'en' ? `${n} case${n === 1 ? '' : 's'}` : n === 1 ? 'حالة واحدة' : n === 2 ? 'حالتان' : n <= 10 ? `${n} حالات` : `${n} حالة`;
 
 const pieces = ({ text, matches }: Case) => {
   const letters = [...text];
@@ -25,11 +34,11 @@ const pieces = ({ text, matches }: Case) => {
 
 <section class="law" id={law.name} data-level={law.level}>
   <header>
-    <h3>{law.title.ar}</h3>
-    <span class="level" data-level={level.id}>{level.name}</span>
-    <button type="button" class="link" data-link={law.name} aria-label={`انسخ رابط القاعدة: ${law.title.ar}`}><bdi>{law.name}</bdi><span aria-live="polite">انسخ الرابط</span></button>
+    <h3>{law.title[lang]}</h3>
+    <span class="level" data-level={level.id}>{level.name[lang]}</span>
+    <button type="button" class="link" data-link={law.name} aria-label={say.of + law.title[lang]}><bdi>{law.name}</bdi><span aria-live="polite">{say.copy}</span></button>
   </header>
-  <p class="says">{law.rule}</p>
+  <p class="says"><Say text={law.rule[lang]} /></p>
   {
     law.examples.length > 0 && (
       <ul class="examples">
@@ -38,9 +47,9 @@ const pieces = ({ text, matches }: Case) => {
             <details>
               <summary>
                 <bdi>{e.query}</bdi>
-                <span class={e.match ? 'yes' : 'no'}>{e.match ? 'تجد' : 'لا تجد'}</span>
+                <span class={e.match ? 'yes' : 'no'}>{e.match ? say.yes : say.no}</span>
                 <bdi>{e.text}</bdi>
-                <span class="open-letters">الحروف</span>
+                <span class="open-letters">{say.letters}</span>
               </summary>
               <Letters text={e.query} />
               <Letters text={e.text} />
@@ -50,22 +59,22 @@ const pieces = ({ text, matches }: Case) => {
       </ul>
     )
   }
-  <p class="why"><b>لماذا؟</b> {law.why}</p>
+  <p class="why"><b>{say.why}</b> <Say text={law.why[lang]} /></p>
   <dl class="facts">
-    <div><dt>المصدر</dt><dd>{law.sources.map((s) => <a href={sources[s].url}><bdi>{sources[s].title}</bdi></a>)}</dd></div>
+    <div><dt>{say.source}</dt><dd>{law.sources.map((s) => <a href={sources[s].url}><bdi>{sources[s].title[lang]}</bdi></a>)}</dd></div>
     <div>
-      <dt>الاختبار</dt>
+      <dt>{say.test}</dt>
       <dd>
-        {n === 0 ? 'تفحص بالنظر، ولا حالات لها.' : (
+        {n === 0 ? say.look : (
           <details class="cases">
             <summary>{total}</summary>
             <ul>
               {cases.map((c) => (
                 <li>
                   <bdi>{c.query}</bdi>
-                  <p>{c.matches.length === 0 && <span class="no">لا تجد في: </span>}<bdi>{pieces(c).map((p) => (p.found ? <mark>{p.text}</mark> : p.text))}</bdi></p>
-                  <small>{c.modes.length === 2 ? 'في الوضعين' : modes[c.modes[0]]}</small>
-                  {unseen(c.query + c.text) && <em>فيه: {unseen(c.query + c.text)}</em>}
+                  <p>{c.matches.length === 0 && <span class="no">{say.none}</span>}<bdi>{pieces(c).map((p) => (p.found ? <mark>{p.text}</mark> : p.text))}</bdi></p>
+                  <small>{c.modes.length === 2 ? say.both : modes[c.modes[0]][lang]}</small>
+                  {unseen(c.query + c.text, lang) && <em>{say.has}{unseen(c.query + c.text, lang)}</em>}
                 </li>
               ))}
             </ul>

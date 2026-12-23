@@ -1,0 +1,69 @@
+---
+import Topic from './Topic.astro';
+import { home, langOf, laws, levels, repo } from '../reference/topics';
+import results from '../reference/search/results.json';
+
+const lang = langOf(Astro.url.pathname);
+const said: Record<string, string> = { ar: { passed: 'نعم', partly: 'بعضها', failed: 'لا' }, en: { passed: 'yes', partly: 'some', failed: 'no' } }[lang];
+const say = {
+  ar: { title: 'نتائج البرامج في البحث', description: 'ما وجدناه حين جربنا قواعد البحث العربي على ICU و Chromium و SQLite و ripgrep ويسر.', line: 'ما يلقاه من يبحث بالعربية في برامج يستعملها الناس.', table: 'جدول النتائج', rule: 'القاعدة', untested: 'لم تجرب' },
+  en: { title: 'Arabic search results by program', description: 'What we found when we ran the Arabic search rules on ICU, Chromium, SQLite, ripgrep and yusr.', line: 'What people searching in Arabic meet in programs they use.', table: 'Table of results', rule: 'Rule', untested: 'not tested' },
+}[lang];
+const outcome = (p: (typeof results)[number], name: string) => (p.rules as Record<string, string>)[name];
+const date = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(results[0].date));
+---
+
+<Topic title={say.title} description={say.description} line={say.line}>
+  <div class="outcomes prose">
+    <p>{lang === 'ar' ? `جربنا الحالات في ${date}. «نعم» تعني أن حالات القاعدة كلها نجحت، والنقطة تعني أن البرنامج لا يقدم هذا الوضع أو أن وصلتنا لا تجربه.` : `We ran the cases on ${date}. “Yes” means every case of the rule passed. A dot means the program does not have that mode, or our adapter does not test it.`}</p>
+    <div class="grid" role="region" aria-label={say.table} tabindex="0">
+      <table>
+        <thead>
+          <tr><th scope="col">{say.rule}</th>{results.map((p) => <th scope="col"><bdi>{p.program}</bdi><small><bdi>{p.version.split('.').slice(0, 2).join('.')}</bdi></small></th>)}</tr>
+        </thead>
+        {
+          levels.map((l) => (
+            <tbody>
+              <tr class="of"><th scope="rowgroup" colspan={results.length + 1}><span class="level" data-level={l.id}>{l.name[lang]}</span></th></tr>
+              {laws.filter((r) => r.level === l.id && results.some((p) => outcome(p, r.name))).map((r) => (
+                <tr>
+                  <th scope="row"><a href={`${home(lang)}#${r.name}`}>{r.title[lang]}</a></th>
+                  {results.map((p) => {
+                    const o = outcome(p, r.name);
+                    return <td class={o}>{o ? said[o] : <span aria-label={say.untested}>·</span>}</td>;
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          ))
+        }
+      </table>
+    </div>
+
+    {lang === 'ar' ? <>
+    <h2>كيف نقرأ الجدول</h2>
+    <ul>
+      <li>البرنامج الذي يخالف قاعدة اختيار ليس مخطئا، فهي توصيتنا.</li>
+      <li>الذي لا يجد شيئا ينجح بطبعه في القواعد التي تمنع المساواة، مثل «للتسامح حد»، فاقرأ «نعم» فيها مع بقية السطور.</li>
+      <li><bdi>SQLite</bdi> و <bdi>ripgrep</bdi> لا يزعمان دعم هذه القواعد، وهما من أنفع البرامج. أردنا أن نعرف ما يلقاه من يبحث بالعربية فيهما.</li>
+    </ul>
+    <h2>كيف جربنا كل برنامج</h2>
+    <dl class="topics">
+      {results.map((p) => <div><dt><bdi>{p.program}</bdi></dt><dd>{p.about.ar}. الإصدار <bdi>{p.version}</bdi>.{p.whole && ' لا يبحث إلا عن كلمات كاملة، فتركنا الحالات التي تقع داخل كلمة.'}</dd></div>)}
+    </dl>
+    <p>جربت برنامجا آخر؟ <a href="/contribute/?project=arabic-reference&kind=result#form">أرسل لنا النتيجة</a>. و<a href="/reference/search/use/#اختبر-برنامجك">طريقة الاختبار هنا</a>.</p>
+    </> : <>
+    <h2>How to read the table</h2>
+    <ul>
+      <li>A program that breaks a choice rule is not wrong. Those are our recommendations.</li>
+      <li>A program that finds nothing naturally passes rules that forbid a match, such as “Different letters stay different”. Read a “yes” there together with the other rows.</li>
+      <li>SQLite and ripgrep do not claim to support these rules, and both are very useful programs. We wanted to know what someone searching in Arabic meets in them.</li>
+    </ul>
+    <h2>How we tested each program</h2>
+    <dl class="topics">
+      {results.map((p) => <div><dt>{p.program}</dt><dd>{p.about.en[0].toUpperCase() + p.about.en.slice(1)}. Version {p.version}.{p.whole && ' It only searches for whole words, so we left out the cases found inside a word.'}</dd></div>)}
+    </dl>
+    <p>Tested another program? <a href={`${repo}/issues`}>Send us the result</a>. <a href="/en/reference/search/use/#test-your-program">How to test is here</a>.</p>
+    </>}
+  </div>
+</Topic>

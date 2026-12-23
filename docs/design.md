@@ -28,7 +28,7 @@ It sends nothing itself. It opens a new issue with the text filled in, so the wr
 A project: `src/content/projects/NAME/index.md` with the same fields as the others, and a recording with the name given in `clip`. New categories go in `src/categories.ts`.
 An article: `src/content/research/NAME.md`. List it in the `research` field of its projects.
 
-The rules page is for looking things up: a searchable side list that marks where the reader is (a panel from the side on phones), a chart of the letters that count as equal, and for each rule its letters with their codes, its reason, its sources, its test cases and a link to copy. It works without scripts, and prints.
+The rules page is for looking things up: a searchable side list that marks where the reader is (a panel from the side on phones), a chart of the letters that count as equal, and for each rule its letters with their codes, its reason, its sources, its test cases and a link to copy. It works without scripts, and prints. The same pages are in English under `/en/reference/search/`. The rest of the website stays Arabic.
 
 A new version of the reference: `scripts/reference.sh ../arabic-reference` copies its rules, cases, results and text to `src/reference`. Never edit them here. `src/reference/explain.js` says which rules make two words equal, and is tested with the same cases.
 

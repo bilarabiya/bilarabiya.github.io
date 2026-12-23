@@ -1,0 +1,5 @@
+---
+interface Props { text: string }
+const parts = Astro.url.pathname.startsWith('/en/') ? Astro.props.text.split(/([\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufefc]+)/) : [Astro.props.text];
+---
+{parts.map((part, i) => (i % 2 ? <bdi lang="ar">{part}</bdi> : part))}

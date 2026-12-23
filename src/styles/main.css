@@ -296,9 +296,12 @@ input[aria-invalid='true'] { border-color: var(--wrong); }
 .brief { padding-block: 0 1.75rem; }
 .brief h1 { font-size: clamp(2.5rem, 6vw, 3.75rem); line-height: 1.5; }
 .brief .trail { margin: 0 auto; width: fit-content; font-size: 1.0625rem; }
+.brief .trail > * + * { margin-inline-start: 1.25rem; }
+.brief .trail span { color: var(--soft); }
+:lang(en) .brief h1 { font-family: var(--text); font-size: clamp(2.25rem, 5vw, 3.25rem); }
 .brief .trail a { color: var(--gold); text-decoration: none; }
 .brief .trail a:hover { text-decoration: underline; }
-.brief > p:last-child { margin-top: 0.25rem; font-size: 1.25rem; color: var(--soft); }
+.brief > p:last-child { text-wrap: balance; margin-top: 0.25rem; font-size: 1.25rem; color: var(--soft); }
 .tabs { border-top: 0; padding-inline: 1.25rem; }
 
 .manual { width: min(100% - 2.5rem, 78rem); margin-inline: auto; display: grid; grid-template-columns: 18rem minmax(0, 48rem); justify-content: space-between; gap: 4rem; padding-block: 2.5rem 5rem; }
@@ -307,8 +310,8 @@ input[aria-invalid='true'] { border-color: var(--wrong); }
 #laws label { display: block; font-size: 1rem; color: var(--soft); }
 #laws input { font-size: 1.0625rem; padding-block: 0.15rem; }
 #laws h2 { font-size: 1rem; font-weight: 400; color: var(--soft); margin-top: 1rem; }
-#laws li a { position: relative; display: block; padding: 0.22rem 1.4rem 0.22rem 0.5rem; font-size: 1.0313rem; line-height: 1.65; color: inherit; text-decoration: none; border-radius: 3px; }
-#laws li a::before { content: ''; position: absolute; right: 0.4rem; top: 0.8rem; width: 0.55rem; height: 0.55rem; border: 1px solid transparent; rotate: 45deg; }
+#laws li a { position: relative; display: block; padding-block: 0.22rem; padding-inline: 1.4rem 0.5rem; font-size: 1.0313rem; line-height: 1.65; color: inherit; text-decoration: none; border-radius: 3px; }
+#laws li a::before { content: ''; position: absolute; inset-inline-start: 0.4rem; top: 0.8rem; width: 0.55rem; height: 0.55rem; border: 1px solid transparent; rotate: 45deg; }
 #laws li a[data-level='basic']::before { background: var(--ink); }
 #laws li a[data-level='forgiving']::before { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 45%, transparent); }
 #laws li a[data-level='choice']::before { border: 1px dashed var(--soft); }
@@ -325,7 +328,7 @@ input[aria-invalid='true'] { border-color: var(--wrong); }
 .prose .glance li { margin: 0; box-shadow: 0 0 0 1px var(--hair); }
 .glance a { display: block; height: 100%; padding: 0.6rem 1rem 0.75rem; color: inherit; text-decoration: none; }
 .glance a:hover { background: var(--raised); }
-.glance b { display: block; font-size: 1.75rem; font-weight: 400; line-height: 1.9; white-space: nowrap; }
+.glance b { display: block; width: fit-content; font-size: 1.75rem; font-weight: 400; line-height: 1.9; white-space: nowrap; }
 .glance li span { display: block; font-size: 1rem; line-height: 1.6; color: var(--soft); }
 
 .prose .law { margin-top: 0; padding-block: 2.25rem; scroll-margin-top: 0.5rem; }
@@ -377,7 +380,7 @@ input[aria-invalid='true'] { border-color: var(--wrong); }
 .grid th, .grid td { padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--hair); text-align: center; font-weight: 400; }
 .grid thead th { white-space: nowrap; vertical-align: bottom; }
 .grid small { display: block; color: var(--soft); max-width: 6.5rem; margin-inline: auto; overflow: hidden; text-overflow: ellipsis; }
-.grid th:first-child { text-align: start; min-width: 13rem; padding-inline-start: 0; position: sticky; right: 0; background: var(--paper); }
+.grid th:first-child { text-align: start; min-width: 13rem; padding-inline-start: 0; position: sticky; inset-inline-start: 0; background: var(--paper); }
 .grid .of th { padding-top: 1.5rem; }
 .body.reference { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
 .body.reference .prose { width: 100%; margin: 0; }
@@ -407,13 +410,14 @@ footer { background: var(--deep); color: var(--on-deep); font-size: 1.0625rem; }
   .manual { grid-template-columns: minmax(0, 1fr); padding-top: 1.5rem; }
   .here { display: block; position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--hair); }
   .here button { width: 100%; display: flex; align-items: baseline; gap: 0.9rem; padding: 0.55rem 1.25rem; border: 0; background: none; color: var(--link); font: 600 1.0625rem/1.8 var(--text); cursor: pointer; text-align: start; }
+  .here span { white-space: nowrap; }
   .here b { font-weight: 400; color: var(--soft); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .prose .law { scroll-margin-top: 2.75rem; }
   .manual h2[id] { scroll-margin-top: 4rem; }
-  #laws { display: none; position: fixed; inset: 0 0 0 auto; width: min(22rem, 88vw); height: 100dvh; padding: 0.75rem 1.25rem 2rem; overflow-y: auto; background: var(--paper); }
+  #laws { display: none; position: fixed; inset-block: 0; inset-inline: 0 auto; width: min(22rem, 88vw); height: 100dvh; padding: 0.75rem 1.25rem 2rem; overflow-y: auto; background: var(--paper); }
   #laws:popover-open { display: block; }
   #laws::backdrop { background: rgb(8 13 14 / 0.6); }
-  #laws .close { display: grid; margin: 0 auto 0 0; }
+  #laws .close { display: grid; margin: 0; margin-inline-start: auto; }
   #laws li a { padding-block: 0.45rem; }
   #laws li a::before { top: 1.02rem; }
   html:has(#laws:popover-open) { overflow: hidden; }

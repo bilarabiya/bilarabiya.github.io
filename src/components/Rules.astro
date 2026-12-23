@@ -1,0 +1,156 @@
+---
+import Topic from './Topic.astro';
+import Law from './Law.astro';
+import Same from './Same.astro';
+import { groups, langOf, laws, levels, repo, topic } from '../reference/topics';
+import raw from '../reference/search/cases.jsonl?raw';
+import { Content as Problem } from '../reference/search/problem.md';
+import { Content as Choices } from '../reference/search/choices.md';
+import { Content as ProblemEn } from '../reference/search/problem.en.md';
+import { Content as ChoicesEn } from '../reference/search/choices.en.md';
+
+const lang = langOf(Astro.url.pathname);
+const say = {
+  ar: {
+    title: 'مرجع البحث', description: 'متى تتساوى كلمتان عربيتان في البحث ومتى لا تتساويان: القواعد وأسبابها ومصادرها وحالات الاختبار.', line: 'متى تكون الكلمتان كلمة واحدة، ومتى لا تكونان.',
+    index: 'فهرس القواعد', rules: 'القواعد', close: 'أغلق القائمة', filter: 'ابحث في القواعد', none: 'لا قاعدة بهذه الكلمات.', glance: 'نظرة سريعة', try: 'جرب كلمتين', choices: 'أين يختلف الناس',
+    edition: 'الإصدار', files: 'الملفات على', fix: 'صحح قاعدة', copy: 'انسخ الرابط', copied: 'نسخ الرابط', address: 'الرابط في شريط العنوان',
+  },
+  en: {
+    title: 'Searching Arabic text', description: 'When two Arabic words are equal in a search and when they are not: the rules, the reasons, the sources and the test cases.', line: 'When two words are the same word, and when they are not.',
+    index: 'All rules', rules: 'Rules', close: 'Close the list', filter: 'Search the rules', none: 'No rule has these words.', glance: 'At a glance', try: 'Try two words', choices: 'Where people disagree',
+    edition: 'Version', files: 'Files on', fix: 'Correct a rule', copy: 'Copy link', copied: 'Link copied', address: 'The link is in the address bar',
+  },
+}[lang];
+const cases = raw.trim().split('\n').map((line) => JSON.parse(line));
+---
+
+<Topic title={say.title} description={say.description} line={say.line}>
+  <div class="here">
+    <button type="button" popovertarget="laws"><span>{say.index}</span><b data-here></b></button>
+  </div>
+  <div class="manual">
+    <nav id="laws" popover aria-label={say.rules} data-say={JSON.stringify(say)}>
+      <button class="close" type="button" popovertarget="laws" popovertargetaction="hide" aria-label={say.close}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+      <label for="filter">{say.filter}</label>
+      <input id="filter" type="search" autocomplete="off" spellcheck="false" />
+      <p class="none" role="status"></p>
+      <ul class="jump"><li><a href="#glance">{say.glance}</a></li><li><a href="#try">{say.try}</a></li></ul>
+      {
+        groups.map((g) => (
+          <div data-group>
+            <h2>{g.title[lang]}</h2>
+            <ul>{g.laws.map((r) => <li data-words={[r.title.ar, r.title.en, r.name, r.rule.ar, r.rule.en, r.short].join(' ')}><a href={`#${r.name}`} data-level={r.level}>{r.title[lang]}</a></li>)}</ul>
+          </div>
+        ))
+      }
+      <ul class="jump"><li><a href="#choices">{say.choices}</a></li></ul>
+      <p class="edition">{say.edition} <bdi>{topic.version}</bdi><br /><a href={repo}>{say.files} <bdi>GitHub</bdi></a><br /><a href={lang === 'ar' ? '/contribute/?project=arabic-reference&kind=problem#form' : `${repo}/issues`}>{say.fix}</a></p>
+    </nav>
+
+    <div class="prose">
+      {lang === 'ar' ? <Problem /> : <ProblemEn />}
+
+      <h2 id="glance">{say.glance}</h2>
+      {
+        levels.map((l) => (
+          <section class="glance">
+            <h3><span class="level" data-level={l.id}>{l.name[lang]}</span> <span>{l.line[lang]}</span></h3>
+            <ul>{laws.filter((r) => r.level === l.id && r.short).map((r) => <li><a href={`#${r.name}`}><b lang="ar" dir="rtl">{r.short}</b><span>{r.title[lang]}</span></a></li>)}</ul>
+          </section>
+        ))
+      }
+
+      <h2 id="try">{say.try}</h2>
+      <Same />
+
+      {
+        groups.map((g) => (
+          <>
+            <h2 id={g.id}>{g.title[lang]}</h2>
+            {g.laws.map((r) => <Law law={r} cases={cases.filter((c) => c.rule === r.name)} />)}
+          </>
+        ))
+      }
+
+      <h2 id="choices">{say.choices}</h2>
+      {lang === 'ar' ? <Choices /> : <ChoicesEn />}
+      {lang === 'ar' && <p>القصة وراء هذه القواعد في مقال <a href="/research/search/">لماذا لا يجد البحث الكلمة؟</a></p>}
+    </div>
+  </div>
+</Topic>
+
+<script>
+  import { fold } from '../reference/search/search.js';
+
+  const panel = document.querySelector<HTMLElement>('#laws')!;
+  const say: Record<string, string> = JSON.parse(panel.dataset.say!);
+  const links = [...panel.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
+  const here = document.querySelector<HTMLElement>('[data-here]')!;
+  const targets = links.map((a) => document.getElementById(a.hash.slice(1))!);
+
+  let waiting = false;
+  const mark = () => {
+    waiting = false;
+    const line = innerHeight * 0.28;
+    let now = targets.findLastIndex((t) => t.getBoundingClientRect().top <= line);
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) now = targets.length - 1;
+    links.forEach((a, i) => (i === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    here.textContent = now >= 0 ? links[now].textContent : '';
+    const link = links[now];
+    if (link && !panel.matches(':popover-open') && getComputedStyle(panel).position === 'sticky') {
+      const [top, bottom] = [link.offsetTop - 60, link.offsetTop + link.offsetHeight + 60];
+      if (top < panel.scrollTop) panel.scrollTop = top;
+      else if (bottom > panel.scrollTop + panel.clientHeight) panel.scrollTop = bottom - panel.clientHeight;
+    }
+  };
+  addEventListener('scroll', () => {
+    if (!waiting) requestAnimationFrame(mark);
+    waiting = true;
+  }, { passive: true });
+  mark();
+
+  panel.addEventListener('click', (event) => {
+    if ((event.target as HTMLElement).closest('a') && panel.matches(':popover-open')) panel.hidePopover();
+  });
+
+  const filter = panel.querySelector<HTMLInputElement>('#filter')!;
+  const none = panel.querySelector<HTMLElement>('.none')!;
+  const items = [...panel.querySelectorAll<HTMLElement>('[data-words]')].map((item) => ({ item, words: fold(item.dataset.words!.toLowerCase()).letters.join('') }));
+  filter.addEventListener('input', () => {
+    const wanted = fold(filter.value.toLowerCase()).letters.join('').split(/\s+/).filter(Boolean);
+    let left = 0;
+    for (const { item, words } of items) {
+      item.hidden = !wanted.every((word) => words.includes(word));
+      if (!item.hidden) left++;
+    }
+    panel.querySelectorAll<HTMLElement>('[data-group]').forEach((g) => (g.hidden = !g.querySelector('[data-words]:not([hidden])')));
+    panel.querySelectorAll<HTMLElement>('.jump').forEach((j) => (j.hidden = wanted.length > 0));
+    none.textContent = left ? '' : say.none;
+  });
+  filter.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter') return;
+    const first = items.find(({ item }) => !item.hidden)?.item.querySelector('a');
+    if (first) first.click();
+  });
+
+  document.addEventListener('click', async (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLElement>('[data-link]');
+    if (!button) return;
+    const said = button.querySelector<HTMLElement>('[aria-live]')!;
+    history.replaceState(null, '', `#${button.dataset.link}`);
+    try {
+      await navigator.clipboard.writeText(location.href);
+      said.textContent = say.copied;
+    } catch {
+      said.textContent = say.address;
+    }
+    button.classList.add('done');
+    setTimeout(() => {
+      said.textContent = say.copy;
+      button.classList.remove('done');
+    }, 1800);
+  });
+</script>

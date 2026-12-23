@@ -1,0 +1,27 @@
+---
+import Topic from './Topic.astro';
+import { langOf, repo } from '../reference/topics';
+import * as ar from '../reference/search/use.md';
+import * as en from '../reference/search/use.en.md';
+
+const lang = langOf(Astro.url.pathname);
+const { Content, getHeadings } = { ar, en }[lang];
+const sections = getHeadings().filter((h) => h.depth === 2);
+const say = {
+  ar: { title: 'طبق قواعد البحث', description: 'كيف تجعل بحث برنامجك يجد العربية كيفما كتبت، وكيف تختبره بحالات المرجع.', line: 'شفرة جاهزة، وما ينبغي تجنبه، وكيف تختبر برنامجك.', here: 'في هذه الصفحة', files: 'الملفات على' },
+  en: { title: 'Use the search rules', description: 'How to make your program find Arabic however it was written, and how to test it with the cases.', line: 'Ready code, what to avoid, and how to test your program.', here: 'On this page', files: 'Files on' },
+}[lang];
+---
+
+<Topic title={say.title} description={say.description} line={say.line}>
+  <div class="body reference">
+    <aside>
+      <nav class="contents" aria-label={say.here}>
+        <h2>{say.here}</h2>
+        <ul>{sections.map((s) => <li><a href={`#${s.slug}`}>{s.text}</a></li>)}</ul>
+      </nav>
+      <ul class="do"><li><a href={repo}>{say.files} <bdi>GitHub</bdi></a></li></ul>
+    </aside>
+    <div class="prose"><Content /></div>
+  </div>
+</Topic>

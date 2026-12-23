@@ -8,22 +8,28 @@ import { address, projects, studies, studyAddress } from '../projects';
 interface Props {
   title?: string;
   description: string;
+  other?: string;
 }
-const { title, description } = Astro.props;
-const full = title ? `${title} | بالعربية` : 'بالعربية';
+const { title, description, other } = Astro.props;
+const path = Astro.url.pathname;
+const en = path.startsWith('/en/');
+const site = en ? 'Bilarabiya' : 'بالعربية';
+const full = title ? `${title} | ${site}` : site;
 const url = new URL(Astro.url.pathname, Astro.site);
-const links = [
+const links = en ? [
+  { to: '/en/reference/search/', text: 'Reference' },
+  { to: 'https://github.com/bilarabiya', text: 'GitHub' },
+] : [
   { to: '/about/', text: 'الفكرة' },
   { to: '/projects/', text: 'المشاريع' },
   { to: '/reference/', text: 'المرجع' },
   { to: '/research/', text: 'الأبحاث' },
   { to: '/contribute/', text: 'شارك' },
 ];
-const path = Astro.url.pathname;
 ---
 
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang={en ? 'en' : 'ar'} dir={en ? 'ltr' : 'rtl'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -38,31 +44,33 @@ const path = Astro.url.pathname;
     <title>{full}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={url} />
+    {other && <link rel="alternate" hreflang={en ? 'ar' : 'en'} href={new URL(other, Astro.site)} />}
+    {other && <link rel="alternate" hreflang={en ? 'en' : 'ar'} href={url} />}
     <link rel="icon" href="/logo.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icon.png" />
     <meta property="og:title" content={full} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
     <meta property="og:image" content={new URL('/card.png', Astro.site)} />
-    <meta property="og:locale" content="ar" />
+    <meta property="og:locale" content={en ? 'en' : 'ar'} />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <a class="skip" href="#content">إلى المحتوى</a>
+    <a class="skip" href="#content">{en ? 'Skip to content' : 'إلى المحتوى'}</a>
     <div class="cover">
     <header class="top">
-      <a class="home" href="/" aria-label="بالعربية، الصفحة الأولى"><Logo /></a>
+      <a class="home" href="/" aria-label={en ? 'Bilarabiya, home page in Arabic' : 'بالعربية، الصفحة الأولى'}><Logo /></a>
       <div class="tools">
-      <button id="menu" type="button" popovertarget="links" aria-label="القائمة">
+      <button id="menu" type="button" popovertarget="links" aria-label={en ? 'Menu' : 'القائمة'}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="one" d="M4 8.500h16" /><path class="two" d="M4 15.500h16" /></svg>
       </button>
-      <nav id="links" popover aria-label="التنقل">
-        <button class="close" type="button" popovertarget="links" popovertargetaction="hide" aria-label="أغلق القائمة">
+      <nav id="links" popover aria-label={en ? 'Main' : 'التنقل'}>
+        <button class="close" type="button" popovertarget="links" popovertargetaction="hide" aria-label={en ? 'Close the menu' : 'أغلق القائمة'}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
         </button>
         {links.map((l) => <a href={l.to} aria-current={path.startsWith(l.to) ? 'page' : undefined}>{l.text}</a>)}
       </nav>
-      <button id="theme" type="button" aria-label="المظهر الداكن" title="فاتح أو داكن" aria-pressed="false">
+      <button id="theme" type="button" aria-label={en ? 'Dark theme' : 'المظهر الداكن'} title={en ? 'Light or dark' : 'فاتح أو داكن'} aria-pressed="false">
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500Z" /></svg>
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400" /></svg>
       </button>
@@ -73,6 +81,26 @@ const path = Astro.url.pathname;
     <main id="content">
       <slot />
     </main>
+    {en ? (
+    <footer>
+      <div class="map">
+        <div class="us">
+          <a class="home" href="/" aria-label="Bilarabiya, home page in Arabic"><Logo /></a>
+          <p>Bilarabiya makes Arabic work on computers the way it should. Free programs, with source code open to anyone who wants to read or change it.</p>
+        </div>
+        <nav aria-label="Links">
+          <ul>
+            <li><a href="https://github.com/bilarabiya">GitHub</a></li>
+            <li><a href={other} lang="ar" hreflang="ar">العربية</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="rights">
+        <p>© {new Date().getFullYear()} Bilarabiya</p>
+        <p>The text is under CC BY 4.0, the code and tests under MIT.</p>
+      </div>
+    </footer>
+    ) : (
     <footer>
       <div class="map">
         <div class="us">
@@ -106,6 +134,7 @@ const path = Astro.url.pathname;
         <p>كل برنامج برخصته الحرة، وتجدها في صفحته.</p>
       </div>
     </footer>
+    )}
     <script>
       const button = document.querySelector<HTMLButtonElement>('#theme')!;
       const root = document.documentElement;
