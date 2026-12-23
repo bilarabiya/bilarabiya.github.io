@@ -29,8 +29,8 @@ const ways: Record<string, Both> = {
   auto: { ar: 'من أول حرف', en: 'from the first letter' },
 };
 const say = {
-  ar: { copy: 'انسخ الرابط', of: 'انسخ رابط القاعدة: ', yes: 'تجد', no: 'لا تجد', letters: 'الحروف', why: 'لماذا؟', source: 'المصدر', test: 'الاختبار', look: 'تفحص بالنظر، ولا حالات لها.', none: 'لا تجد في: ', both: 'في الوضعين', has: 'فيه: ', out: 'يخرج', not: 'لا يخرج', maker: 'يفحصها في أي ملف تصنعه', file: 'الملف', wraps: '، على سطرين', browser: 'تجرب في المتصفح بالبرنامج', persian: 'بترتيب الفارسية', gives: 'يصير', or: 'أو', refuses: 'يرفض' },
-  en: { copy: 'Copy link', of: 'Copy the link to: ', yes: 'finds', no: 'does not find', letters: 'Letters', why: 'Why?', source: 'Source', test: 'Tests', look: 'Checked by looking, so it has no cases.', none: 'No match in: ', both: 'both modes', has: 'Contains: ', out: 'comes out as', not: 'should not come out as', maker: 'Checked in any file you make by', file: 'File', wraps: ', over two lines', browser: 'Tried in browsers with', persian: 'in Persian order', gives: 'becomes', or: 'or', refuses: 'refused' },
+  ar: { copy: 'انسخ الرابط', of: 'انسخ رابط القاعدة: ', yes: 'تجد', no: 'لا تجد', letters: 'الحروف', why: 'لماذا؟', source: 'المصدر', test: 'الاختبار', look: 'تفحص بالنظر، ولا حالات لها.', none: 'لا تجد في: ', both: 'في الوضعين', has: 'فيه: ', out: 'يخرج', not: 'لا يخرج', maker: 'يفحصها في أي ملف تصنعه', file: 'الملف', wraps: '، على سطرين', browser: 'تجرب في المتصفح بالبرنامج', persian: 'بترتيب الفارسية', gives: 'يصير', click: 'نقر مزدوج', yes: 'مقبولا', no: 'مرفوضا', only: 'اللوحة العربية وحدها', old: 'حرف قديم', or: 'أو', refuses: 'يرفض' },
+  en: { copy: 'Copy link', of: 'Copy the link to: ', yes: 'finds', no: 'does not find', letters: 'Letters', why: 'Why?', source: 'Source', test: 'Tests', look: 'Checked by looking, so it has no cases.', none: 'No match in: ', both: 'both modes', has: 'Contains: ', out: 'comes out as', not: 'should not come out as', maker: 'Checked in any file you make by', file: 'File', wraps: ', over two lines', browser: 'Tried in browsers with', persian: 'in Persian order', gives: 'becomes', click: 'double click', yes: 'accepted', no: 'refused', only: 'Arabic layout alone', old: 'old character', or: 'or', refuses: 'refused' },
 }[lang];
 const regions = new Intl.DisplayNames(lang, { type: 'region', style: 'short' });
 const place = (code: string) => regions.of(code)!;
@@ -42,6 +42,7 @@ const expected = ({ match, modes, expected: list = [] }: Case) =>
     if (match === 'family') return String.fromCodePoint(...[1, 2, 3].map((i) => text.codePointAt(0)! + i));
     return match === 'parts' ? text.replaceAll(' ', '/') : text;
   });
+const caret = (text: string) => text.replace(/[&<>]/g, (char) => `&#${char.charCodeAt(0)};`).replace('|', '<i class="caret"></i>').replace('[', '<mark>').replace(']', '</mark>');
 const n = cases.length;
 const total = lang === 'en' ? `${n} case${n === 1 ? '' : 's'}` : n === 1 ? 'حالة واحدة' : n === 2 ? 'حالتان' : n <= 10 ? `${n} حالات` : `${n} حالة`;
 
@@ -97,7 +98,13 @@ const pieces = ({ text, matches = [] }: Case) => {
           <details class="cases">
             <summary>{total}</summary>
             <ul>
-              {cases.map((c) => c.given !== undefined ? (
+              {cases.map((c) => c.before !== undefined ? (
+                <li class="figure">
+                  <p><bdi dir="rtl" set:html={caret(c.before)} />{c.keys!.length > 0 && <span dir="ltr">{c.keys!.map((key) => <kbd>{key.replace('Key', '').replace('shift', 'Shift').replace('ctrl', 'Ctrl')}</kbd>)}</span>}{c.modes[0] === 'click' && <span>{say.click}</span>}<span>{say.gives}</span>{c.modes[0] === 'name' ? <span>{c.after === 'yes' ? say.yes : say.no}</span> : <bdi dir="rtl" set:html={caret(c.after!)} />}</p>
+                  {c.modes[0] === 'only' && <small>{say.only}</small>}
+                  {c.modes[0] === 'fix' && <small>{say.old}</small>}
+                </li>
+              ) : c.given !== undefined ? (
                 <li class="figure">
                   <p><bdi dir="ltr">{c.modes[0] === 'week' ? place(c.country!) : c.given.trim()}</bdi>{expected(c)[0] !== null && <span>{c.modes[0] === 'week' ? ':' : say.gives}</span>}{expected(c).map((text, i) => <>{i > 0 && <span>{say.or}</span>}{text === null ? <span class="no">{say.refuses}</span> : <bdi>{text}</bdi>}</>)}</p>
                   {c.modes[0] !== 'week' && <small>{place(c.country!)}</small>}

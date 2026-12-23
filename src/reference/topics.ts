@@ -5,19 +5,21 @@ import join from './join/rules.json';
 import direction from './direction/rules.json';
 import sort from './sort/rules.json';
 import number from './number/rules.json';
+import type from './type/rules.json';
 import searchCases from './search/cases.jsonl?raw';
 import copyCases from './copy/cases.jsonl?raw';
 import joinCases from './join/cases.jsonl?raw';
 import directionCases from './direction/cases.jsonl?raw';
 import sortCases from './sort/cases.jsonl?raw';
 import numberCases from './number/cases.jsonl?raw';
+import typeCases from './type/cases.jsonl?raw';
 
 export { names };
 export const repo = 'https://github.com/bilarabiya/arabic-reference';
 
 export type Lang = 'ar' | 'en';
 export type Both = Record<Lang, string>;
-export type Id = 'search' | 'copy' | 'join' | 'direction' | 'sort' | 'number';
+export type Id = 'search' | 'copy' | 'join' | 'direction' | 'sort' | 'number' | 'type';
 export type Form = 'alone' | 'initial' | 'medial' | 'final' | 'tatweel' | 'any';
 export interface Shape { letters: string; form: Form; marks: string[] }
 export const langOf = (path: string): Lang => (path.startsWith('/en/') ? 'en' : 'ar');
@@ -29,12 +31,8 @@ export const levels = [
   { id: 'choice', name: { ar: 'اختيار', en: 'Choice' }, line: { ar: 'توصيتنا حيث لا يحسم مصدر رسمي. من خالفها لم يخطئ.', en: 'Our recommendation where no official source decides. Doing otherwise is not a mistake.' } },
 ] as const;
 
-export const later = [
-  { name: 'الكتابة والتحرير', line: 'حركة المؤشر والحذف والتحديد ولوحة المفاتيح.' },
-];
-
 export interface Example { query?: string; text?: string; match?: boolean; shown?: string; copied?: string; right?: boolean }
-export interface Case { id: string; rule: string; modes: string[]; query?: string; text: string; matches?: [number, number][]; file?: string; shapes?: Shape[]; style?: string; part?: [number, number]; direction?: 'rtl' | 'ltr' | 'auto'; lines?: string[]; after?: number; order?: string[][]; list?: string[]; language?: string; given?: string; country?: string; match?: string; expected?: (string | null)[] }
+export interface Case { id: string; rule: string; modes: string[]; query?: string; text: string; matches?: [number, number][]; file?: string; shapes?: Shape[]; style?: string; part?: [number, number]; direction?: 'rtl' | 'ltr' | 'auto'; lines?: string[]; after?: number; order?: string[][]; list?: string[]; language?: string; given?: string; country?: string; match?: string; before?: string; keys?: string[]; after?: string; expected?: (string | null)[] }
 export interface Law {
   name: string;
   level: (typeof levels)[number]['id'];
@@ -113,6 +111,17 @@ export const topics = {
     english: true,
     line: { ar: 'أن يقرأ البرنامج ١٢٣، وأن يكتب لكل بلد كما يكتب أهله.', en: 'Reading ١٢٣, and writing the way each country writes.' },
     forgiving: { ar: 'في بيانات يونيكود لكل بلد، أو يوصي به معيار ولا يوجبه.', en: "In Unicode's data for each country, or recommended by a standard." },
+  }),
+  type: make('type', type, typeCases, [
+    { id: 'delete', title: { ar: 'الحذف', en: 'Deleting' } },
+    { id: 'move', title: { ar: 'الحركة والتحديد', en: 'Moving and selecting' } },
+    { id: 'words', title: { ar: 'الكلمات', en: 'Words' } },
+    { id: 'keys', title: { ar: 'لوحة المفاتيح', en: 'The keyboard' } },
+    { id: 'fields', title: { ar: 'الحقول', en: 'Fields' } },
+  ], {
+    english: true,
+    line: { ar: 'مفتاح «لا»، والحذف والتحديد، والاختصارات بلوحة عربية.', en: 'The لا key, deleting, selecting, and shortcuts in the Arabic layout.' },
+    forgiving: { ar: 'توصي به معايير يونيكود، أو يعمل به أكثر البرامج.', en: "Recommended by Unicode's standards, or what most programs do." },
   }),
 };
 

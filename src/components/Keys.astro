@@ -1,0 +1,97 @@
+---
+import { langOf } from '../reference/topics';
+
+const lang = langOf(Astro.url.pathname);
+const say = {
+  ar: {
+    write: 'اكتب هنا، وجرب مفتاح «لا»', old: 'أدخل «لا» القديمة', fix: 'حول الحرف القديم', script: 'تحتاج هذه الأداة إلى JavaScript. القواعد كلها مكتوبة أسفلها.',
+    rows: { key: 'المفتاح', code: 'مكانه', wrote: 'ما كتبه', shortcut: 'مع Ctrl' }, stops: 'مواقف المؤشر', length: 'الطول',
+    letters: ['حرف واحد', 'حرفان', 'أحرف'], marks: 'بغير الحركات، و', whole: 'معها', waiting: 'اضغط مفتاحا', none: 'لم يكتب شيئا',
+    bad: 'في النص حرف قديم من مفتاح «لا». من يبحث عن اللام والألف قد لا يجده.', good: 'كل «لا» في النص لام وألف.', plain: 'ليس في النص «لا».', gone: 'وتمحو Backspace الآن:', nothing: 'لا شيء', space: 'مسافة',
+  },
+  en: {
+    write: 'Type here, and try the لا key', old: 'Insert the old لا', fix: 'Convert the old character', script: 'This needs JavaScript. All the rules are written below it.',
+    rows: { key: 'Key', code: 'Its place', wrote: 'It wrote', shortcut: 'With Ctrl' }, stops: 'Where the cursor stops', length: 'Length',
+    letters: ['one character', 'two characters', 'characters'], marks: 'without marks, and ', whole: 'with them', waiting: 'Press a key', none: 'nothing',
+    bad: 'The text has an old character from the لا key. A search for lam and alef may miss it.', good: 'Every لا in the text is lam and alef.', plain: 'There is no لا in the text.', gone: 'Backspace now removes:', nothing: 'nothing', space: 'space',
+  },
+}[lang];
+---
+
+<div class="same paste keys" data-say={JSON.stringify(say)}>
+  <label for="typed">{say.write}</label>
+  <textarea id="typed" rows="2" dir="rtl" lang="ar" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false">سلام، كِتَابٌ</textarea>
+  <p class="acts"><button type="button" data-old>{say.old}</button> <button type="button" data-fix>{say.fix}</button></p>
+  <p data-verdict aria-live="polite"></p>
+  <dl>
+    {Object.entries(say.rows).map(([row, name]) => <div data-row={row} hidden={row !== 'key'}><dt>{name}</dt><dd><bdi>{row === 'key' ? say.waiting : '\u00a0'}</bdi></dd></div>)}
+    <div data-row="length"><dt>{say.length}</dt><dd></dd></div>
+    <div data-row="stops"><dt>{say.stops}</dt><dd><span class="stops" dir="rtl" lang="ar"></span></dd></div>
+  </dl>
+  <p class="gone">{say.gone} <bdi></bdi></p>
+  <noscript><p>{say.script}</p></noscript>
+</div>
+
+<script>
+  import { after, count, letters, shortcut } from '../reference/type/editing.js';
+
+  const root = document.querySelector<HTMLElement>('.keys');
+  if (root) {
+    const say = JSON.parse(root.dataset.say!);
+    const field = root.querySelector('textarea')!;
+    const fix = root.querySelector<HTMLButtonElement>('[data-fix]')!;
+    const row = (name: string) => root.querySelector<HTMLElement>(`[data-row=${name}] dd`)!;
+    const put = (name: string, text: string) => { row(name).querySelector('bdi')!.textContent = text; row(name).parentElement!.hidden = !text; };
+    const shown = (text: string) => [...text].map((char) => (/\p{M}/u.test(char) ? `◌${char}` : /\s/.test(char) ? say.space : char)).join(' ');
+    const size = (n: number) => (n < 3 ? say.letters[n - 1] : `${n} ${say.letters[2]}`);
+
+    const draw = () => {
+      const { value, selectionStart: from, selectionEnd: to } = field;
+      const old = letters(value) !== value;
+      const verdict = root.querySelector<HTMLElement>('[data-verdict]')!;
+      verdict.textContent = old ? say.bad : /ل\p{M}*[اأإآ]/u.test(value) ? say.good : say.plain;
+      verdict.classList.toggle('bad', old);
+      fix.disabled = !old;
+      row('length').textContent = `${count(value)} ${say.marks}${value.length} ${say.whole}`;
+      const stops: HTMLElement[] = [];
+      for (let at = 0; at < value.length; at = after(value, at)) {
+        const stop = document.createElement('span');
+        const text = value.slice(at, after(value, at));
+        stop.textContent = /^\s$/.test(text) ? '\u00a0' : /^\p{M}/u.test(text) ? `◌${text}` : text;
+        if (letters(text) !== text) stop.className = 'old';
+        if (from === to && at < to && to <= after(value, at)) stop.classList.add('beside');
+        stops.push(stop);
+      }
+      root.querySelector('.stops')!.replaceChildren(...stops);
+      const gone = from === to ? value.slice(Math.max(from - 1, 0), from) : value.slice(from, to);
+      root.querySelector('.gone bdi')!.textContent = gone ? shown(gone) : say.nothing;
+    };
+    field.addEventListener('keydown', (event) => {
+      if (['Shift', 'Control', 'Alt', 'Meta', 'Unidentified', 'Process'].includes(event.key)) return;
+      put('key', event.key === ' ' ? say.space : event.key);
+      put('code', event.code);
+      put('shortcut', /^Key/.test(event.code) || /^[a-z]$/i.test(event.key) ? `Ctrl+${shortcut(event).toUpperCase()}` : '');
+      put('wrote', say.none);
+    });
+    field.addEventListener('input', (event) => {
+      const { data } = event as InputEvent;
+      if (data) put('wrote', `${shown(data)} (${size(data.length)})`);
+      draw();
+    });
+    const write = (text: string, from: number) => {
+      field.value = text;
+      field.focus();
+      field.setSelectionRange(from, from);
+      draw();
+    };
+    root.querySelector('[data-old]')!.addEventListener('click', () => {
+      const { value, selectionStart: from, selectionEnd: to } = field;
+      write(`${value.slice(0, from)}\ufefb${value.slice(to)}`.slice(0, 200), from + 1);
+    });
+    fix.addEventListener('click', () => write(letters(field.value), letters(field.value.slice(0, field.selectionStart)).length));
+    document.addEventListener('selectionchange', () => { if (document.activeElement === field) draw(); });
+    field.addEventListener('select', draw);
+    field.setSelectionRange(field.value.length, field.value.length);
+    draw();
+  }
+</script>

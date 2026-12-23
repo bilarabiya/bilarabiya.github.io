@@ -1,7 +1,7 @@
 ---
 import Page from '../../layouts/Page.astro';
 import Rule from '../../components/Rule.astro';
-import { home, later, levels, repo, topics } from '../../reference/topics';
+import { home, levels, repo, topics } from '../../reference/topics';
 ---
 
 <Page title="المرجع" description="ما الصواب في العربية على الحاسوب، قاعدة قاعدة، ومع كل قاعدة ما تختبر به.">
@@ -29,7 +29,6 @@ import { home, later, levels, repo, topics } from '../../reference/topics';
           <dd>{t.line.ar} {t.laws.length} قاعدة. {t.english && <a href={home(t.id, 'en')} lang="en">English</a>}</dd>
         </div>
       ))}
-      {later.map((t) => <div><dt>{t.name}</dt><dd>{t.line} <small>لم يكتب بعد</small></dd></div>)}
     </dl>
     <p>وللطرفيات <a href="/projects/arabic-terminal-tests/">اختبارات مستقلة</a> كتبناها من قبل.</p>
 
@@ -40,7 +39,7 @@ import { home, later, levels, repo, topics } from '../../reference/topics';
 
     <h2>كيف تستعمله</h2>
     <p>
-      <strong>إن كنت تبني برنامجا</strong> فابدأ بالقواعد الأساسية، ثم شغل الحالات عليه: <a href="/reference/search/use/#اختبر-برنامجك">طريقة البحث</a>، و<a href="/reference/copy/use/#اختبر-برنامجك">طريقة النسخ</a>، و<a href="/reference/join/use/#اختبر-برنامجك">طريقة الوصل</a>، و<a href="/reference/direction/use/#اختبر-برنامجك">طريقة الاتجاه</a>، و<a href="/reference/sort/use/#اختبر-برنامجك">طريقة الترتيب</a>، و<a href="/reference/number/use/#اختبر-برنامجك">طريقة الأرقام</a>.
+      <strong>إن كنت تبني برنامجا</strong> فابدأ بالقواعد الأساسية، ثم شغل الحالات عليه: <a href="/reference/search/use/#اختبر-برنامجك">طريقة البحث</a>، و<a href="/reference/copy/use/#اختبر-برنامجك">طريقة النسخ</a>، و<a href="/reference/join/use/#اختبر-برنامجك">طريقة الوصل</a>، و<a href="/reference/direction/use/#اختبر-برنامجك">طريقة الاتجاه</a>، و<a href="/reference/sort/use/#اختبر-برنامجك">طريقة الترتيب</a>، و<a href="/reference/number/use/#اختبر-برنامجك">طريقة الأرقام</a>، و<a href="/reference/type/use/#اختبر-برنامجك">طريقة الكتابة</a>.
     </p>
     <p>
       <strong>وإن كنت تبلغ عن مشكلة</strong> في برنامج يستعمله الناس، فلكل قاعدة رابط ثابت تضعه في رسالتك، ومعه المصدر الذي يحتج به.

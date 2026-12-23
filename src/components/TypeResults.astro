@@ -1,0 +1,77 @@
+---
+import Topic from './Topic.astro';
+import Outcomes, { type Program } from './Outcomes.astro';
+import { langOf, repo } from '../reference/topics';
+import results from '../reference/type/results.json';
+
+const all = results as unknown as Program[];
+const [windows, editors] = ['window', 'editor'].map((kind) => all.filter((p) => p.kind === kind));
+const lang = langOf(Astro.url.pathname);
+const say = {
+  ar: { title: 'نتائج البرامج في الكتابة والتحرير', description: 'ما وجدناه حين ضغطنا مفاتيح لوحة عربية في متصفحين وثلاث مكتبات واجهات، وجربنا أربعة محررات و bash.', line: 'ضغطنا المفاتيح، وقرأنا ما بقي في الحقل.' },
+  en: { title: 'Typing Arabic: results by program', description: 'What we found when we pressed the keys of an Arabic layout in two browsers and three toolkits, and tried four editors and bash.', line: 'We pressed the keys and read what was left in the field.' },
+}[lang];
+const given: [string, string, string, string, boolean][] = [
+  ['Qt', 'ل ا', 'حرفان', 'two letters', true],
+  ['Chromium', '\ufefb', 'حرف قديم واحد', 'one old character', false],
+  ['Firefox', '\ufefb', 'حرف قديم واحد', 'one old character', false],
+  ['GTK', '\ufefb', 'حرف قديم واحد', 'one old character', false],
+];
+const date = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(all[0].date));
+---
+
+<Topic id="type" title={say.title} description={say.description} line={say.line}>
+  <div class="outcomes prose">
+    <h2>{lang === 'ar' ? 'ما كتبه مفتاح «لا»' : 'What the لا key wrote'}</h2>
+    <div class="drawn">
+      {given.map(([name, answer, ar, en, good]) => (
+        <figure>
+          <p class:list={['heard', { bad: !good }]} dir="rtl" lang="ar">{answer}</p>
+          <figcaption><bdi>{name}</bdi><span>{lang === 'ar' ? ar : en}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+
+    {lang === 'ar' ? <>
+    <h2 id="windows">المتصفحات ومكتبات الواجهات</h2>
+    <p>ضغطنا المفاتيح في {date} على سطح مكتب لينكس من نوع Wayland، بلوحة عربية وبغير برنامج إدخال مثل ibus. «نعم» تعني أن حالات القاعدة كلها نجحت، والنقطة تعني أن البرنامج لا يقدم هذا أو أننا لم نجربه.</p>
+    <Outcomes id="type" programs={windows} />
+    <h2 id="editors">المحررات و bash</h2>
+    <p>لم نجرب فيها مفتاح «لا» ولا الاختصارات، فهذه من عمل الطرفية التي تفتح فيها.</p>
+    <Outcomes id="type" programs={editors} />
+    <h2>ما رأيناه</h2>
+    <ul>
+      <li>لوحة لينكس العربية ترسل حرفا قديما واحدا من مفتاح «لا». وتحوله مكتبة <bdi>Qt</bdi> إلى حرفين، ويحفظه الباقون كما هو.</li>
+      <li>جربنا <bdi>GTK 4</bdi> في نظام X11 أيضا، فلم يكتب مفتاح «لا» فيها شيئا.</li>
+      <li>إذا كانت اللوحة العربية وحدها في الجهاز توقف <bdi>Ctrl+A</bdi> في <bdi>Firefox</bdi> و <bdi>GTK</bdi> و <bdi>Qt</bdi>. ومع لوحة إنجليزية بجانبها يعمل في الجميع.</li>
+      <li>في <bdi>Firefox</bdi> يحدد <bdi>Shift</bdi> مع السهم الأيسر ما على اليمين في النص العربي. وهذا من إعداد فيه يمكن تغييره، وفي <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1521586">بلاغ عند موزيلا</a>.</li>
+      <li>النقر المزدوج على <bdi>١٢٫٥</bdi> في <bdi>Firefox</bdi> يحدد <bdi>١٢</bdi> وحدها.</li>
+      <li>تمحو <bdi>Backspace</bdi> في <bdi>Vim</bdi> و <bdi>Neovim</bdi> اللام والألف معا، والحرف بحركاته. ويصلح ذلك في <bdi>Vim</bdi> الخيار <bdi>delcombine</bdi>.</li>
+      <li>الذي يخالف قاعدة اختيار ليس مخطئا، فهي توصيتنا.</li>
+    </ul>
+    <h2>كيف جربنا كل برنامج</h2>
+    <dl class="topics">{all.map((p) => <div><dt><bdi>{p.program}</bdi></dt><dd>{p.about.ar}. الإصدار <bdi>{p.version}</bdi>.</dd></div>)}</dl>
+    <p>عندك ويندوز أو ماك أو هاتف؟ لم نجربها بعد. <a href="/contribute/?project=arabic-reference&kind=result#form">أرسل لنا النتيجة</a>. و<a href="/reference/type/use/#اختبر-برنامجك">طريقة الاختبار هنا</a>.</p>
+    </> : <>
+    <h2 id="windows">Browsers and toolkits</h2>
+    <p>We pressed the keys on {date} on a Linux desktop with Wayland, with an Arabic layout and no input method such as ibus. “Yes” means every case of the rule passed. A dot means the program does not offer it, or we did not test it.</p>
+    <Outcomes id="type" programs={windows} />
+    <h2 id="editors">Editors and bash</h2>
+    <p>We did not test the لا key or shortcuts here, because those belong to the terminal they run in.</p>
+    <Outcomes id="type" programs={editors} />
+    <h2>What we saw</h2>
+    <ul>
+      <li>The Arabic layout of Linux sends one old character from the لا key. Qt turns it into two letters, and the others store it as it is.</li>
+      <li>We also tried GTK 4 on X11. The لا key wrote nothing there.</li>
+      <li>When Arabic is the only layout installed, Ctrl+A stops working in Firefox, GTK and Qt. With an English layout beside it, it works everywhere.</li>
+      <li>In Firefox, Shift with the left arrow selects what is on the right in Arabic text. This comes from a setting that can be changed, and there is <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1521586">a report at Mozilla</a>.</li>
+      <li>A double click on ١٢٫٥ in Firefox selects only ١٢.</li>
+      <li>In Vim and Neovim, Backspace removes the lam and the alef together, and a letter with its marks. In Vim the option delcombine corrects this.</li>
+      <li>A program that breaks a choice rule is not wrong. Those are our recommendations.</li>
+    </ul>
+    <h2>How we tested each program</h2>
+    <dl class="topics">{all.map((p) => <div><dt>{p.program}</dt><dd>{p.about.en[0].toUpperCase() + p.about.en.slice(1)}. Version {p.version}.</dd></div>)}</dl>
+    <p>Do you have Windows, a Mac or a phone? We have not tested those yet. <a href={`${repo}/issues`}>Send us the result</a>. <a href="/en/reference/type/use/#test-your-program">How to test is here</a>.</p>
+    </>}
+  </div>
+</Topic>

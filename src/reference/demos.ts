@@ -43,4 +43,13 @@ export const demos: Record<string, Demo> = {
   'num-era': { right: list('١٤٤٧ هـ، ٢٠٢٦ م'), wrong: list('١٤٤٧، ٢٠٢٦') },
   'num-plural': { right: list('٣ كتب', '١١ كتابا'), wrong: list('٣ كتاب', '١١ كتب') },
   'num-two': { right: list('كتاب واحد', 'كتابان'), wrong: list('1 كتاب', '2 كتابان') },
+  'type-back': { right: list('كتبَّ ← كتبَ'), wrong: list('كتبَّ ← كت') },
+  'type-lam': { right: list('سلا ← سل'), wrong: list('سلا ← س') },
+  'type-number': { right: list('[١٢٫٥]'), wrong: list('[١٢]٫٥') },
+  'type-comma': { right: list('[قلم]، كتاب'), wrong: list('[قلم،] كتاب') },
+  'type-word': { right: list('[كِتَابٌ] جديد'), wrong: list('[كِتَ]ابٌ جديد') },
+  'type-select': { right: list('ك[تا]ب'), wrong: list('[ك]تاب') },
+  'type-key': { right: list('ل + ا (حرفان)'), wrong: list('\ufefb (حرف واحد)') },
+  'type-letters': { right: list('مُحَمَّد: مقبول'), wrong: list('مُحَمَّد: مرفوض') },
+  'type-length': { right: list('كِتَابٌ: 4'), wrong: list('كِتَابٌ: 7') },
 };
