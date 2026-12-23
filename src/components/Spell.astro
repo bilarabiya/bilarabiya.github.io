@@ -6,32 +6,34 @@ const say = {
   ar: {
     write: 'اكتب جملة', script: 'تحتاج هذه الأداة إلى JavaScript. القواعد كلها مكتوبة أسفلها.', rules: '/reference/spell/',
     good: 'لا خطأ في هذه الجملة.', one: 'خطأ واحد. اضغط على الصواب ليحل محله.', two: 'خطآن. اضغط على الصواب ليحل محله.', many: '# أخطاء. اضغط على الصواب ليحل محله.', empty: 'اكتب جملة لنفحصها.', failed: 'تعذر تحميل الكلمات. أعد تحميل الصفحة.', loading: 'نحمل الكلمات.',
-    or: 'أو', unsure: 'لا نعرف هذه، وقد تكون صحيحة:', note: 'تعرف هذه الأداة عشرين ألف كلمة شائعة. أما القاموس كله ففي', imla: 'إملاء', page: '/projects/imla/', limit: 'وتفحص كل كلمة وحدها، فلا تكتشف «إن» في موضع «أن».',
-    kinds: { 'spell-known': 'خطأ معروف', 'spell-repeat': 'حرف مكرر', 'spell-space': 'مسافة ناقصة', 'spell-hamza': 'الهمزة', 'spell-slips': 'خطأ شائع' },
+    or: 'أو', unsure: 'لا نعرف هذه، وقد تكون صحيحة:', note: 'تعرف هذه الأداة عشرين ألف كلمة شائعة. أما القاموس كله ففي', imla: 'إملاء', page: '/projects/imla/', limit: 'وتنظر إلى جارات الكلمة، فتكتشف «علي» في موضع «على»، ولا تكتشف «إن» في موضع «أن». تعلمت ذلك من ويكيبيديا العربية (CC BY-SA)، بمشروع', siyaq: 'سياق',
+    kinds: { 'spell-known': 'خطأ معروف', 'spell-repeat': 'حرف مكرر', 'spell-space': 'مسافة ناقصة', 'spell-hamza': 'الهمزة', 'spell-slips': 'خطأ شائع', 'spell-sentence': 'من الجملة' },
   },
   en: {
     write: 'Write a sentence in Arabic', script: 'This needs JavaScript. All the rules are written below it.', rules: '/en/reference/spell/',
     good: 'There is no mistake in this sentence.', one: 'One mistake. Press the right word to put it in.', two: 'Two mistakes. Press the right word to put it in.', many: '# mistakes. Press the right word to put it in.', empty: 'Write a sentence to check it.', failed: 'The words could not be loaded. Reload the page.', loading: 'Loading the words.',
-    or: 'or', unsure: 'We do not know these, and they may be correct:', note: 'This tool knows twenty thousand common words. The whole dictionary is in', imla: 'Imla', page: '/en/projects/imla/', limit: 'It checks each word alone, so it does not notice إن in the place of أن.',
-    kinds: { 'spell-known': 'known mistake', 'spell-repeat': 'repeated letter', 'spell-space': 'missing space', 'spell-hamza': 'the hamza', 'spell-slips': 'common slip' },
+    or: 'or', unsure: 'We do not know these, and they may be correct:', note: 'This tool knows twenty thousand common words. The whole dictionary is in', imla: 'Imla', page: '/en/projects/imla/', limit: 'It also looks at the words around each word, so it notices علي in the place of على, but not إن in the place of أن. It learned that from Arabic Wikipedia (CC BY-SA), through', siyaq: 'Siyaq',
+    kinds: { 'spell-known': 'known mistake', 'spell-repeat': 'repeated letter', 'spell-space': 'missing space', 'spell-hamza': 'the hamza', 'spell-slips': 'common slip', 'spell-sentence': 'from the sentence' },
   },
 }[lang];
 ---
 
 <div class="same paste speller" data-say={JSON.stringify(say)}>
   <label for="sentence">{say.write}</label>
-  <textarea id="sentence" rows="2" dir="rtl" lang="ar" maxlength="400" autocomplete="off" autocapitalize="off" spellcheck="false">ذهبت الى المدرسه مع عبدالله، وكِتَابِي معي. لاكن الدرس كان طويلا جدااا</textarea>
+  <textarea id="sentence" rows="2" dir="rtl" lang="ar" maxlength="400" autocomplete="off" autocapitalize="off" spellcheck="false">ذهبت الى المدرسه مع عبدالله، وحصلت علي كِتَابِي. لاكن الدرس كان طويلا جدااا</textarea>
   <p data-verdict aria-live="polite"></p>
   <p class="checked" dir="rtl" lang="ar" aria-hidden="true"></p>
   <ul></ul>
   <p class="unsure" hidden>{say.unsure} <bdi dir="rtl" lang="ar"></bdi></p>
-  <p class="about"><small>{say.note} <a href={say.page}>{say.imla}</a>. {say.limit}</small></p>
+  <p class="about"><small>{say.note} <a href={say.page}>{say.imla}</a>. {say.limit} <a href="https://github.com/bilarabiya/siyaq">{say.siyaq}</a>.</small></p>
   <noscript><p>{say.script}</p></noscript>
 </div>
 
 <script>
   import { fronts, plain, suggest, words } from '../reference/spell/spelling.js';
   import COMMON from '../reference/spell/known.json';
+  import type { Siyaq } from '../reference/spell/siyaq.js';
+  import data from '../reference/spell/siyaq.bin?url';
 
   const root = document.querySelector<HTMLElement>('.speller');
   if (root) {
@@ -42,6 +44,7 @@ const say = {
     const list = root.querySelector('ul')!;
     const unsure = root.querySelector<HTMLElement>('.unsure')!;
     let common: Set<string> | null = null;
+    let siyaq: Siyaq | null = null;
 
     const known = (word: string) => common!.has(word) || fronts(word).some(([front, rest]: string[]) => front && rest.length > 2 && common!.has(rest));
     const bare = (word: string) => word.replace(/[أإآ]/g, 'ا');
@@ -60,11 +63,13 @@ const say = {
       const parts: Node[] = [];
       const rows: HTMLElement[] = [];
       let last = 0;
+      const seen = new Map(siyaq?.check(text).map((mark) => [mark.start, mark.offered]));
       for (const [from, to] of words(text)) {
         const typed = text.slice(from, to);
         const word = plain(typed);
-        if (word.length < 2 || known(word)) continue;
-        const right: string[] = suggest(word, known).slice(0, 3);
+        const fits = seen.get(from);
+        if (word.length < 2 || (known(word) && !fits)) continue;
+        const right: string[] = known(word) ? [fits!] : suggest(word, known).slice(0, 3);
         if (!right.length) {
           odd.push(typed);
           continue;
@@ -83,7 +88,7 @@ const say = {
           if (i) row.append(` ${say.or} `);
           row.append(button);
         });
-        const rule = kind(word, right[0]);
+        const rule = known(word) ? 'spell-sentence' : kind(word, right[0]);
         row.append(make('a', say.kinds[rule], { href: `${say.rules}#${rule}` }));
         rows.push(row);
       }
@@ -101,6 +106,14 @@ const say = {
       common = new Set(text.trim().split('\n'));
       show();
     }, () => (verdict.textContent = say.failed));
+    new IntersectionObserver(([entry], watch) => {
+      if (!entry.isIntersecting) return;
+      watch.disconnect();
+      import('../reference/spell/siyaq.js').then(({ open }) => open(data)).then((ready) => {
+        siyaq = ready;
+        show();
+      }, () => {});
+    }, { rootMargin: '300px' }).observe(root);
     field.addEventListener('input', show);
   }
 </script>
