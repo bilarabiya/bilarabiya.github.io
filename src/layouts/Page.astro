@@ -103,7 +103,7 @@ const links = en ? [
       </div>
       <div class="rights">
         <p>© {new Date().getFullYear()} Bilarabiya</p>
-        <p>The text is under CC BY 4.0, the code and tests under MIT.</p>
+        <p>{path.startsWith('/en/projects/') ? 'Each program has its own free license, shown on its page.' : 'The text is under CC BY 4.0, the code and tests under MIT.'}</p>
       </div>
     </footer>
     ) : (

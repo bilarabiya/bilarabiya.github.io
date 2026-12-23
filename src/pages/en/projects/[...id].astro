@@ -1,0 +1,12 @@
+---
+import Project from '../../../components/Project.astro';
+import { englishOf, entries, type Entry } from '../../../projects';
+
+export function getStaticPaths() {
+  return entries.filter(englishOf).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props as { entry: Entry };
+---
+
+<Project entry={entry} lang="en" />

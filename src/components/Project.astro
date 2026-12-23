@@ -1,0 +1,161 @@
+---
+import { render } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import Rule from './Rule.astro';
+import Clip from './Clip.astro';
+import { categories } from '../categories';
+import { address, englishOf, partsOf, projects, root, studies, studyAddress, type Entry } from '../projects';
+
+interface Props {
+  entry: Entry;
+  lang?: 'ar' | 'en';
+}
+const { entry, lang = 'ar' } = Astro.props;
+const en = lang === 'en';
+const translation = englishOf(entry);
+const say = en
+  ? { area: 'Area', works: 'Works in', basis: 'Based on', license: 'License', code: 'Source code on', problem: 'Report a problem', here: 'On this page', other: 'العربية' }
+  : { area: 'الباب', works: 'يعمل على', basis: 'أصله', license: 'الرخصة', code: 'الشفرة على', problem: 'أبلغ عن مشكلة', here: 'في هذه الصفحة', other: 'English' };
+const project = projects.find((p) => root(p) === root(entry))!;
+const parts = partsOf(project);
+const category = categories.find((c) => c.id === project.data.category)!;
+const isPart = entry.data.kind === 'part';
+const facts = en ? { ...project.data, ...translation!.data } : project.data;
+const line = en ? translation!.data.line : entry.data.line;
+const other = translation && `${en ? '' : '/en'}${address(entry)}`;
+const title = en ? translation!.data.title : isPart ? `${project.data.name}: ${entry.data.name}` : entry.data.name;
+const { Content, headings } = await render(en ? translation! : entry);
+const sections = headings.filter((h) => h.depth === 2);
+const next = projects[(projects.indexOf(project) + 1) % projects.length];
+const related = en ? [] : studies.filter((s) => project.data.research.includes(s.id));
+const slug = project.data.repo.split('/').pop();
+---
+
+<Page title={title} description={line} other={other}>
+  <header class="title" slot="cover">
+    <h1 class={/^[a-z]/i.test(project.data.name) ? 'latin' : undefined} lang="ar"><bdi>{project.data.name}</bdi></h1>
+    <Rule />
+    <p>{line}</p>
+  </header>
+
+  <article class="project">
+
+    {
+      parts.length > 0 && (
+        <nav class="parts" aria-label={`أقسام ${project.data.name}`}>
+          {[project, ...parts].map((p) => (
+            <a href={address(p)} aria-current={p.id === entry.id ? 'page' : undefined}>
+              {p === project ? 'نظرة عامة' : p.data.name}
+            </a>
+          ))}
+        </nav>
+      )
+    }
+
+    <div class="body">
+      <aside>
+        <dl>
+          <div><dt>{say.area}</dt><dd>{en ? category.en : category.title}</dd></div>
+          <div><dt>{say.works}</dt><dd>{facts.works}</dd></div>
+          {facts.basis && <div><dt>{say.basis}</dt><dd><bdi>{facts.basis}</bdi></dd></div>}
+          <div><dt>{say.license}</dt><dd><bdi dir={en ? 'ltr' : 'rtl'}>{facts.license}</bdi></dd></div>
+        </dl>
+        <ul class="do">
+          <li><a href={project.data.repo}>{say.code} <bdi>GitHub</bdi></a></li>
+          <li><a href={en ? `${project.data.repo}/issues` : `/contribute/?project=${slug}&kind=problem#form`}>{say.problem}</a></li>
+          {other && <li><a href={other} lang={en ? 'ar' : 'en'} hreflang={en ? 'ar' : 'en'}>{say.other}</a></li>}
+        </ul>
+        {
+          sections.length > 2 && (
+            <nav class="contents" aria-label={say.here}>
+              <h2>{say.here}</h2>
+              <ul>{sections.map((s) => <li><a href={`#${s.slug}`}>{s.text}</a></li>)}</ul>
+            </nav>
+          )
+        }
+      </aside>
+      <div class="prose">
+        {isPart && <h2 class="part"><bdi>{entry.data.name}</bdi></h2>}
+        {!isPart && <Clip name={project.data.clip} alt={facts.alt} />}
+        <Content />
+        {
+          related.length > 0 && (
+            <div class="related">
+              <h2>اقرأ عن المشكلة</h2>
+              <ul>{related.map((s) => <li><a href={studyAddress(s)}>{s.data.title}</a></li>)}</ul>
+            </div>
+          )
+        }
+      </div>
+    </div>
+
+    {!en && (
+      <a class="next" href={address(next)}>
+        <span>المشروع التالي</span>
+        <bdi>{next.data.name}</bdi>
+      </a>
+    )}
+  </article>
+</Page>
+
+<script>
+  const en = document.documentElement.lang === 'en';
+  const caption = (p: Element | null, word: string) => {
+    const em = p?.querySelector(':scope > em:only-child');
+    return em?.textContent?.startsWith(word) ? em.textContent : null;
+  };
+  for (const first of document.querySelectorAll<HTMLElement>('.prose p:has(> img)')) {
+    const said = first.nextElementSibling;
+    const second = said?.nextElementSibling ?? null;
+    const then = second?.nextElementSibling ?? null;
+    const before = first.querySelector('img')!;
+    const after = second?.querySelector<HTMLImageElement>(':scope > img');
+    const a = caption(said, en ? 'Before:' : 'قبل:');
+    const b = caption(then, en ? 'After:' : 'بعد:');
+    if (!said || !second || !then || !after || !a || !b) continue;
+    if (before.getAttribute('width') !== after.getAttribute('width') || before.getAttribute('height') !== after.getAttribute('height')) continue;
+    const figure = document.createElement('figure');
+    figure.className = 'compare';
+    const stage = document.createElement('div');
+    stage.className = 'stage';
+    const range = document.createElement('input');
+    range.type = 'range';
+    range.dir = 'ltr';
+    range.value = '50';
+    range.setAttribute('aria-label', en ? 'Drag to compare before and after' : 'اسحب لتقارن بين قبل وبعد');
+    const move = () => stage.style.setProperty('--at', `${range.value}%`);
+    range.addEventListener('input', move);
+    move();
+    after.classList.add('after');
+    stage.append(before, after, range);
+    const words = document.createElement('figcaption');
+    for (const text of [a, b]) {
+      const span = document.createElement('span');
+      span.textContent = text;
+      words.append(span);
+    }
+    figure.append(stage, words);
+    first.before(figure);
+    for (const old of [first, said, second, then]) old.remove();
+  }
+
+  for (const pre of document.querySelectorAll<HTMLElement>('.prose pre')) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    const copy = en ? 'Copy' : 'نسخ';
+    button.textContent = copy;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.textContent?.trimEnd() ?? '');
+        button.textContent = en ? 'Copied' : 'تم النسخ';
+      } catch {
+        button.textContent = en ? 'Could not copy' : 'تعذر النسخ';
+      }
+      setTimeout(() => (button.textContent = copy), 1600);
+    });
+    const frame = document.createElement('div');
+    frame.className = 'code';
+    pre.replaceWith(frame);
+    frame.append(pre, button);
+  }
+</script>

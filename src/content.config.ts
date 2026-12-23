@@ -32,6 +32,18 @@ const projects = defineCollection({
     ]),
 });
 
+const english = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/english' }),
+  schema: z.object({
+    line: z.string(),
+    works: z.string(),
+    basis: z.string().optional(),
+    license: z.string(),
+    alt: z.string(),
+    title: z.string(),
+  }),
+});
+
 const research = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/research' }),
   schema: z.object({
@@ -43,4 +55,4 @@ const research = defineCollection({
   }),
 });
 
-export const collections = { projects, research };
+export const collections = { projects, english, research };
