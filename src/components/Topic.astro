@@ -1,22 +1,23 @@
 ---
 import Page from '../layouts/Page.astro';
-import { home, langOf, parts } from '../reference/topics';
+import { home, langOf, parts, topics, type Id } from '../reference/topics';
 
-interface Props { title: string; description: string; line: string }
-const { title, description, line } = Astro.props;
+interface Props { id: Id; title: string; description: string; line: string }
+const { id, title, description, line } = Astro.props;
 const path = Astro.url.pathname;
 const lang = langOf(path);
-const base = home(lang);
-const other = path.replace(base, home(lang === 'en' ? 'ar' : 'en'));
+const topic = topics[id];
+const base = home(id, lang);
+const other = topic.english ? path.replace(base, home(id, lang === 'en' ? 'ar' : 'en')) : undefined;
 ---
 
 <Page title={title} description={description} other={other}>
   <header class="title brief" slot="cover">
-    <p class="trail">{lang === 'ar' ? <a href="/reference/">المرجع</a> : <span>The Arabic reference</span>}<a href={other} lang={lang === 'ar' ? 'en' : 'ar'}>{lang === 'ar' ? 'English' : 'العربية'}</a></p>
-    <h1>{lang === 'ar' ? 'البحث' : 'Search'}</h1>
+    <p class="trail">{lang === 'ar' ? <a href="/reference/">المرجع</a> : <span>The Arabic reference</span>}{other && <a href={other} lang={lang === 'ar' ? 'en' : 'ar'}>{lang === 'ar' ? 'English' : 'العربية'}</a>}</p>
+    <h1>{topic.title[lang]}</h1>
     <p>{line}</p>
   </header>
-  <nav class="parts tabs" aria-label={lang === 'ar' ? 'أقسام مرجع البحث' : 'Parts of the search reference'}>
+  <nav class="parts tabs" aria-label={lang === 'ar' ? `أقسام مرجع ${topic.title.ar}` : `Parts of the reference: ${topic.title.en}`}>
     {parts.map((p) => <a href={base + p.to} aria-current={path === base + p.to ? 'page' : undefined}>{p.text[lang]}</a>)}
   </nav>
   <slot />

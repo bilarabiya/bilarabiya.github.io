@@ -1,0 +1,90 @@
+---
+import { langOf } from '../reference/topics';
+
+const lang = langOf(Astro.url.pathname);
+const say = {
+  ar: {
+    label: 'ألصق هنا نصا نسخته من ملف', private: 'يفحص في متصفحك، ولا يرسل إلى أحد.', script: 'تحتاج هذه الأداة إلى JavaScript. القواعد كلها مكتوبة أسفلها.',
+    empty: 'ألصق نصا لنفحصه.', none: 'لم نجد فيه خللا مما نعرفه. وقد يخفى علينا غيره، فقارنه بالصفحة.', some: 'في هذا النص خلل أصابه عند النسخ:',
+    fixed: 'النص بلا حروف خفية ولا أشكال قديمة ولا تطويل', copy: 'انسخه', copied: 'نسخ', again: 'أما ترتيب الحروف والكلمات فلا يصلح بالتخمين. أعد النسخ ببرنامج آخر.',
+    faults: {
+      'copy-order': 'كلمات مقلوبة', 'copy-lam-alef': '«لا» معكوسة', 'copy-marks': 'تشكيل انفصل عن حرفه', 'copy-words': 'حروف انفصلت عن كلماتها',
+      'copy-replacement': 'رموز مجهولة مكان الحروف', 'copy-letters': 'أشكال حروف قديمة', 'copy-clean': 'حروف خفية', 'copy-tatweel': 'تطويل',
+    },
+  },
+  en: {
+    label: 'Paste text you copied from a file', private: 'It is checked in your browser and sent to no one.', script: 'This needs JavaScript. All the rules are written below it.',
+    empty: 'Paste some text to check it.', none: 'We found none of the faults we know. There may be others, so compare it with the page.', some: 'Copying damaged this text:',
+    fixed: 'The text without invisible characters, old shapes or tatweel', copy: 'Copy it', copied: 'Copied', again: 'The order of letters and words cannot be repaired by guessing. Copy it again with another program.',
+    faults: {
+      'copy-order': 'Reversed words', 'copy-lam-alef': 'Lam alef reversed', 'copy-marks': 'Marks away from their letters', 'copy-words': 'Letters cut off from their words',
+      'copy-replacement': 'Unknown symbols in place of letters', 'copy-letters': 'Old letter shapes', 'copy-clean': 'Invisible characters', 'copy-tatweel': 'Tatweel',
+    },
+  },
+}[lang];
+const sample = '\u202bقال اإلمام: هذا بيان لألمة\u202c';
+---
+
+<div class="same paste" data-say={JSON.stringify(say)}>
+  <label for="pasted">{say.label}</label>
+  <textarea id="pasted" lang="ar" dir="rtl" rows="3" maxlength="20000" autocomplete="off" autocapitalize="off" spellcheck="false" set:text={sample} />
+  <small>{say.private}</small>
+  <div class="answer" aria-live="polite">
+    <p data-verdict></p>
+    <ul data-why></ul>
+    <p data-again hidden>{say.again}</p>
+  </div>
+  <div data-fixed hidden>
+    <p><span>{say.fixed}</span> <button type="button">{say.copy}</button></p>
+    <p class="fixed" lang="ar" dir="rtl"></p>
+  </div>
+  <noscript><p>{say.script}</p></noscript>
+</div>
+
+<script>
+  import { clean, inspect } from '../reference/copy/copied.js';
+
+  const place = document.querySelector<HTMLElement>('.paste');
+  if (place) {
+    const say = JSON.parse(place.dataset.say!);
+    const field = place.querySelector('textarea')!;
+    const verdict = place.querySelector<HTMLElement>('[data-verdict]')!;
+    const why = place.querySelector<HTMLElement>('[data-why]')!;
+    const again = place.querySelector<HTMLElement>('[data-again]')!;
+    const fixed = place.querySelector<HTMLElement>('[data-fixed]')!;
+    const button = fixed.querySelector('button')!;
+    const beyond = ['copy-order', 'copy-lam-alef', 'copy-marks', 'copy-words', 'copy-replacement'];
+
+    const show = () => {
+      const text = field.value;
+      const found: { rule: string; times: number; words: string[] }[] = text.trim() ? inspect(text) : [];
+      place.classList.toggle('no', found.length > 0);
+      verdict.textContent = !text.trim() ? say.empty : found.length ? say.some : say.none;
+      why.replaceChildren(...found.map(({ rule, times, words }) => {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = `#${rule}`;
+        link.textContent = say.faults[rule];
+        const seen = document.createElement('bdi');
+        seen.textContent = words.length ? words.join('، ') : String(times);
+        item.append(link, ' ', seen);
+        return item;
+      }));
+      again.hidden = !found.some(({ rule }) => beyond.includes(rule));
+      const better = clean(text);
+      fixed.hidden = better === text;
+      fixed.querySelector('.fixed')!.textContent = better;
+    };
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(clean(field.value));
+        button.textContent = say.copied;
+        setTimeout(() => (button.textContent = say.copy), 1800);
+      } catch {
+        getSelection()?.selectAllChildren(fixed.querySelector('.fixed')!);
+      }
+    });
+    field.addEventListener('input', show);
+    show();
+  }
+</script>

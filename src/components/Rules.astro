@@ -2,30 +2,38 @@
 import Topic from './Topic.astro';
 import Law from './Law.astro';
 import Same from './Same.astro';
-import { groups, langOf, laws, levels, repo, topic } from '../reference/topics';
-import raw from '../reference/search/cases.jsonl?raw';
-import { Content as Problem } from '../reference/search/problem.md';
-import { Content as Choices } from '../reference/search/choices.md';
-import { Content as ProblemEn } from '../reference/search/problem.en.md';
-import { Content as ChoicesEn } from '../reference/search/choices.en.md';
+import Paste from './Paste.astro';
+import { langOf, repo, topics, type Id } from '../reference/topics';
 
+interface Props { id: Id }
+const { id } = Astro.props;
+const topic = topics[id];
 const lang = langOf(Astro.url.pathname);
+const { groups, laws, levels, cases } = topic;
+const pages = import.meta.glob<{ Content: any }>('../reference/*/*.md', { eager: true });
+const page = (name: string) => pages[`../reference/${id}/${name}${lang === 'en' ? '.en' : ''}.md`].Content;
 const say = {
   ar: {
-    title: 'مرجع البحث', description: 'متى تتساوى كلمتان عربيتان في البحث ومتى لا تتساويان: القواعد وأسبابها ومصادرها وحالات الاختبار.', line: 'متى تكون الكلمتان كلمة واحدة، ومتى لا تكونان.',
-    index: 'فهرس القواعد', rules: 'القواعد', close: 'أغلق القائمة', filter: 'ابحث في القواعد', none: 'لا قاعدة بهذه الكلمات.', glance: 'نظرة سريعة', try: 'جرب كلمتين', choices: 'أين يختلف الناس',
+    ...{
+      search: { title: 'مرجع البحث', description: 'متى تتساوى كلمتان عربيتان في البحث ومتى لا تتساويان: القواعد وأسبابها ومصادرها وحالات الاختبار.', try: 'جرب كلمتين' },
+      copy: { title: 'مرجع النسخ واستخراج النص', description: 'كيف يخرج النص العربي سليما من ملفات PDF: القواعد وأسبابها ومصادرها وملفات الاختبار، وأداة تفحص نصا نسخته.', try: 'افحص نصا نسخته' },
+    }[id],
+    index: 'فهرس القواعد', rules: 'القواعد', close: 'أغلق القائمة', filter: 'ابحث في القواعد', none: 'لا قاعدة بهذه الكلمات.', glance: 'نظرة سريعة', choices: 'أين يختلف الناس',
     edition: 'الإصدار', files: 'الملفات على', fix: 'صحح قاعدة', copy: 'انسخ الرابط', copied: 'نسخ الرابط', address: 'الرابط في شريط العنوان',
   },
   en: {
-    title: 'Searching Arabic text', description: 'When two Arabic words are equal in a search and when they are not: the rules, the reasons, the sources and the test cases.', line: 'When two words are the same word, and when they are not.',
-    index: 'All rules', rules: 'Rules', close: 'Close the list', filter: 'Search the rules', none: 'No rule has these words.', glance: 'At a glance', try: 'Try two words', choices: 'Where people disagree',
+    ...{
+      search: { title: 'Searching Arabic text', description: 'When two Arabic words are equal in a search and when they are not: the rules, the reasons, the sources and the test cases.', try: 'Try two words' },
+      copy: { title: 'Copying Arabic text', description: 'How Arabic text comes out of PDF files intact: the rules, the reasons, the sources, the test files, and a tool that checks text you copied.', try: 'Check text you copied' },
+    }[id],
+    index: 'All rules', rules: 'Rules', close: 'Close the list', filter: 'Search the rules', none: 'No rule has these words.', glance: 'At a glance', choices: 'Where people disagree',
     edition: 'Version', files: 'Files on', fix: 'Correct a rule', copy: 'Copy link', copied: 'Link copied', address: 'The link is in the address bar',
   },
 }[lang];
-const cases = raw.trim().split('\n').map((line) => JSON.parse(line));
+const [Problem, Choices] = [page('problem'), page('choices')];
 ---
 
-<Topic title={say.title} description={say.description} line={say.line}>
+<Topic id={id} title={say.title} description={say.description} line={topic.line[lang]}>
   <div class="here">
     <button type="button" popovertarget="laws"><span>{say.index}</span><b data-here></b></button>
   </div>
@@ -51,7 +59,7 @@ const cases = raw.trim().split('\n').map((line) => JSON.parse(line));
     </nav>
 
     <div class="prose">
-      {lang === 'ar' ? <Problem /> : <ProblemEn />}
+      <Problem />
 
       <h2 id="glance">{say.glance}</h2>
       {
@@ -64,20 +72,20 @@ const cases = raw.trim().split('\n').map((line) => JSON.parse(line));
       }
 
       <h2 id="try">{say.try}</h2>
-      <Same />
+      {id === 'search' ? <Same /> : <Paste />}
 
       {
         groups.map((g) => (
           <>
             <h2 id={g.id}>{g.title[lang]}</h2>
-            {g.laws.map((r) => <Law law={r} cases={cases.filter((c) => c.rule === r.name)} />)}
+            {g.laws.map((r) => <Law id={id} law={r} cases={cases.filter((c) => c.rule === r.name)} />)}
           </>
         ))
       }
 
       <h2 id="choices">{say.choices}</h2>
-      {lang === 'ar' ? <Choices /> : <ChoicesEn />}
-      {lang === 'ar' && <p>القصة وراء هذه القواعد في مقال <a href="/research/search/">لماذا لا يجد البحث الكلمة؟</a></p>}
+      <Choices />
+      {lang === 'ar' && id === 'search' && <p>القصة وراء هذه القواعد في مقال <a href="/research/search/">لماذا لا يجد البحث الكلمة؟</a></p>}
     </div>
   </div>
 </Topic>

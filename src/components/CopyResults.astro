@@ -1,0 +1,92 @@
+---
+import Topic from './Topic.astro';
+import Outcomes, { type Program } from './Outcomes.astro';
+import { langOf, repo } from '../reference/topics';
+import results from '../reference/copy/results.json';
+
+const all = results as unknown as Program[];
+const [readers, makers] = ['read', 'make'].map((kind) => all.filter((p) => p.kind === kind));
+const example = all.find((p) => p.kind === 'example')!;
+const lang = langOf(Astro.url.pathname);
+const say = {
+  ar: { title: 'نتائج البرامج في النسخ', description: 'ما وجدناه حين جربنا قواعد النسخ على قارئات PDF وصانعيها: Poppler و MuPDF و PDFium و PDF.js و Chromium و Typst وغيرها.', line: 'ما يخرج حين تنسخ العربية من ملف، وما يكتبه في الملف من صنعه.' },
+  en: { title: 'Arabic copying results by program', description: 'What we found when we ran the copying rules on programs that read and make PDF files: Poppler, MuPDF, PDFium, PDF.js, Chromium, Typst and others.', line: 'What comes out when you copy Arabic from a file, and what programs write into the files they make.' },
+}[lang];
+const date = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(all[0].date));
+---
+
+<Topic id="copy" title={say.title} description={say.description} line={say.line}>
+  <div class="outcomes prose">
+    {lang === 'ar' ? <>
+    <h2 id="readers">من يقرأ الملفات</h2>
+    <p>
+      جربنا الحالات في {date}. «نعم» تعني أن حالات القاعدة كلها نجحت، و«بعضها» أن بعضها نجح. وفي السطر الأخير تجربة أخرى: تسعة سطور عربية في ستة
+      ملفات سليمة صنعتها برامج معروفة، وكم سطرا منها خرج كما كتب.
+    </p>
+    <Outcomes id="copy" programs={readers} />
+    <p>
+      والقارئ القصير الذي كتبناه <a href="/reference/copy/use/">مثالا</a> يخرج {example.lines![0]} سطرا من {example.lines![1]}. ليس هو أفضل من هذه البرامج، فهي تفتح ملفات لا يفتحها.
+      لكنه يبين أن النص موجود في الملف، وأن إخراجه سليما ممكن.
+    </p>
+
+    <h2 id="makers">من يصنع الملفات</h2>
+    <p>أعطينا كل برنامج السطور نفسها مرتين: بخط يرسم الحرف قطعة واحدة، وبخط يرسم الجسم وحده والنقط وحدها. ثم فتحنا الملف ونظرنا في ما كتب فيه. «بعضها» تعني أن أحد الملفين سليم.</p>
+    <Outcomes id="copy" programs={makers} />
+    <p>الصفحة سليمة لمن ينظر إليها في ثمانية من الملفات العشرة، والفرق في النص الذي تحتها. أما ملفا <bdi>fpdf2</bdi> فتنفصل فيهما حروف الكلمة المشكولة في الرسم أيضا.</p>
+
+    <h2>ما رأيناه</h2>
+    <ul>
+      <li>«لا» المعكوسة هي الخطأ الذي يقع فيه أكثر القارئات، والملف بريء منه: الحرفان فيه مرتبان.</li>
+      <li>الخط الذي يرسم الحرف قطعا، مثل <bdi>Noto Naskh Arabic</bdi>، أصعب على الجميع. وفي <bdi>WeasyPrint</bdi> تضيع معه حروف من الملف، وهي <a href="https://github.com/Kozea/WeasyPrint/issues/2841">مشكلة معروفة عندهم</a>. ويكرر <bdi>Typst</bdi> الحرف مع كل قطعة، ويترك <bdi>fpdf2</bdi> القطعة الثانية بلا نص.</li>
+      <li>تسقط من ملف <bdi>Cairo</bdi> المسافة التي بين كلمة إنجليزية والكلمة العربية بعدها.</li>
+      <li>يخرج <bdi>Ghostscript</bdi> النص بترتيب رسمه من اليسار، فلا تصح فيه قاعدة تعتمد على الترتيب.</li>
+      <li>الذي يخالف قاعدة اختيار ليس مخطئا، فهي توصيتنا.</li>
+    </ul>
+
+    <h2>كيف جربنا كل برنامج</h2>
+    <dl class="topics">
+      {[...readers, ...makers].map((p) => <div><dt><bdi>{p.program}</bdi></dt><dd>{p.about.ar}. الإصدار <bdi>{p.version}</bdi>.</dd></div>)}
+    </dl>
+    <p>
+      النسخة الثانية من <bdi>Poppler</bdi> هي <a href="/projects/poppler-arabic/">التي أصلحناها نحن</a>، واختبرناها كما اختبرنا غيرها، وما زال فيها ما يصلح. وبرنامج العرض قد يخرج
+      نصا غير الذي تخرجه مكتبته، فالجدول عن المكتبة.
+    </p>
+    <p>جربت برنامجا آخر؟ <a href="/contribute/?project=arabic-reference&kind=result#form">أرسل لنا النتيجة</a>. و<a href="/reference/copy/use/#اختبر-برنامجك">طريقة الاختبار هنا</a>.</p>
+    </> : <>
+    <h2 id="readers">Programs that read files</h2>
+    <p>
+      We ran the cases on {date}. “Yes” means every case of the rule passed, and “some” means some of them did. The last row is another test: nine lines of
+      Arabic in six sound files made by well known programs, and how many of those lines came out as written.
+    </p>
+    <Outcomes id="copy" programs={readers} />
+    <p>
+      The short reader we wrote <a href="/en/reference/copy/use/">as an example</a> gets {example.lines![0]} lines of {example.lines![1]}. It is not better than these programs, which open
+      files that it cannot. But it shows that the text is in the file, and that taking it out intact is possible.
+    </p>
+
+    <h2 id="makers">Programs that make files</h2>
+    <p>We gave each program the same lines twice: in a font that draws each letter whole, and in one that draws the body and the dots separately. Then we opened the file and looked at what was written in it. “Some” means one of the two files is sound.</p>
+    <Outcomes id="copy" programs={makers} />
+    <p>In eight of the ten files the page looks right, and the difference is in the text beneath it. In the two fpdf2 files the letters of words with vowel marks are also drawn apart.</p>
+
+    <h2>What we saw</h2>
+    <ul>
+      <li>Most readers reverse lam alef, and the file is not to blame: it holds the two letters in order.</li>
+      <li>A font that draws letters in pieces, such as Noto Naskh Arabic, is harder for everyone. With it, letters go missing from WeasyPrint's file, which is <a href="https://github.com/Kozea/WeasyPrint/issues/2841">a problem they know about</a>. Typst repeats the letter with every piece, and fpdf2 leaves the second piece without text.</li>
+      <li>Cairo's file loses the space between an English word and the Arabic word after it.</li>
+      <li>Ghostscript gives the text in the order it is drawn, from the left, so it cannot pass a rule that depends on order.</li>
+      <li>A program that breaks a choice rule is not wrong. Those are our recommendations.</li>
+    </ul>
+
+    <h2>How we tested each program</h2>
+    <dl class="topics">
+      {[...readers, ...makers].map((p) => <div><dt>{p.program}</dt><dd>{p.about.en[0].toUpperCase() + p.about.en.slice(1)}. Version {p.version}.</dd></div>)}
+    </dl>
+    <p>
+      The second Poppler is <a href="https://github.com/bilarabiya/poppler-arabic">the one we fixed ourselves</a>. We tested it like the others, and it still has faults to fix. A viewer may
+      give different text from its library, so the table is about the library.
+    </p>
+    <p>Tested another program? <a href={`${repo}/issues`}>Send us the result</a>. <a href="/en/reference/copy/use/#test-your-program">How to test is here</a>.</p>
+    </>}
+  </div>
+</Topic>

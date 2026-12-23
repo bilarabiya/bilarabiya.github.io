@@ -1,44 +1,21 @@
 ---
 import Topic from './Topic.astro';
-import { home, langOf, laws, levels, repo } from '../reference/topics';
+import Outcomes, { type Program } from './Outcomes.astro';
+import { langOf, repo } from '../reference/topics';
 import results from '../reference/search/results.json';
 
 const lang = langOf(Astro.url.pathname);
-const said: Record<string, string> = { ar: { passed: 'نعم', partly: 'بعضها', failed: 'لا' }, en: { passed: 'yes', partly: 'some', failed: 'no' } }[lang];
 const say = {
-  ar: { title: 'نتائج البرامج في البحث', description: 'ما وجدناه حين جربنا قواعد البحث العربي على ICU و Chromium و SQLite و ripgrep ويسر.', line: 'ما يلقاه من يبحث بالعربية في برامج يستعملها الناس.', table: 'جدول النتائج', rule: 'القاعدة', untested: 'لم تجرب' },
-  en: { title: 'Arabic search results by program', description: 'What we found when we ran the Arabic search rules on ICU, Chromium, SQLite, ripgrep and yusr.', line: 'What people searching in Arabic meet in programs they use.', table: 'Table of results', rule: 'Rule', untested: 'not tested' },
+  ar: { title: 'نتائج البرامج في البحث', description: 'ما وجدناه حين جربنا قواعد البحث العربي على ICU و Chromium و SQLite و ripgrep ويسر.', line: 'ما يلقاه من يبحث بالعربية في برامج يستعملها الناس.' },
+  en: { title: 'Arabic search results by program', description: 'What we found when we ran the Arabic search rules on ICU, Chromium, SQLite, ripgrep and yusr.', line: 'What people searching in Arabic meet in programs they use.' },
 }[lang];
-const outcome = (p: (typeof results)[number], name: string) => (p.rules as Record<string, string>)[name];
 const date = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(results[0].date));
 ---
 
-<Topic title={say.title} description={say.description} line={say.line}>
+<Topic id="search" title={say.title} description={say.description} line={say.line}>
   <div class="outcomes prose">
     <p>{lang === 'ar' ? `جربنا الحالات في ${date}. «نعم» تعني أن حالات القاعدة كلها نجحت، والنقطة تعني أن البرنامج لا يقدم هذا الوضع أو أن وصلتنا لا تجربه.` : `We ran the cases on ${date}. “Yes” means every case of the rule passed. A dot means the program does not have that mode, or our adapter does not test it.`}</p>
-    <div class="grid" role="region" aria-label={say.table} tabindex="0">
-      <table>
-        <thead>
-          <tr><th scope="col">{say.rule}</th>{results.map((p) => <th scope="col"><bdi>{p.program}</bdi><small><bdi>{p.version.split('.').slice(0, 2).join('.')}</bdi></small></th>)}</tr>
-        </thead>
-        {
-          levels.map((l) => (
-            <tbody>
-              <tr class="of"><th scope="rowgroup" colspan={results.length + 1}><span class="level" data-level={l.id}>{l.name[lang]}</span></th></tr>
-              {laws.filter((r) => r.level === l.id && results.some((p) => outcome(p, r.name))).map((r) => (
-                <tr>
-                  <th scope="row"><a href={`${home(lang)}#${r.name}`}>{r.title[lang]}</a></th>
-                  {results.map((p) => {
-                    const o = outcome(p, r.name);
-                    return <td class={o}>{o ? said[o] : <span aria-label={say.untested}>·</span>}</td>;
-                  })}
-                </tr>
-              ))}
-            </tbody>
-          ))
-        }
-      </table>
-    </div>
+    <Outcomes id="search" programs={results as Program[]} />
 
     {lang === 'ar' ? <>
     <h2>كيف نقرأ الجدول</h2>

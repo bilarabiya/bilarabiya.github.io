@@ -1,8 +1,8 @@
 ---
-import { langOf, levels, topic } from '../reference/topics';
+import { langOf, levels, topics } from '../reference/topics';
 
 const lang = langOf(Astro.url.pathname);
-const rules = Object.fromEntries(topic.rules.map((r) => [r.name, { title: r.title[lang], level: r.level }]));
+const rules = Object.fromEntries(topics.search.laws.map((r) => [r.name, { title: r.title[lang], level: r.level }]));
 const names = Object.fromEntries(levels.map((l) => [l.id, l.name[lang]]));
 const say = {
   ar: {

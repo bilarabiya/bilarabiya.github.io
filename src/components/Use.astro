@@ -1,19 +1,31 @@
 ---
 import Topic from './Topic.astro';
-import { langOf, repo } from '../reference/topics';
-import * as ar from '../reference/search/use.md';
-import * as en from '../reference/search/use.en.md';
+import { langOf, repo, type Id } from '../reference/topics';
+
+interface Props { id: Id }
+const { id } = Astro.props;
+const pages = import.meta.glob<{ Content: any; getHeadings: () => { depth: number; slug: string; text: string }[] }>('../reference/*/use*.md', { eager: true });
 
 const lang = langOf(Astro.url.pathname);
-const { Content, getHeadings } = { ar, en }[lang];
+const { Content, getHeadings } = pages[`../reference/${id}/use${lang === 'en' ? '.en' : ''}.md`];
 const sections = getHeadings().filter((h) => h.depth === 2);
 const say = {
-  ar: { title: 'طبق قواعد البحث', description: 'كيف تجعل بحث برنامجك يجد العربية كيفما كتبت، وكيف تختبره بحالات المرجع.', line: 'شفرة جاهزة، وما ينبغي تجنبه، وكيف تختبر برنامجك.', here: 'في هذه الصفحة', files: 'الملفات على' },
-  en: { title: 'Use the search rules', description: 'How to make your program find Arabic however it was written, and how to test it with the cases.', line: 'Ready code, what to avoid, and how to test your program.', here: 'On this page', files: 'Files on' },
+  ar: {
+    ...{
+      search: { title: 'طبق قواعد البحث', description: 'كيف تجعل بحث برنامجك يجد العربية كيفما كتبت، وكيف تختبره بحالات المرجع.', line: 'شفرة جاهزة، وما ينبغي تجنبه، وكيف تختبر برنامجك.' },
+      copy: { title: 'طبق قواعد النسخ', description: 'كيف تقرأ النص العربي من ملفات PDF، وكيف تصنع ملفا يخرج نصه سليما، وكيف تختبر برنامجك.', line: 'لمن يقرأ ملفات PDF، ولمن يصنعها، ولمن يستخرج نصها.' },
+    }[id],
+    here: 'في هذه الصفحة', files: 'الملفات على' },
+  en: {
+    ...{
+      search: { title: 'Use the search rules', description: 'How to make your program find Arabic however it was written, and how to test it with the cases.', line: 'Ready code, what to avoid, and how to test your program.' },
+      copy: { title: 'Use the copying rules', description: 'How to read Arabic from PDF files, how to make files whose text comes out intact, and how to test your program.', line: 'For programs that read PDF files, make them, or extract their text.' },
+    }[id],
+    here: 'On this page', files: 'Files on' },
 }[lang];
 ---
 
-<Topic title={say.title} description={say.description} line={say.line}>
+<Topic id={id} title={say.title} description={say.description} line={say.line}>
   <div class="body reference">
     <aside>
       <nav class="contents" aria-label={say.here}>

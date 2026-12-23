@@ -292,6 +292,15 @@ input[aria-invalid='true'] { border-color: var(--wrong); }
 .same [data-verdict] { font-size: 1.3125rem; font-weight: 600; }
 .same.no [data-verdict] { color: var(--wrong); }
 .same ul { list-style: none; padding: 0; margin-top: 0.4rem; }
+.paste textarea { display: block; width: 100%; margin-top: 0.4rem; font-size: 1.375rem; line-height: 1.9; resize: vertical; }
+.paste small { color: var(--soft); font-size: 1rem; }
+.paste .answer { min-height: 0; }
+.paste li bdi { color: var(--soft); margin-inline-start: 0.6rem; }
+.paste [data-again] { margin-top: 0.6rem; }
+.paste [data-fixed] { margin-top: 1rem; padding-top: 0.8rem; border-top: 1px solid var(--edge); }
+.paste [data-fixed] p:first-child { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; color: var(--soft); }
+.paste button { border: 0; background: none; padding: 0; font: inherit; color: var(--link); cursor: pointer; text-decoration: underline; }
+.paste .fixed { margin-top: 0.2rem; font-size: 1.375rem; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 14rem; overflow-y: auto; }
 
 .brief { padding-block: 0 1.75rem; }
 .brief h1 { font-size: clamp(2.5rem, 6vw, 3.75rem); line-height: 1.5; }
@@ -370,6 +379,9 @@ input[aria-invalid='true'] { border-color: var(--wrong); }
 .cases summary { cursor: pointer; color: var(--link); width: fit-content; }
 .prose .cases ul { list-style: none; padding: 0; margin-top: 0.4rem; }
 .prose .cases li { margin: 0; padding-block: 0.3rem; border-top: 1px solid var(--hair); display: grid; grid-template-columns: 7rem minmax(0, 1fr) auto; gap: 0 1rem; align-items: baseline; font-size: 1.125rem; }
+.prose .cases .file { grid-template-columns: 11rem minmax(0, 1fr); }
+.cases .file bdi { display: block; }
+.cases .file a bdi { font-family: var(--code); font-size: 0.875rem; }
 .cases small { color: var(--soft); font-size: 0.95rem; }
 .cases em { grid-column: 2 / -1; font-style: normal; font-size: 0.95rem; line-height: 1.6; color: var(--link); }
 .cases mark { background: color-mix(in srgb, var(--gold) 32%, transparent); color: inherit; }
@@ -392,6 +404,7 @@ input[aria-invalid='true'] { border-color: var(--wrong); }
 .grid .failed { color: var(--wrong); }
 .grid .partly { color: var(--link); }
 .grid .passed { font-weight: 600; }
+.grid .lines td { white-space: nowrap; }
 
 footer { background: var(--deep); color: var(--on-deep); font-size: 1.0625rem; }
 .map { width: min(100% - 2.5rem, var(--wide)); margin-inline: auto; padding-block: 3rem 3.5rem; display: grid; grid-template-columns: 1.5fr 1fr 1.4fr 1fr; gap: 2rem 3rem; }

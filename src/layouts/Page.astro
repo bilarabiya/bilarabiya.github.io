@@ -17,7 +17,8 @@ const site = en ? 'Bilarabiya' : 'بالعربية';
 const full = title ? `${title} | ${site}` : site;
 const url = new URL(Astro.url.pathname, Astro.site);
 const links = en ? [
-  { to: '/en/reference/search/', text: 'Reference' },
+  { to: '/en/reference/search/', text: 'Searching' },
+  { to: '/en/reference/copy/', text: 'Copying' },
   { to: 'https://github.com/bilarabiya', text: 'GitHub' },
 ] : [
   { to: '/about/', text: 'الفكرة' },
@@ -117,6 +118,7 @@ const links = en ? [
             {studies.map((s) => <li><a href={studyAddress(s)}>{s.data.title}</a></li>)}
             <li><a href="/research/#open">أسئلة مفتوحة</a></li>
             <li><a href="/reference/search/">مرجع البحث</a></li>
+            <li><a href="/reference/copy/">مرجع النسخ</a></li>
           </ul>
         </nav>
         <nav aria-label="شارك">
