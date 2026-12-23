@@ -1,0 +1,95 @@
+---
+import { langOf } from '../reference/topics';
+
+const lang = langOf(Astro.url.pathname);
+const say = {
+  ar: {
+    label: 'ضع كل اسم في سطر', value: 'رتب الأسماء المرقمة بقيمة الرقم', names: 'أهمل المسافات في أسماء الأشخاص', arabic: 'بقواعد العربية', codes: 'بأرقام الحروف',
+    empty: 'اكتب اسمين أو أكثر لترى الترتيبين.', same: 'الترتيبان متفقان في هذه القائمة.', moved: 'بين الترتيبين أسماء تغير موضعها، وهي الملونة:',
+    copy: 'انسخ القائمة مرتبة', copied: 'نسخت', script: 'تحتاج هذه الأداة إلى JavaScript. القواعد كلها مكتوبة أسفلها.',
+  },
+  en: {
+    label: 'Put each name on a line', value: 'Sort numbered names by value', names: 'Ignore spaces in names of people', arabic: 'By the Arabic rules', codes: 'By character numbers',
+    empty: 'Write two names or more to see both orders.', same: 'Both orders agree for this list.', moved: 'The coloured names have a different place in each order:',
+    copy: 'Copy the sorted list', copied: 'Copied', script: 'This needs JavaScript. All the rules are written below it.',
+  },
+}[lang];
+const sample = ['محمد', 'احمد', 'پروين', 'سعيد', 'إبراهيم', 'مُحَمَّد', 'أحمد', 'ابراهيم'].join('\n');
+---
+
+<div class="same paste listing" data-say={JSON.stringify(say)}>
+  <label for="names">{say.label}</label>
+  <textarea id="names" lang="ar" dir="rtl" rows="8" maxlength="20000" autocomplete="off" autocapitalize="off" spellcheck="false" set:text={sample} />
+  <p class="ticks">
+    <label><input type="checkbox" name="value" /> {say.value}</label>
+    <label><input type="checkbox" name="names" /> {say.names}</label>
+  </p>
+  <p data-verdict aria-live="polite"></p>
+  <div class="orders">
+    <section><h3>{say.arabic}</h3><ol lang="ar" dir="rtl" data-order="arabic"></ol></section>
+    <section><h3>{say.codes}</h3><ol lang="ar" dir="rtl" data-order="codes"></ol></section>
+  </div>
+  <p data-copy><button type="button">{say.copy}</button></p>
+  <noscript><p>{say.script}</p></noscript>
+</div>
+
+<script>
+  import { order } from '../reference/sort/sorting.js';
+
+  const kept = (one: string[], other: string[]) => {
+    const place = new Map(other.map((word, i) => [word, i]));
+    const ends: number[] = [];
+    const held: number[] = [];
+    const before: number[] = [];
+    one.forEach((word, i) => {
+      const at = place.get(word)!;
+      let k = ends.findIndex((end) => end >= at);
+      if (k < 0) k = ends.length;
+      ends[k] = at;
+      held[k] = i;
+      before[i] = k ? held[k - 1] : -1;
+    });
+    const stay = new Set<string>();
+    for (let i = held.at(-1) ?? -1; i >= 0; i = before[i]) stay.add(one[i]);
+    return stay;
+  };
+
+  const root = document.querySelector<HTMLElement>('.listing');
+  if (root) {
+    const say = JSON.parse(root.dataset.say!);
+    const field = root.querySelector('textarea')!;
+    const ticked = (name: string) => root.querySelector<HTMLInputElement>(`[name=${name}]`)!.checked;
+    const copy = root.querySelector<HTMLElement>('[data-copy]')!;
+    const orders = root.querySelector<HTMLElement>('.orders')!;
+    let sorted: string[] = [];
+
+    const show = () => {
+      const words = [...new Set(field.value.split('\n').map((line) => line.trim()).filter(Boolean))];
+      sorted = order(words, { value: ticked('value'), names: ticked('names') });
+      const codes = [...words].sort();
+      const stay = kept(codes, sorted);
+      const ready = words.length > 1;
+      root.querySelector('[data-verdict]')!.textContent = !ready ? say.empty : stay.size === words.length ? say.same : say.moved;
+      orders.hidden = copy.hidden = !ready;
+      for (const [name, list] of Object.entries({ arabic: sorted, codes })) {
+        root.querySelector(`[data-order=${name}]`)!.replaceChildren(...list.map((word) => {
+          const item = document.createElement('li');
+          item.append(Object.assign(document.createElement(stay.has(word) ? 'bdi' : 'mark'), { textContent: word }));
+          return item;
+        }));
+      }
+    };
+    copy.querySelector('button')!.addEventListener('click', async ({ currentTarget }) => {
+      const button = currentTarget as HTMLButtonElement;
+      try {
+        await navigator.clipboard.writeText(sorted.join('\n'));
+        button.textContent = say.copied;
+        setTimeout(() => (button.textContent = say.copy), 1800);
+      } catch {
+        getSelection()?.selectAllChildren(root.querySelector('[data-order=arabic]')!);
+      }
+    });
+    root.addEventListener('input', show);
+    show();
+  }
+</script>

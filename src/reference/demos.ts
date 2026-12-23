@@ -5,6 +5,8 @@ export interface Demo { right: Line[]; wrong: Line[] }
 const phone = '+966 50 123 4567';
 const left = (text: string) => `\u2066${text}\u2069`;
 
+const list = (...words: string[]): Line[] => words.map((word) => [word, 'rtl']);
+
 export const demos: Record<string, Demo> = {
   'dir-order': { right: [['قال John Smith مرحبا', 'rtl']], wrong: [['قال John Smith مرحبا', 'ltr']] },
   'dir-base': { right: [['Windows نظام مشهور.', 'rtl']], wrong: [['Windows نظام مشهور.', 'ltr']] },
@@ -19,4 +21,16 @@ export const demos: Record<string, Demo> = {
   'dir-link': { right: [[`افتح ${left('site.com/كتب/new')}`, 'rtl']], wrong: [['افتح site.com/كتب/new', 'rtl']] },
   'dir-code': { right: [[`${left('"كتاب"')} == ${left('"قلم"')}`, 'ltr']], wrong: [['"كتاب" == "قلم"', 'ltr']] },
   'dir-minus': { right: [[`الحرارة ${left('-5')} اليوم`, 'rtl']], wrong: [['الحرارة -5 اليوم', 'rtl']] },
+  'sort-language': { right: list('أحمد', 'احمد', 'إيمان', 'باب'), wrong: list('أحمد', 'إيمان', 'احمد', 'باب') },
+  'sort-added': { right: list('باب', 'پدر', 'يد'), wrong: list('باب', 'يد', 'پدر') },
+  'sort-hamza': { right: list('أحمد حسن', 'احمد حسن', 'أحمد علي'), wrong: list('أحمد حسن', 'أحمد علي', 'احمد حسن') },
+  'sort-madda': { right: list('قرأ', 'قراءة', 'قرآن'), wrong: list('قرآن', 'قرأ', 'قراءة') },
+  'sort-teh': { right: list('نعمت أحمد', 'نعمة بدر', 'نعمت ياسر'), wrong: list('نعمة بدر', 'نعمت أحمد', 'نعمت ياسر') },
+  'sort-yeh': { right: list('مصطفى أحمد', 'مصطفي أحمد', 'مصطفى ياسر'), wrong: list('مصطفى أحمد', 'مصطفى ياسر', 'مصطفي أحمد') },
+  'sort-marks': { right: list('كتب', 'كَتَبَ', 'كتبت'), wrong: list('كتب', 'كتبت', 'كَتَبَ') },
+  'sort-hidden': { right: list('محمد', 'مـــحمد', 'مريم'), wrong: list('محمد', 'مريم', 'مـــحمد') },
+  'sort-space': { right: list('علي أحمد', 'علي حسن', 'عليان'), wrong: list('علي أحمد', 'عليان', 'علي حسن') },
+  'sort-digits': { right: list('ملف 1', 'ملف ١', 'ملف 2', 'ملف ٢'), wrong: list('ملف 1', 'ملف 2', 'ملف ١', 'ملف ٢') },
+  'sort-value': { right: list('الفصل ١', 'الفصل ٢', 'الفصل ١٠'), wrong: list('الفصل ١', 'الفصل ١٠', 'الفصل ٢') },
+  'sort-arabic': { right: list('أحمد', 'سعيد', 'Adam'), wrong: list('Adam', 'أحمد', 'سعيد') },
 };

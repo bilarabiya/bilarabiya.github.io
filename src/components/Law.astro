@@ -29,8 +29,8 @@ const ways: Record<string, Both> = {
   auto: { ar: 'من أول حرف', en: 'from the first letter' },
 };
 const say = {
-  ar: { copy: 'انسخ الرابط', of: 'انسخ رابط القاعدة: ', yes: 'تجد', no: 'لا تجد', letters: 'الحروف', why: 'لماذا؟', source: 'المصدر', test: 'الاختبار', look: 'تفحص بالنظر، ولا حالات لها.', none: 'لا تجد في: ', both: 'في الوضعين', has: 'فيه: ', out: 'يخرج', not: 'لا يخرج', maker: 'يفحصها في أي ملف تصنعه', file: 'الملف', wraps: '، على سطرين', browser: 'تجرب في المتصفح بالبرنامج' },
-  en: { copy: 'Copy link', of: 'Copy the link to: ', yes: 'finds', no: 'does not find', letters: 'Letters', why: 'Why?', source: 'Source', test: 'Tests', look: 'Checked by looking, so it has no cases.', none: 'No match in: ', both: 'both modes', has: 'Contains: ', out: 'comes out as', not: 'should not come out as', maker: 'Checked in any file you make by', file: 'File', wraps: ', over two lines', browser: 'Tried in browsers with' },
+  ar: { copy: 'انسخ الرابط', of: 'انسخ رابط القاعدة: ', yes: 'تجد', no: 'لا تجد', letters: 'الحروف', why: 'لماذا؟', source: 'المصدر', test: 'الاختبار', look: 'تفحص بالنظر، ولا حالات لها.', none: 'لا تجد في: ', both: 'في الوضعين', has: 'فيه: ', out: 'يخرج', not: 'لا يخرج', maker: 'يفحصها في أي ملف تصنعه', file: 'الملف', wraps: '، على سطرين', browser: 'تجرب في المتصفح بالبرنامج', persian: 'بترتيب الفارسية' },
+  en: { copy: 'Copy link', of: 'Copy the link to: ', yes: 'finds', no: 'does not find', letters: 'Letters', why: 'Why?', source: 'Source', test: 'Tests', look: 'Checked by looking, so it has no cases.', none: 'No match in: ', both: 'both modes', has: 'Contains: ', out: 'comes out as', not: 'should not come out as', maker: 'Checked in any file you make by', file: 'File', wraps: ', over two lines', browser: 'Tried in browsers with', persian: 'in Persian order' },
 }[lang];
 const n = cases.length;
 const total = lang === 'en' ? `${n} case${n === 1 ? '' : 's'}` : n === 1 ? 'حالة واحدة' : n === 2 ? 'حالتان' : n <= 10 ? `${n} حالات` : `${n} حالة`;
@@ -87,7 +87,12 @@ const pieces = ({ text, matches = [] }: Case) => {
           <details class="cases">
             <summary>{total}</summary>
             <ul>
-              {cases.map((c) => c.lines ? (
+              {cases.map((c) => c.order ? (
+                <li class="sorted">
+                  <p lang="ar" dir="rtl">{c.order.map((group) => <span>{group.map((word) => <bdi>{word}</bdi>)}</span>)}</p>
+                  {(c.language === 'fa' || unseen(c.list!.join(' '), lang)) && <em>{c.language === 'fa' ? say.persian : say.has + unseen(c.list!.join(' '), lang)}</em>}
+                </li>
+              ) : c.lines ? (
                 <li class="line">
                   <p>{c.text.split('\n').map((line) => <bdi dir={c.direction}>{line}</bdi>)}</p>
                   <small>{ways[c.direction!][lang]}{c.after && say.wraps}</small>

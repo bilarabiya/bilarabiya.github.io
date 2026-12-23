@@ -1,0 +1,85 @@
+---
+import Topic from './Topic.astro';
+import Outcomes, { type Program } from './Outcomes.astro';
+import { langOf, repo } from '../reference/topics';
+import results from '../reference/sort/results.json';
+import sorted from '../reference/sorted.json';
+
+const all = results as unknown as Program[];
+const [browsers, bases, languages, systems] = ['browser', 'base', 'language', 'system'].map((kind) => all.filter((p) => p.kind === kind));
+const lang = langOf(Astro.url.pathname);
+const say = {
+  ar: { title: 'نتائج البرامج في الترتيب', description: 'ما وجدناه حين رتبت المتصفحات وقواعد البيانات ولغات البرمجة وأوامر لينكس قوائم عربية.', line: 'كيف يرتب اثنا عشر برنامجا القائمة نفسها.' },
+  en: { title: 'Arabic sorting results by program', description: 'What we found when browsers, databases, programming languages and Linux commands sorted Arabic lists.', line: 'How twelve programs sort the same list.' },
+}[lang];
+const notes: Record<string, [string, string]> = {
+  Chromium: ['الاسم وأخوه معا', 'each name beside its twin'],
+  MariaDB: ['تفرق أحمد واحمد', 'أحمد and احمد are apart'],
+  sort: ['أمر لينكس، وتفرقا فيه أيضا', 'the Linux command, apart here too'],
+  SQLite: ['تفرقا، ونزلت پ إلى الآخر', 'apart, and پ falls to the end'],
+};
+const twins = ['أحمد', 'احمد'];
+const date = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(all[0].date));
+---
+
+<Topic id="sort" title={say.title} description={say.description} line={say.line}>
+  <div class="outcomes prose">
+    <h2>{lang === 'ar' ? 'القائمة نفسها في أربعة برامج' : 'The same list in four programs'}</h2>
+    <div class="drawn">
+      {Object.entries(sorted).map(([name, words]) => (
+        <figure>
+          <div class="order"><ol lang="ar" dir="rtl">{words.map((word) => <li>{twins.includes(word) ? <mark>{word}</mark> : <bdi>{word}</bdi>}</li>)}</ol></div>
+          <figcaption><bdi>{name}</bdi><span>{notes[name][lang === 'ar' ? 0 : 1]}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+
+    {lang === 'ar' ? <>
+    <h2 id="browsers">المتصفحات</h2>
+    <p>أعطينا كل برنامج قوائم مخلوطة في {date}، وقارنا جوابه بالترتيب الصحيح. «نعم» تعني أن قوائم القاعدة كلها نجحت، والنقطة تعني أن البرنامج لا يقدم هذا أو أننا لم نجربه.</p>
+    <Outcomes id="sort" programs={browsers} />
+    <h2 id="bases">قواعد البيانات</h2>
+    <Outcomes id="sort" programs={bases} />
+    <h2 id="languages">لغات البرمجة</h2>
+    <Outcomes id="sort" programs={languages} />
+    <h2 id="systems">أوامر لينكس</h2>
+    <Outcomes id="sort" programs={systems} />
+    <h2>ما رأيناه</h2>
+    <ul>
+      <li>الترتيب العربي السليم كله من مصدر واحد، هو <bdi>ICU</bdi>. فمن طلبه منها نجح، ومنهم المتصفحات و<bdi>PostgreSQL</bdi>.</li>
+      <li>لغة النظام <bdi>ar_EG</bdi> على لينكس رتبت قوائمنا التجريبية كما رتبتها الإنجليزية. فضبط الجهاز على العربية لا يصلح ترتيب الملفات.</li>
+      <li>ليس في <bdi>MariaDB</bdi> و <bdi>SQLite</bdi> ترتيب عربي. ومع <a href="/reference/sort/use/#إن-كانت-قاعدتك-بلا-ترتيب-عربي">مفتاح للترتيب</a> أجابتا عن كل حالاتنا العربية.</li>
+      <li>من يرتب بأرقام الحروف يبعد الكلمة المشكولة عن أختها، ويؤخر پ و گ بعد الياء.</li>
+      <li>يرتب <bdi>ls</bdi> و <bdi>PHP</bdi> و <bdi>MariaDB</bdi> الملفات المرقمة بقيمة 2 و 10، ولا يفعلون ذلك مع ٢ و ١٠.</li>
+      <li>تترك المتصفحات الكلمتين المتساويتين كما جاءتا، فقد يتبدل موضعهما. احسم بينهما بنفسك.</li>
+      <li>الذي يخالف قاعدة اختيار ليس مخطئا، فهي توصيتنا.</li>
+    </ul>
+    <h2>كيف جربنا كل برنامج</h2>
+    <dl class="topics">{all.map((p) => <div><dt><bdi>{p.program}</bdi></dt><dd>{p.about.ar}. الإصدار <bdi>{p.version}</bdi>.</dd></div>)}</dl>
+    <p>جربت برنامجا آخر؟ <a href="/contribute/?project=arabic-reference&kind=result#form">أرسل لنا النتيجة</a>. و<a href="/reference/sort/use/#اختبر-برنامجك">طريقة الاختبار هنا</a>.</p>
+    </> : <>
+    <h2 id="browsers">Browsers</h2>
+    <p>We gave each program shuffled lists on {date} and compared its answer with the right order. “Yes” means every list of the rule passed. A dot means the program does not offer it, or we did not test it.</p>
+    <Outcomes id="sort" programs={browsers} />
+    <h2 id="bases">Databases</h2>
+    <Outcomes id="sort" programs={bases} />
+    <h2 id="languages">Programming languages</h2>
+    <Outcomes id="sort" programs={languages} />
+    <h2 id="systems">Linux commands</h2>
+    <Outcomes id="sort" programs={systems} />
+    <h2>What we saw</h2>
+    <ul>
+      <li>All the correct Arabic sorting comes from one source, ICU. Programs that ask it for Arabic pass, among them the browsers and PostgreSQL.</li>
+      <li>The Linux locale ar_EG sorted our trial lists exactly as the English one did. Setting a computer to Arabic does not fix the order of its files.</li>
+      <li>MariaDB and SQLite have no Arabic order. With a <a href="/en/reference/sort/use/#if-your-database-has-no-arabic-order">sort key</a>, both got all our Arabic cases right.</li>
+      <li>Sorting by character numbers carries a word with vowel marks away from its twin, and puts پ and گ after ي.</li>
+      <li>ls, PHP and MariaDB sort numbered files by value for 2 and 10, but not for ٢ and ١٠.</li>
+      <li>Browsers leave equal words as they came, so they can trade places. Decide between them yourself.</li>
+      <li>A program that breaks a choice rule is not wrong. Those are our recommendations.</li>
+    </ul>
+    <h2>How we tested each program</h2>
+    <dl class="topics">{all.map((p) => <div><dt>{p.program}</dt><dd>{p.about.en[0].toUpperCase() + p.about.en.slice(1)}. Version {p.version}.</dd></div>)}</dl>
+    <p>Tested another program? <a href={`${repo}/issues`}>Send us the result</a>. <a href="/en/reference/sort/use/#test-your-program">How to test is here</a>.</p>
+    </>}
+  </div>
+</Topic>

@@ -427,6 +427,24 @@ input[aria-invalid='true'] { border-color: var(--wrong); }
 .sentence [data-copy] { margin-top: 0.8rem; display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .prose .cases .line { grid-template-columns: minmax(0, 1fr) auto; }
 .cases .line bdi { display: block; }
+.listing textarea { line-height: 1.7; }
+.listing .ticks { display: grid; gap: 0.2rem; margin-top: 0.8rem; }
+.listing .ticks label { display: flex; align-items: center; gap: 0.6rem; cursor: pointer; }
+.listing input[type='checkbox'] { width: 1.1rem; height: 1.1rem; flex: none; accent-color: var(--gold); }
+.listing [data-verdict] { margin-top: 1rem; font-size: 1.1875rem; }
+.orders { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.9rem; }
+.orders section, .drawn .order { background: var(--paper); padding: 0.6rem 1rem 0.7rem; min-width: 0; }
+.prose .orders h3 { margin: 0 0 0.3rem; font-size: 1rem; font-weight: 400; color: var(--soft); }
+.prose .orders ol, .prose .drawn ol { list-style: none; margin: 0; padding: 0; max-height: 24rem; overflow-y: auto; }
+.prose .orders li, .prose .drawn li { margin: 0; font-size: 1.25rem; line-height: 1.75; overflow-wrap: anywhere; }
+.orders mark, .drawn mark { background: none; color: var(--link); font-weight: 600; unicode-bidi: isolate; }
+.paste .orders li bdi { margin: 0; color: inherit; }
+.listing [data-copy] { margin-top: 0.8rem; }
+.outcomes .drawn .order { background: var(--raised); }
+.prose .cases .sorted { grid-template-columns: minmax(0, 1fr) auto; }
+.cases .sorted p { display: flex; flex-wrap: wrap; gap: 0.1rem 1.1rem; }
+.cases .sorted span { display: inline-flex; gap: 0.5rem; }
+.cases .sorted bdi + bdi::before { content: '='; color: var(--soft); margin-inline-end: 0.5rem; }
 .prose .cases .file { grid-template-columns: 11rem minmax(0, 1fr); }
 .cases .file bdi { display: block; }
 .cases .file a bdi { font-family: var(--code); font-size: 0.875rem; }

@@ -3,17 +3,19 @@ import search from './search/rules.json';
 import copy from './copy/rules.json';
 import join from './join/rules.json';
 import direction from './direction/rules.json';
+import sort from './sort/rules.json';
 import searchCases from './search/cases.jsonl?raw';
 import copyCases from './copy/cases.jsonl?raw';
 import joinCases from './join/cases.jsonl?raw';
 import directionCases from './direction/cases.jsonl?raw';
+import sortCases from './sort/cases.jsonl?raw';
 
 export { names };
 export const repo = 'https://github.com/bilarabiya/arabic-reference';
 
 export type Lang = 'ar' | 'en';
 export type Both = Record<Lang, string>;
-export type Id = 'search' | 'copy' | 'join' | 'direction';
+export type Id = 'search' | 'copy' | 'join' | 'direction' | 'sort';
 export type Form = 'alone' | 'initial' | 'medial' | 'final' | 'tatweel' | 'any';
 export interface Shape { letters: string; form: Form; marks: string[] }
 export const langOf = (path: string): Lang => (path.startsWith('/en/') ? 'en' : 'ar');
@@ -26,13 +28,12 @@ export const levels = [
 ] as const;
 
 export const later = [
-  { name: 'الترتيب', line: 'أي كلمة تأتي قبل الأخرى في القائمة.' },
   { name: 'الأرقام والتواريخ', line: 'شكل الرقم والشهر والعملة في كل بلد.' },
   { name: 'الكتابة والتحرير', line: 'حركة المؤشر والحذف والتحديد ولوحة المفاتيح.' },
 ];
 
 export interface Example { query?: string; text?: string; match?: boolean; shown?: string; copied?: string; right?: boolean }
-export interface Case { id: string; rule: string; modes: string[]; query?: string; text: string; matches?: [number, number][]; file?: string; shapes?: Shape[]; style?: string; part?: [number, number]; direction?: 'rtl' | 'ltr' | 'auto'; lines?: string[]; after?: number }
+export interface Case { id: string; rule: string; modes: string[]; query?: string; text: string; matches?: [number, number][]; file?: string; shapes?: Shape[]; style?: string; part?: [number, number]; direction?: 'rtl' | 'ltr' | 'auto'; lines?: string[]; after?: number; order?: string[][]; list?: string[]; language?: string }
 export interface Law {
   name: string;
   level: (typeof levels)[number]['id'];
@@ -91,6 +92,16 @@ export const topics = {
     english: true,
     line: { ar: 'كيف تترتب العربية والإنجليزية والأرقام في سطر واحد.', en: 'How Arabic, English and numbers are ordered in one line.' },
     forgiving: { ar: 'يوصي به معيار ولا يوجبه، ويقع الناس في غيابه كل يوم.', en: 'A standard recommends it without requiring it.' },
+  }),
+  sort: make('sort', sort, sortCases, [
+    { id: 'letters', title: { ar: 'الحروف', en: 'Letters' } },
+    { id: 'still', title: { ar: 'ما لا ينقل الكلمة', en: 'What does not move a word' } },
+    { id: 'mixed', title: { ar: 'الأرقام واللغات الأخرى', en: 'Numbers and other languages' } },
+    { id: 'people', title: { ar: 'قوائم يقرؤها الناس', en: 'Lists people read' } },
+  ], {
+    english: true,
+    line: { ar: 'أي كلمة تأتي قبل الأخرى في القائمة.', en: 'Which word comes first in a list.' },
+    forgiving: { ar: 'في بيانات يونيكود للعربية، ولا تأخذ به البرامج إلا إن طلبته.', en: "In Unicode's Arabic data, but programs only follow it when asked." },
   }),
 };
 
