@@ -2,6 +2,7 @@
 import Page from '../../layouts/Page.astro';
 import Rule from '../../components/Rule.astro';
 import Clip from '../../components/Clip.astro';
+import Counts from '../../components/Counts.astro';
 import { categories } from '../../categories';
 import { address, partsOf, projects } from '../../projects';
 
@@ -29,6 +30,7 @@ const groups = categories.map((c) => ({ ...c, projects: projects.filter((p) => p
                 <h3><a href={address(p)}><bdi>{p.data.name}</bdi></a></h3>
                 <p class="problem">{p.data.problem}</p>
                 <p>{p.data.line}.</p>
+                <Counts repo={p.data.repo} />
                 {partsOf(p).length > 0 && (
                   <p class="where">
                     {partsOf(p).map((part) => <a href={address(part)}><bdi>{part.data.name}</bdi></a>)}

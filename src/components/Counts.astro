@@ -1,0 +1,26 @@
+---
+import { lifeOf } from '../github';
+
+interface Props {
+  repo: string;
+}
+const life = lifeOf(Astro.props.repo);
+const counts = [
+  { number: life?.stars, name: 'النجوم', path: 'M12 3.600l2.600 5.300 5.800.850-4.200 4.100 1 5.800L12 16.900l-5.200 2.750 1-5.800-4.200-4.100 5.800-.850z' },
+  { number: life?.forks, name: 'النسخ المشتقة', path: 'M7 8v2.500a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V8M12 12.500V16M7 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM12 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z' },
+].filter((count) => count.number);
+---
+
+{
+  (counts.length > 0 || life?.version) && (
+    <p class="counts">
+      {counts.map((count) => (
+        <span title={count.name}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round" role="img" aria-label={count.name}><path d={count.path} /></svg>
+          {count.number!.toLocaleString('en')}
+        </span>
+      ))}
+      {life?.version && <span>الإصدار <bdi>{life.version}</bdi></span>}
+    </p>
+  )
+}

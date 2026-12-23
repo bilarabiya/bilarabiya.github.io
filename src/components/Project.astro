@@ -4,6 +4,7 @@ import Page from '../layouts/Page.astro';
 import Rule from './Rule.astro';
 import Clip from './Clip.astro';
 import { categories } from '../categories';
+import { lifeOf } from '../github';
 import { address, englishOf, partsOf, projects, root, studies, studyAddress, type Entry } from '../projects';
 
 interface Props {
@@ -14,8 +15,8 @@ const { entry, lang = 'ar' } = Astro.props;
 const en = lang === 'en';
 const translation = englishOf(entry);
 const say = en
-  ? { area: 'Area', works: 'Works in', basis: 'Based on', license: 'License', code: 'Source code on', problem: 'Report a problem', here: 'On this page', other: 'العربية' }
-  : { area: 'الباب', works: 'يعمل على', basis: 'أصله', license: 'الرخصة', code: 'الشفرة على', problem: 'أبلغ عن مشكلة', here: 'في هذه الصفحة', other: 'English' };
+  ? { area: 'Area', works: 'Works in', basis: 'Based on', license: 'License', version: 'Version', changed: 'Last change', stars: 'Stars', forks: 'Forks', star: 'Give it a star', code: 'Source code on', problem: 'Report a problem', here: 'On this page', other: 'العربية' }
+  : { area: 'الباب', works: 'يعمل على', basis: 'أصله', license: 'الرخصة', version: 'الإصدار', changed: 'آخر تغيير', stars: 'النجوم', forks: 'النسخ المشتقة', star: 'امنحه نجمة', code: 'الشفرة على', problem: 'أبلغ عن مشكلة', here: 'في هذه الصفحة', other: 'English' };
 const project = projects.find((p) => root(p) === root(entry))!;
 const parts = partsOf(project);
 const category = categories.find((c) => c.id === project.data.category)!;
@@ -28,6 +29,8 @@ const { Content, headings } = await render(en ? translation! : entry);
 const sections = headings.filter((h) => h.depth === 2);
 const next = projects[(projects.indexOf(project) + 1) % projects.length];
 const related = en ? [] : studies.filter((s) => project.data.research.includes(s.id));
+const life = lifeOf(project.data.repo);
+const day = life?.changed?.toLocaleDateString(en ? 'en-GB' : 'ar-EG-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Cairo' });
 const slug = project.data.repo.split('/').pop();
 ---
 
@@ -59,9 +62,14 @@ const slug = project.data.repo.split('/').pop();
           <div><dt>{say.works}</dt><dd>{facts.works}</dd></div>
           {facts.basis && <div><dt>{say.basis}</dt><dd><bdi>{facts.basis}</bdi></dd></div>}
           <div><dt>{say.license}</dt><dd><bdi dir={en ? 'ltr' : 'rtl'}>{facts.license}</bdi></dd></div>
+          {life?.version && <div class="half"><dt>{say.version}</dt><dd><a href={`${project.data.repo}/releases/latest`}><bdi>{life.version}</bdi></a></dd></div>}
+          {day && <div class="half"><dt>{say.changed}</dt><dd>{day}</dd></div>}
+          {!!life?.stars && <div class="half"><dt>{say.stars}</dt><dd>{life.stars.toLocaleString('en')}</dd></div>}
+          {!!life?.forks && <div class="half"><dt>{say.forks}</dt><dd>{life.forks.toLocaleString('en')}</dd></div>}
         </dl>
         <ul class="do">
           <li><a href={project.data.repo}>{say.code} <bdi>GitHub</bdi></a></li>
+          <li><a href={project.data.repo}>{say.star}</a></li>
           <li><a href={en ? `${project.data.repo}/issues` : `/contribute/?project=${slug}&kind=problem#form`}>{say.problem}</a></li>
           {other && <li><a href={other} lang={en ? 'ar' : 'en'} hreflang={en ? 'ar' : 'en'}>{say.other}</a></li>}
         </ul>
