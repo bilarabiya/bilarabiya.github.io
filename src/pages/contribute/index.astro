@@ -3,7 +3,10 @@ import Page from '../../layouts/Page.astro';
 import Rule from '../../components/Rule.astro';
 import { projects } from '../../projects';
 
-const options = projects.map((p) => ({ slug: p.data.repo.split('/').pop()!, name: p.data.name }));
+const options = [
+  ...projects.map((p) => ({ slug: p.data.repo.split('/').pop()!, name: p.data.name })),
+  { slug: 'arabic-reference', name: 'المرجع' },
+];
 ---
 
 <Page title="شارك" description="أبلغ عن مشكلة في العربية، أو اقترح، أو أرسل نتيجة تجربة، أو ساهم في الشفرة.">

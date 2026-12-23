@@ -6,7 +6,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node tests/links.mjs"
+    "test": "node --test tests/explain.test.mjs && node tests/links.mjs"
   },
   "dependencies": {
     "@fontsource-variable/noto-naskh-arabic": "^5.3.1",

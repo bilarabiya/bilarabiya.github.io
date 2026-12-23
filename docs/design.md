@@ -12,7 +12,8 @@
 2. الفكرة: why it exists and the principles behind the work.
 3. المشاريع: every project by category, starting from the problem it solves. Each has its own page: a picture, the story behind it, what changed, how to install it, its limits. Larger projects get a page for each part.
 4. الأبحاث: articles on what we found, then the open questions.
-5. شارك: ways to take part for everyone, a form that prepares an issue on GitHub, then how to start with code.
+5. المرجع: the rules of correct Arabic, three pages for each topic (the rules, how to apply them, what programs do today), taken from the `arabic-reference` project.
+6. شارك: ways to take part for everyone, a form that prepares an issue on GitHub, then how to start with code.
 
 ## Look
 
@@ -26,6 +27,10 @@ It sends nothing itself. It opens a new issue with the text filled in, so the wr
 
 A project: `src/content/projects/NAME/index.md` with the same fields as the others, and a recording with the name given in `clip`. New categories go in `src/categories.ts`.
 An article: `src/content/research/NAME.md`. List it in the `research` field of its projects.
+
+The rules page is for looking things up: a searchable side list that marks where the reader is (a panel from the side on phones), a chart of the letters that count as equal, and for each rule its letters with their codes, its reason, its sources, its test cases and a link to copy. It works without scripts, and prints.
+
+A new version of the reference: `scripts/reference.sh ../arabic-reference` copies its rules, cases, results and text to `src/reference`. Never edit them here. `src/reference/explain.js` says which rules make two words equal, and is tested with the same cases.
 
 ## Decided while building, open to change
 

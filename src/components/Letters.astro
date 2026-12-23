@@ -1,0 +1,14 @@
+---
+import { names } from '../reference/topics';
+
+interface Props { text: string }
+const cells = [...Astro.props.text].map((char) => ({
+  shown: /\p{Mn}/u.test(char) ? `◌${char}` : /[\p{Cf} ]/u.test(char) ? '' : char,
+  code: char.codePointAt(0)!.toString(16).toUpperCase().padStart(4, '0'),
+  name: names[char],
+}));
+---
+
+<ol class="letters" aria-label={`حروف ${Astro.props.text}`}>
+  {cells.map((c) => <li class={c.shown ? undefined : 'hidden'}><b>{c.shown}</b><code>{c.code}</code>{c.name && <small>{c.name}</small>}</li>)}
+</ol>

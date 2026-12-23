@@ -1,0 +1,65 @@
+---
+import { topic, levels } from '../reference/topics';
+
+const rules = Object.fromEntries(topic.rules.map((r) => [r.name, { title: r.title.ar, level: r.level }]));
+const names = Object.fromEntries(levels.map((l) => [l.id, l.name]));
+---
+
+<div class="same" data-rules={JSON.stringify(rules)} data-levels={JSON.stringify(names)}>
+  <div class="words">
+    <p>
+      <label for="one">كلمة البحث</label>
+      <input id="one" type="text" value="احمد" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" />
+    </p>
+    <p>
+      <label for="two">الكلمة في النص</label>
+      <input id="two" type="text" value="أَحْمَد" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" />
+    </p>
+  </div>
+  <div class="answer" aria-live="polite">
+    <p data-verdict></p>
+    <ul data-why></ul>
+  </div>
+  <noscript><p>تحتاج هذه التجربة إلى JavaScript. القواعد كلها مكتوبة أسفلها.</p></noscript>
+</div>
+
+<script>
+  import { explain } from '../reference/explain.js';
+
+  const place = document.querySelector<HTMLElement>('.same')!;
+  const rules: Record<string, { title: string; level: string }> = JSON.parse(place.dataset.rules!);
+  const levels: Record<string, string> = JSON.parse(place.dataset.levels!);
+  const [one, two] = place.querySelectorAll('input');
+  const verdict = place.querySelector<HTMLElement>('[data-verdict]')!;
+  const why = place.querySelector<HTMLElement>('[data-why]')!;
+
+  const show = () => {
+    const { equal, empty, part, rules: names } = explain(one.value.trim(), two.value.trim());
+    place.classList.toggle('no', !equal && !empty && !part);
+    why.replaceChildren();
+    if (empty) {
+      verdict.textContent = 'اكتب كلمتين لتقارن بينهما.';
+      return;
+    }
+    if (!equal) {
+      verdict.textContent = part ? 'الأولى جزء من الثانية، فيجدها البحث داخل الكلمات.' : 'كلمتان مختلفتان، ولا ينبغي أن يخلط البحث بينهما.';
+      return;
+    }
+    verdict.textContent = names.length ? 'كلمة واحدة، وينبغي أن يجدها البحث.' : 'هما متطابقتان حرفا حرفا.';
+    for (const name of names) {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = `#${name}`;
+      link.textContent = rules[name].title;
+      const level = document.createElement('span');
+      level.className = 'level';
+      level.dataset.level = rules[name].level;
+      level.textContent = levels[rules[name].level];
+      item.append(link, ' ', level);
+      why.append(item);
+    }
+  };
+  one.addEventListener('input', show);
+  two.addEventListener('input', show);
+  show();
+</script>

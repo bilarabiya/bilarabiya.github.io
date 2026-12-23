@@ -15,6 +15,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
 const links = [
   { to: '/about/', text: 'الفكرة' },
   { to: '/projects/', text: 'المشاريع' },
+  { to: '/reference/', text: 'المرجع' },
   { to: '/research/', text: 'الأبحاث' },
   { to: '/contribute/', text: 'شارك' },
 ];
@@ -87,6 +88,7 @@ const path = Astro.url.pathname;
           <ul>
             {studies.map((s) => <li><a href={studyAddress(s)}>{s.data.title}</a></li>)}
             <li><a href="/research/#open">أسئلة مفتوحة</a></li>
+            <li><a href="/reference/search/">مرجع البحث</a></li>
           </ul>
         </nav>
         <nav aria-label="شارك">

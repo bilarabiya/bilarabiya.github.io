@@ -1,0 +1,19 @@
+---
+import Topic from '../../../components/Topic.astro';
+import { repo } from '../../../reference/topics';
+import { Content, getHeadings } from '../../../reference/search/use.md';
+const sections = getHeadings().filter((h) => h.depth === 2);
+---
+
+<Topic title="طبق قواعد البحث" description="كيف تجعل بحث برنامجك يجد العربية كيفما كتبت، وكيف تختبره بحالات المرجع." line="شفرة جاهزة، وما ينبغي تجنبه، وكيف تختبر برنامجك.">
+  <div class="body reference">
+    <aside>
+      <nav class="contents" aria-label="في هذه الصفحة">
+        <h2>في هذه الصفحة</h2>
+        <ul>{sections.map((s) => <li><a href={`#${s.slug}`}>{s.text}</a></li>)}</ul>
+      </nav>
+      <ul class="do"><li><a href={repo}>الملفات على <bdi>GitHub</bdi></a></li></ul>
+    </aside>
+    <div class="prose"><Content /></div>
+  </div>
+</Topic>

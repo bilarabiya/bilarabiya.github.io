@@ -1,0 +1,19 @@
+---
+import Page from '../layouts/Page.astro';
+import { parts } from '../reference/topics';
+
+interface Props { title: string; description: string; line: string }
+const { title, description, line } = Astro.props;
+---
+
+<Page title={title} description={description}>
+  <header class="title brief" slot="cover">
+    <p class="trail"><a href="/reference/">المرجع</a></p>
+    <h1>البحث</h1>
+    <p>{line}</p>
+  </header>
+  <nav class="parts tabs" aria-label="أقسام مرجع البحث">
+    {parts.map((p) => <a href={p.to} aria-current={Astro.url.pathname === p.to ? 'page' : undefined}>{p.text}</a>)}
+  </nav>
+  <slot />
+</Page>

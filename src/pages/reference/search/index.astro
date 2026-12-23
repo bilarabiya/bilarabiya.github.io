@@ -1,0 +1,140 @@
+---
+import Topic from '../../../components/Topic.astro';
+import Law from '../../../components/Law.astro';
+import Same from '../../../components/Same.astro';
+import { groups, laws, levels, repo, topic } from '../../../reference/topics';
+import raw from '../../../reference/search/cases.jsonl?raw';
+import { Content as Problem } from '../../../reference/search/problem.md';
+import { Content as Choices } from '../../../reference/search/choices.md';
+
+const cases = raw.trim().split('\n').map((line) => JSON.parse(line));
+---
+
+<Topic title="مرجع البحث" description="متى تتساوى كلمتان عربيتان في البحث ومتى لا تتساويان: القواعد وأسبابها ومصادرها وحالات الاختبار." line="متى تكون الكلمتان كلمة واحدة، ومتى لا تكونان.">
+  <div class="here">
+    <button type="button" popovertarget="laws"><span>فهرس القواعد</span><b data-here></b></button>
+  </div>
+  <div class="manual">
+    <nav id="laws" popover aria-label="القواعد">
+      <button class="close" type="button" popovertarget="laws" popovertargetaction="hide" aria-label="أغلق القائمة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+      <label for="filter">ابحث في القواعد</label>
+      <input id="filter" type="search" autocomplete="off" spellcheck="false" />
+      <p class="none" role="status"></p>
+      <ul class="jump"><li><a href="#glance">نظرة سريعة</a></li><li><a href="#try">جرب كلمتين</a></li></ul>
+      {
+        groups.map((g) => (
+          <div data-group>
+            <h2>{g.title}</h2>
+            <ul>{g.laws.map((r) => <li data-words={`${r.title.ar} ${r.title.en} ${r.name} ${r.rule} ${r.short ?? ''}`}><a href={`#${r.name}`} data-level={r.level}>{r.title.ar}</a></li>)}</ul>
+          </div>
+        ))
+      }
+      <ul class="jump"><li><a href="#choices">أين يختلف الناس</a></li></ul>
+      <p class="edition">الإصدار <bdi>{topic.version}</bdi><br /><a href={repo}>الملفات على <bdi>GitHub</bdi></a><br /><a href="/contribute/?project=arabic-reference&kind=problem#form">صحح قاعدة</a></p>
+    </nav>
+
+    <div class="prose">
+      <Problem />
+
+      <h2 id="glance">نظرة سريعة</h2>
+      {
+        levels.map((l) => (
+          <section class="glance">
+            <h3><span class="level" data-level={l.id}>{l.name}</span> <span>{l.line}</span></h3>
+            <ul>{laws.filter((r) => r.level === l.id && r.short).map((r) => <li><a href={`#${r.name}`}><b>{r.short}</b><span>{r.title.ar}</span></a></li>)}</ul>
+          </section>
+        ))
+      }
+
+      <h2 id="try">جرب كلمتين</h2>
+      <Same />
+
+      {
+        groups.map((g) => (
+          <>
+            <h2 id={g.id}>{g.title}</h2>
+            {g.laws.map((r) => <Law law={r} cases={cases.filter((c) => c.rule === r.name)} />)}
+          </>
+        ))
+      }
+
+      <h2 id="choices">أين يختلف الناس</h2>
+      <Choices />
+      <p>القصة وراء هذه القواعد في مقال <a href="/research/search/">لماذا لا يجد البحث الكلمة؟</a></p>
+    </div>
+  </div>
+</Topic>
+
+<script>
+  import { fold } from '../../../reference/search/search.js';
+
+  const panel = document.querySelector<HTMLElement>('#laws')!;
+  const links = [...panel.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
+  const here = document.querySelector<HTMLElement>('[data-here]')!;
+  const targets = links.map((a) => document.getElementById(a.hash.slice(1))!);
+
+  let waiting = false;
+  const mark = () => {
+    waiting = false;
+    const line = innerHeight * 0.28;
+    let now = targets.findLastIndex((t) => t.getBoundingClientRect().top <= line);
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) now = targets.length - 1;
+    links.forEach((a, i) => (i === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    here.textContent = now >= 0 ? links[now].textContent : '';
+    const link = links[now];
+    if (link && !panel.matches(':popover-open') && getComputedStyle(panel).position === 'sticky') {
+      const [top, bottom] = [link.offsetTop - 60, link.offsetTop + link.offsetHeight + 60];
+      if (top < panel.scrollTop) panel.scrollTop = top;
+      else if (bottom > panel.scrollTop + panel.clientHeight) panel.scrollTop = bottom - panel.clientHeight;
+    }
+  };
+  addEventListener('scroll', () => {
+    if (!waiting) requestAnimationFrame(mark);
+    waiting = true;
+  }, { passive: true });
+  mark();
+
+  panel.addEventListener('click', (event) => {
+    if ((event.target as HTMLElement).closest('a') && panel.matches(':popover-open')) panel.hidePopover();
+  });
+
+  const filter = panel.querySelector<HTMLInputElement>('#filter')!;
+  const none = panel.querySelector<HTMLElement>('.none')!;
+  const items = [...panel.querySelectorAll<HTMLElement>('[data-words]')].map((item) => ({ item, words: fold(item.dataset.words!).letters.join('') }));
+  filter.addEventListener('input', () => {
+    const wanted = fold(filter.value).letters.join('').split(/\s+/).filter(Boolean);
+    let left = 0;
+    for (const { item, words } of items) {
+      item.hidden = !wanted.every((word) => words.includes(word));
+      if (!item.hidden) left++;
+    }
+    panel.querySelectorAll<HTMLElement>('[data-group]').forEach((g) => (g.hidden = !g.querySelector('[data-words]:not([hidden])')));
+    panel.querySelectorAll<HTMLElement>('.jump').forEach((j) => (j.hidden = wanted.length > 0));
+    none.textContent = left ? '' : 'لا قاعدة بهذه الكلمات.';
+  });
+  filter.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter') return;
+    const first = items.find(({ item }) => !item.hidden)?.item.querySelector('a');
+    if (first) first.click();
+  });
+
+  document.addEventListener('click', async (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLElement>('[data-link]');
+    if (!button) return;
+    const said = button.querySelector<HTMLElement>('[aria-live]')!;
+    history.replaceState(null, '', `#${button.dataset.link}`);
+    try {
+      await navigator.clipboard.writeText(location.href);
+      said.textContent = 'نسخ الرابط';
+    } catch {
+      said.textContent = 'الرابط في شريط العنوان';
+    }
+    button.classList.add('done');
+    setTimeout(() => {
+      said.textContent = 'انسخ الرابط';
+      button.classList.remove('done');
+    }, 1800);
+  });
+</script>
