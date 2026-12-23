@@ -42,7 +42,8 @@ const date = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', {
     <h2>ما رأيناه</h2>
     <ul>
       <li>لوحة لينكس العربية ترسل حرفا قديما واحدا من مفتاح «لا». وتحوله مكتبة <bdi>Qt</bdi> إلى حرفين، ويحفظه الباقون كما هو.</li>
-      <li>جربنا <bdi>GTK 4</bdi> في نظام X11 أيضا، فلم يكتب مفتاح «لا» فيها شيئا.</li>
+      <li>جربنا <bdi>GTK 4</bdi> في نظام X11 أيضا، فكتب مفتاح «لا» حرفين، لكنهما ينتظران المفتاح الذي بعدهما.</li>
+      <li>في X11 سطر واحد في ملف البدء يصلح المفتاح في <bdi>Firefox</bdi> و <bdi>Chromium</bdi> و <bdi>GTK 3</bdi>، وهو في <a href="/reference/type/use/">صفحة التطبيق</a>.</li>
       <li>إذا كانت اللوحة العربية وحدها في الجهاز توقف <bdi>Ctrl+A</bdi> في <bdi>Firefox</bdi> و <bdi>GTK</bdi> و <bdi>Qt</bdi>. ومع لوحة إنجليزية بجانبها يعمل في الجميع.</li>
       <li>في <bdi>Firefox</bdi> يحدد <bdi>Shift</bdi> مع السهم الأيسر ما على اليمين في النص العربي. وهذا من إعداد فيه يمكن تغييره، وفي <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1521586">بلاغ عند موزيلا</a>.</li>
       <li>النقر المزدوج على <bdi>١٢٫٥</bdi> في <bdi>Firefox</bdi> يحدد <bdi>١٢</bdi> وحدها.</li>
@@ -62,7 +63,8 @@ const date = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', {
     <h2>What we saw</h2>
     <ul>
       <li>The Arabic layout of Linux sends one old character from the لا key. Qt turns it into two letters, and the others store it as it is.</li>
-      <li>We also tried GTK 4 on X11. The لا key wrote nothing there.</li>
+      <li>We also tried GTK 4 on X11. The لا key writes two letters there, but they wait for the next key.</li>
+      <li>On X11 one line in your startup file corrects the key in Firefox, Chromium and GTK 3. It is on <a href="/en/reference/type/use/">the page about using the rules</a>.</li>
       <li>When Arabic is the only layout installed, Ctrl+A stops working in Firefox, GTK and Qt. With an English layout beside it, it works everywhere.</li>
       <li>In Firefox, Shift with the left arrow selects what is on the right in Arabic text. This comes from a setting that can be changed, and there is <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1521586">a report at Mozilla</a>.</li>
       <li>A double click on ١٢٫٥ in Firefox selects only ١٢.</li>
