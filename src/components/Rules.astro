@@ -3,6 +3,7 @@ import Topic from './Topic.astro';
 import Law from './Law.astro';
 import Same from './Same.astro';
 import Paste from './Paste.astro';
+import Shapes from './Shapes.astro';
 import { langOf, repo, topics, type Id } from '../reference/topics';
 
 interface Props { id: Id }
@@ -17,6 +18,7 @@ const say = {
     ...{
       search: { title: 'مرجع البحث', description: 'متى تتساوى كلمتان عربيتان في البحث ومتى لا تتساويان: القواعد وأسبابها ومصادرها وحالات الاختبار.', try: 'جرب كلمتين' },
       copy: { title: 'مرجع النسخ واستخراج النص', description: 'كيف يخرج النص العربي سليما من ملفات PDF: القواعد وأسبابها ومصادرها وملفات الاختبار، وأداة تفحص نصا نسخته.', try: 'افحص نصا نسخته' },
+      join: { title: 'مرجع وصل الحروف والتشكيل', description: 'أي شكل يأخذ كل حرف عربي وأين تقع كل علامة: القواعد وأسبابها ومصادرها، وخط للاختبار، وأداة تبين أشكال كلمتك.', try: 'انظر في كلمة' },
     }[id],
     index: 'فهرس القواعد', rules: 'القواعد', close: 'أغلق القائمة', filter: 'ابحث في القواعد', none: 'لا قاعدة بهذه الكلمات.', glance: 'نظرة سريعة', choices: 'أين يختلف الناس',
     edition: 'الإصدار', files: 'الملفات على', fix: 'صحح قاعدة', copy: 'انسخ الرابط', copied: 'نسخ الرابط', address: 'الرابط في شريط العنوان',
@@ -25,6 +27,7 @@ const say = {
     ...{
       search: { title: 'Searching Arabic text', description: 'When two Arabic words are equal in a search and when they are not: the rules, the reasons, the sources and the test cases.', try: 'Try two words' },
       copy: { title: 'Copying Arabic text', description: 'How Arabic text comes out of PDF files intact: the rules, the reasons, the sources, the test files, and a tool that checks text you copied.', try: 'Check text you copied' },
+      join: { title: 'Joining Arabic letters and vowel marks', description: 'Which shape each Arabic letter takes and where each mark goes: the rules, the reasons, the sources, a test font, and a tool that shows the shapes in your word.', try: 'Look at a word' },
     }[id],
     index: 'All rules', rules: 'Rules', close: 'Close the list', filter: 'Search the rules', none: 'No rule has these words.', glance: 'At a glance', choices: 'Where people disagree',
     edition: 'Version', files: 'Files on', fix: 'Correct a rule', copy: 'Copy link', copied: 'Link copied', address: 'The link is in the address bar',
@@ -72,7 +75,7 @@ const [Problem, Choices] = [page('problem'), page('choices')];
       }
 
       <h2 id="try">{say.try}</h2>
-      {id === 'search' ? <Same /> : <Paste />}
+      {id === 'search' ? <Same /> : id === 'copy' ? <Paste /> : <Shapes />}
 
       {
         groups.map((g) => (

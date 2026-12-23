@@ -1,7 +1,8 @@
 ---
+import Forms from './Forms.astro';
 import Letters from './Letters.astro';
 import Say from './Say.astro';
-import { langOf, levelOf, repo, topics, unseen, type Both, type Case, type Id, type Law } from '../reference/topics';
+import { forms, langOf, levelOf, repo, topics, unseen, type Both, type Case, type Id, type Law } from '../reference/topics';
 
 interface Props { id: Id; law: Law; cases: Case[] }
 const { id, law, cases } = Astro.props;
@@ -12,6 +13,13 @@ const modes: Record<string, Both> = {
   forgiving: { ar: 'المتسامح', en: 'forgiving' },
   strict: { ar: 'الدقيق', en: 'strict' },
   words: { ar: 'الكلمة الكاملة', en: 'whole words' },
+};
+const styles: Record<string, Both> = {
+  colour: { ar: 'مع تلوين جزء منها', en: 'with a part coloured' },
+  bold: { ar: 'مع تغليظ جزء منها', en: 'with a part in bold' },
+  spacing: { ar: 'مع مباعدة الحروف', en: 'with letter spacing' },
+  cut: { ar: 'مقسومة على سطرين', en: 'cut over two lines' },
+  missing: { ar: 'والخط لا يحوي حرفا منها', en: 'with a letter the font lacks' },
 };
 const say = {
   ar: { copy: 'انسخ الرابط', of: 'انسخ رابط القاعدة: ', yes: 'تجد', no: 'لا تجد', letters: 'الحروف', why: 'لماذا؟', source: 'المصدر', test: 'الاختبار', look: 'تفحص بالنظر، ولا حالات لها.', none: 'لا تجد في: ', both: 'في الوضعين', has: 'فيه: ', out: 'يخرج', not: 'لا يخرج', maker: 'يفحصها في أي ملف تصنعه', file: 'الملف' },
@@ -60,6 +68,7 @@ const pieces = ({ text, matches = [] }: Case) => {
       </ul>
     )
   }
+  {cases[0]?.shapes && <Forms sample={cases[0]} />}
   <p class="why"><b>{say.why}</b> <Say text={law.why[lang]} /></p>
   <dl class="facts">
     <div><dt>{say.source}</dt><dd>{law.sources.map((s) => <a href={sources[s].url}><bdi>{sources[s].title[lang]}</bdi></a>)}</dd></div>
@@ -70,7 +79,12 @@ const pieces = ({ text, matches = [] }: Case) => {
           <details class="cases">
             <summary>{total}</summary>
             <ul>
-              {cases.map((c) => c.file ? (
+              {cases.map((c) => c.shapes ? (
+                <li class="file">
+                  <bdi>{c.text}</bdi>
+                  <p>{c.shapes.map((s) => <span class="shape"><bdi>{s.letters}</bdi> {forms[s.form][lang]}</span>)}{c.style && <em>{styles[c.style][lang]}</em>}</p>
+                </li>
+              ) : c.file ? (
                 <li class="file">
                   <a href={`${repo}/blob/main/${id}/${c.file}`}><bdi>{c.file.split('/').pop()}</bdi></a>
                   <p>{c.text.split('\n').map((line) => <bdi>{line}</bdi>)}</p>

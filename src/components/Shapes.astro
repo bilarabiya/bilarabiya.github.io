@@ -1,0 +1,85 @@
+---
+import { forms, langOf } from '../reference/topics';
+
+const lang = langOf(Astro.url.pathname);
+const names = Object.fromEntries(Object.entries(forms).map(([form, name]) => [form, name[lang]]));
+const say = {
+  ar: {
+    label: 'اكتب كلمة', empty: 'اكتب كلمة عربية لترى أشكال حروفها.', script: 'تحتاج هذه الأداة إلى JavaScript. القواعد كلها مكتوبة أسفلها.',
+    title: 'شكل كل حرف وسببه', both: 'يتصل بما قبله وبما بعده.', start: 'يبدأ الوصل، ويتصل بما بعده.', end: 'يتصل بما قبله، وبه ينتهي الوصل.', single: 'لا يتصل بشيء هنا.',
+    right: 'هذا الحرف لا يتصل بما بعده أبدا.', blocked: 'ما قبله لا يتصل بما بعده.', cut: 'قطع الوصل فاصل خفي.', joiner: 'أعطاه شكله واصل خفي.', none: 'هذا الحرف لا يتصل بشيء أبدا.',
+    lam: 'اللام والألف شكل واحد.', marks: 'علاماته من الحرف إلى الخارج:', tatweel: 'يصل ما قبله بما بعده.',
+  },
+  en: {
+    label: 'Type a word', empty: 'Type an Arabic word to see the shapes of its letters.', script: 'This needs JavaScript. All the rules are written below it.',
+    title: 'The shape of each letter, and why', both: 'Joins the letters before and after it.', start: 'Starts a joined group, and joins the letter after it.', end: 'Joins the letter before it and ends the group.', single: 'Joins nothing here.',
+    right: 'This letter never joins the one after it.', blocked: 'The letter before it never joins forward.', cut: 'A hidden non joiner cuts the joining.', joiner: 'A hidden joiner gives it this shape.', none: 'This letter never joins anything.',
+    lam: 'Lam and alef are one shape.', marks: 'Its marks, from the letter outwards:', tatweel: 'Joins what is before it to what is after it.',
+  },
+}[lang];
+---
+
+<div class="same shapes" data-names={JSON.stringify(names)} data-say={JSON.stringify(say)}>
+  <label for="word">{say.label}</label>
+  <input id="word" type="text" lang="ar" dir="rtl" value="السَّلَامُ" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" />
+  <div aria-live="polite">
+    <p data-empty hidden>{say.empty}</p>
+    <ol data-shapes dir="rtl" aria-label={say.title}></ol>
+  </div>
+  <noscript><p>{say.script}</p></noscript>
+</div>
+
+<script>
+  import { drawn } from '../reference/drawn';
+  import { shapes } from '../reference/join/shapes.js';
+  import { names as unicodeNames } from '../reference/names';
+
+  const place = document.querySelector<HTMLElement>('.shapes');
+  if (place) {
+    const names: Record<string, string> = JSON.parse(place.dataset.names!);
+    const say: Record<string, string> = JSON.parse(place.dataset.say!);
+    const lang = document.documentElement.lang as 'ar' | 'en';
+    const field = place.querySelector('input')!;
+    const list = place.querySelector<HTMLElement>('[data-shapes]')!;
+    const empty = place.querySelector<HTMLElement>('[data-empty]')!;
+
+    const reasons = (shape: any) => {
+      const { letters, form, kind, before, after, marks } = shape;
+      const said: [string, string][] = [];
+      const plain = { medial: 'both', initial: 'start', final: 'end', alone: 'single', tatweel: 'tatweel' }[form as string]!;
+      said.push([say[plain], form === 'tatweel' ? 'join-tatweel' : 'join-forms']);
+      if (letters.length > 1) said.push([say.lam, 'join-lam-alef']);
+      if (before === '\u200d' || after === '\u200d') said.push([say.joiner, 'join-joiner']);
+      if (before === '\u200c' || after === '\u200c') said.push([say.cut, 'join-non-joiner']);
+      else if (kind === 'none') said.push([say.none, 'join-right']);
+      else if (kind === 'right' && after && /\p{L}/u.test(after)) said.push([say.right, 'join-right']);
+      else if ((form === 'initial' || form === 'alone') && before && /\p{L}/u.test(before)) said.push([say.blocked, 'join-right']);
+      const held = marks.filter(Boolean).map((part: string) => [...part].map((mark) => unicodeNames[mark]?.[lang] ?? mark).join(lang === 'ar' ? '، ' : ', '));
+      if (held.length) said.push([`${say.marks} ${held.join(' / ')}`, marks.length > 1 ? 'mark-lam-alef' : [...marks[0]].length > 1 ? 'mark-stack' : 'mark-letter']);
+      return said;
+    };
+
+    const make = (tag: string, text = '') => Object.assign(document.createElement(tag), { textContent: text });
+    const show = () => {
+      const found = shapes(field.value.trim()).filter((shape: any) => /\p{Script=Arabic}|ـ/u.test(shape.letters));
+      empty.hidden = found.length > 0;
+      list.replaceChildren(...found.map((shape: any) => {
+        const item = make('li');
+        const glyph = make('b', drawn(shape));
+        glyph.lang = 'ar';
+        const name = make('span', names[shape.form]);
+        const text = make('p');
+        text.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        reasons(shape).forEach(([reason, rule], i) => {
+          const link = make('a', reason) as HTMLAnchorElement;
+          link.href = `#${rule}`;
+          text.append(i ? ' ' : '', link);
+        });
+        item.append(glyph, name, text);
+        return item;
+      }));
+    };
+    field.addEventListener('input', show);
+    show();
+  }
+</script>

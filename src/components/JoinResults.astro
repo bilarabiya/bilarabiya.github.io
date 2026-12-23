@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Topic from './Topic.astro';
+import Outcomes, { type Program } from './Outcomes.astro';
+import { langOf, repo } from '../reference/topics';
+import results from '../reference/join/results.json';
+
+const all = results as unknown as Program[];
+const [pages, pictures, python] = ['page', 'picture', 'python'].map((kind) => all.filter((p) => p.kind === kind));
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/join/*.png', { eager: true });
+const lang = langOf(Astro.url.pathname);
+const say = {
+  ar: { title: 'نتائج البرامج في الوصل والتشكيل', description: 'ما وجدناه حين رسمنا العربية بخط الاختبار في خمسة عشر برنامجا: Chromium و Firefox و Pango و Typst و FFmpeg و Pillow وغيرها.', line: 'كيف يرسم خمسة عشر برنامجا الكلمة نفسها.' },
+  en: { title: 'Arabic joining results by program', description: 'What we found when fifteen programs drew Arabic with the test font: Chromium, Firefox, Pango, Typst, FFmpeg, Pillow and others.', line: 'How fifteen programs draw the same word.' },
+}[lang];
+const marked = [
+  ['w-chromium', 'Chromium', 'سليمة', 'correct'],
+  ['w-pillow', 'Pillow', 'مقطعة ومعكوسة', 'apart and backwards'],
+  ['w-fpdf2', 'fpdf2', 'انقطعت عند التشكيل', 'broken by the marks'],
+  ['w-drawtext', 'FFmpeg drawtext', 'اقتطع أعلى التشكيل', 'marks out of place and cut off'],
+  ['w-reshaped', 'arabic-reshaper', 'حذف التشكيل', 'marks deleted'],
+];
+const styled = [
+  ['c-librsvg', 'librsvg', 'تلوين حرفين', 'two letters coloured'],
+  ['b-firefox', 'Firefox', 'تغليظ حرفين', 'two letters in bold'],
+  ['s-pango', 'Pango', 'مباعدة الحروف', 'letter spacing'],
+];
+const date = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(all[0].date));
+const strip = (list: string[][], word: string) => list.map(([file, name, ar, en]) => ({ src: files[`../assets/join/${file}.png`].default, name, note: lang === 'ar' ? ar : en, alt: `${word}، ${name}` }));
+const rows = [strip(marked, 'مُحَمَّدٌ'), strip(styled, 'كلمة منقطعة')];
+---
+
+<Topic id="join" title={say.title} description={say.description} line={say.line}>
+  <div class="outcomes prose">
+    <h2>{lang === 'ar' ? 'الكلمة نفسها في خمسة برامج' : 'The same word in five programs'}</h2>
+    <p>{lang === 'ar' ? 'كلمة «مُحَمَّدٌ» كما خرجت من كل برنامج، بالخط نفسه.' : 'The word مُحَمَّدٌ as each program drew it, in the same font.'}</p>
+    <div class="drawn">{rows[0].map((p) => <figure><Image src={p.src} alt={p.alt} loading="eager" /><figcaption><bdi>{p.name}</bdi><span>{p.note}</span></figcaption></figure>)}</div>
+    <p>{lang === 'ar' ? 'وهذه كلمات متصلة انقطعت حين تغير مظهرها:' : 'And these are joined words that broke when their look changed:'}</p>
+    <div class="drawn">{rows[1].map((p) => <figure><Image src={p.src} alt={p.alt} /><figcaption><bdi>{p.name}</bdi><span>{p.note}</span></figcaption></figure>)}</div>
+
+    {lang === 'ar' ? <>
+    <h2 id="pages">المتصفحات والمستندات</h2>
+    <p>رسم كل برنامج الحالات بخط الاختبار في {date}، وقرأ الفاحص الأشكال من الصورة. «نعم» تعني أن حالات القاعدة كلها نجحت، والنقطة تعني أن البرنامج لا يقدم هذا أو أن وصلتنا لا تجربه.</p>
+    <Outcomes id="join" programs={pages} />
+    <h2 id="pictures">الصور والمقاطع</h2>
+    <Outcomes id="join" programs={pictures} />
+    <h2 id="python">مكتبات بايثون</h2>
+    <Outcomes id="join" programs={python} />
+    <h2>ما رأيناه</h2>
+    <ul>
+      <li>من يعطي الكلمة كاملة لمكتبة تعرف الوصل يرسمها سليمة. وأكثر الخلل في ما يفعله البرنامج قبلها أو بعدها.</li>
+      <li>المباعدة تقطع الكلمة في <bdi>Pango</bdi> و <bdi>librsvg</bdi> و <bdi>WeasyPrint</bdi> و <bdi>Typst</bdi>. أما المتصفحان فيتركان المتصل متصلا.</li>
+      <li>تلوين حرف يقطع الكلمة في <bdi>librsvg</bdi> و <bdi>WeasyPrint</bdi> و <bdi>Typst</bdi>. و<a href="/reference/join/use/#إذا-انقطعت-الكلمة-عند-التلوين-أو-التغليظ">لذلك حيلة</a> نجحت فيها كلها.</li>
+      <li>ترسم <bdi>Pillow</bdi> العربية سليمة مع <bdi>Raqm</bdi>، ومقطعة معكوسة من دونها، ولا تنبهك.</li>
+      <li>تعامل <bdi>libass</bdi> كل جزء ملون أو مباعد كلمة وحده، وترتب الأجزاء من اليسار، كما تفعل برامج الترجمة القديمة. جربناها بإعداد <bdi>FFmpeg</bdi> المعتاد.</li>
+      <li>الذي يخالف قاعدة اختيار ليس مخطئا، فهي توصيتنا.</li>
+    </ul>
+    <h2>كيف جربنا كل برنامج</h2>
+    <dl class="topics">{all.map((p) => <div><dt><bdi>{p.program}</bdi></dt><dd>{p.about.ar}. الإصدار <bdi>{p.version}</bdi>.</dd></div>)}</dl>
+    <p>وللطرفيات <a href="/projects/arabic-terminal-tests/">اختبارات مستقلة</a>. جربت برنامجا آخر؟ <a href="/contribute/?project=arabic-reference&kind=result#form">أرسل لنا النتيجة</a>. و<a href="/reference/join/use/#اختبر-برنامجك">طريقة الاختبار هنا</a>.</p>
+    </> : <>
+    <h2 id="pages">Browsers and documents</h2>
+    <p>Each program drew the cases with the test font on {date}, and the checker read the shapes from the picture. “Yes” means every case of the rule passed. A dot means the program does not offer it, or our adapter does not test it.</p>
+    <Outcomes id="join" programs={pages} />
+    <h2 id="pictures">Pictures and video</h2>
+    <Outcomes id="join" programs={pictures} />
+    <h2 id="python">Python libraries</h2>
+    <Outcomes id="join" programs={python} />
+    <h2>What we saw</h2>
+    <ul>
+      <li>Programs that hand the whole word to a library that knows joining draw it correctly. Most faults are in what the program does before or after that.</li>
+      <li>Letter spacing tears words in Pango, librsvg, WeasyPrint and Typst. The two browsers leave joined letters joined.</li>
+      <li>Colouring a letter breaks the word in librsvg, WeasyPrint and Typst. There is <a href="/en/reference/join/use/#if-a-word-breaks-where-it-is-coloured-or-bold">a trick for that</a>, and it worked in all of them.</li>
+      <li>Pillow draws Arabic correctly with Raqm. Without it, letters come out apart and backwards, with no warning.</li>
+      <li>libass treats each coloured or spaced part as a word of its own and orders the parts from the left, as old subtitle programs did. We tested it with FFmpeg's usual settings.</li>
+      <li>A program that breaks a choice rule is not wrong. Those are our recommendations.</li>
+    </ul>
+    <h2>How we tested each program</h2>
+    <dl class="topics">{all.map((p) => <div><dt>{p.program}</dt><dd>{p.about.en[0].toUpperCase() + p.about.en.slice(1)}. Version {p.version}.</dd></div>)}</dl>
+    <p>Terminals have <a href="https://github.com/bilarabiya/arabic-terminal-tests">tests of their own</a>. Tested another program? <a href={`${repo}/issues`}>Send us the result</a>. <a href="/en/reference/join/use/#test-your-program">How to test is here</a>.</p>
+    </>}
+  </div>
+</Topic>

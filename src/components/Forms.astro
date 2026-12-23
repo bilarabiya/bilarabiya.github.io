@@ -1,0 +1,27 @@
+---
+import { drawn } from '../reference/drawn';
+import { forms, langOf, type Case } from '../reference/topics';
+
+interface Props { sample: Case }
+const { text, shapes = [], style, part = [0, 0] } = Astro.props.sample;
+const lang = langOf(Astro.url.pathname);
+const styled = style === 'colour' || style === 'bold' || style === 'spacing';
+const say = { ar: ['صواب', 'خطأ'], en: ['Right', 'Wrong'] }[lang];
+const pieces = (between: string) => {
+  const [start, end] = part;
+  const [before, inside, after] = [text.slice(0, start), text.slice(start, end), text.slice(end)];
+  return [before + (before && between), (before && between) + inside + (after && between), (after && between) + after];
+};
+---
+
+<div class="forms" dir="rtl">
+  {styled ? ['\u200d', '\u200c'].map((between, i) => (
+    <figure>
+      <bdi lang="ar" class={style}>{style === 'spacing' ? (i ? [...text].map((_, at) => <span class="apart">{drawn(shapes[at])}</span>) : text) : pieces(between).map((piece, at) => (at === 1 ? <b>{piece}</b> : piece))}</bdi>
+      <figcaption lang={lang} class={i ? 'bad' : 'good'}>{say[i]}</figcaption>
+    </figure>
+  )) : <>
+    <bdi lang="ar">{text}</bdi>
+    <ol>{shapes.map((s) => <li><b lang="ar">{drawn(s)}</b><small lang={lang}>{forms[s.form][lang]}</small></li>)}</ol>
+  </>}
+</div>
