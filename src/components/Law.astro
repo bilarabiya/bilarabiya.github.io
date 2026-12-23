@@ -29,9 +29,19 @@ const ways: Record<string, Both> = {
   auto: { ar: 'من أول حرف', en: 'from the first letter' },
 };
 const say = {
-  ar: { copy: 'انسخ الرابط', of: 'انسخ رابط القاعدة: ', yes: 'تجد', no: 'لا تجد', letters: 'الحروف', why: 'لماذا؟', source: 'المصدر', test: 'الاختبار', look: 'تفحص بالنظر، ولا حالات لها.', none: 'لا تجد في: ', both: 'في الوضعين', has: 'فيه: ', out: 'يخرج', not: 'لا يخرج', maker: 'يفحصها في أي ملف تصنعه', file: 'الملف', wraps: '، على سطرين', browser: 'تجرب في المتصفح بالبرنامج', persian: 'بترتيب الفارسية' },
-  en: { copy: 'Copy link', of: 'Copy the link to: ', yes: 'finds', no: 'does not find', letters: 'Letters', why: 'Why?', source: 'Source', test: 'Tests', look: 'Checked by looking, so it has no cases.', none: 'No match in: ', both: 'both modes', has: 'Contains: ', out: 'comes out as', not: 'should not come out as', maker: 'Checked in any file you make by', file: 'File', wraps: ', over two lines', browser: 'Tried in browsers with', persian: 'in Persian order' },
+  ar: { copy: 'انسخ الرابط', of: 'انسخ رابط القاعدة: ', yes: 'تجد', no: 'لا تجد', letters: 'الحروف', why: 'لماذا؟', source: 'المصدر', test: 'الاختبار', look: 'تفحص بالنظر، ولا حالات لها.', none: 'لا تجد في: ', both: 'في الوضعين', has: 'فيه: ', out: 'يخرج', not: 'لا يخرج', maker: 'يفحصها في أي ملف تصنعه', file: 'الملف', wraps: '، على سطرين', browser: 'تجرب في المتصفح بالبرنامج', persian: 'بترتيب الفارسية', gives: 'يصير', or: 'أو', refuses: 'يرفض' },
+  en: { copy: 'Copy link', of: 'Copy the link to: ', yes: 'finds', no: 'does not find', letters: 'Letters', why: 'Why?', source: 'Source', test: 'Tests', look: 'Checked by looking, so it has no cases.', none: 'No match in: ', both: 'both modes', has: 'Contains: ', out: 'comes out as', not: 'should not come out as', maker: 'Checked in any file you make by', file: 'File', wraps: ', over two lines', browser: 'Tried in browsers with', persian: 'in Persian order', gives: 'becomes', or: 'or', refuses: 'refused' },
 }[lang];
+const regions = new Intl.DisplayNames(lang, { type: 'region', style: 'short' });
+const place = (code: string) => regions.of(code)!;
+const weekday = new Intl.DateTimeFormat(lang, { weekday: 'long', timeZone: 'UTC' });
+const expected = ({ match, modes, expected: list = [] }: Case) =>
+  list.map((text) => {
+    if (text === null) return null;
+    if (modes[0] === 'week') return weekday.format(Date.UTC(2026, 0, 4 + Number(text[0])));
+    if (match === 'family') return String.fromCodePoint(...[1, 2, 3].map((i) => text.codePointAt(0)! + i));
+    return match === 'parts' ? text.replaceAll(' ', '/') : text;
+  });
 const n = cases.length;
 const total = lang === 'en' ? `${n} case${n === 1 ? '' : 's'}` : n === 1 ? 'حالة واحدة' : n === 2 ? 'حالتان' : n <= 10 ? `${n} حالات` : `${n} حالة`;
 
@@ -87,7 +97,13 @@ const pieces = ({ text, matches = [] }: Case) => {
           <details class="cases">
             <summary>{total}</summary>
             <ul>
-              {cases.map((c) => c.order ? (
+              {cases.map((c) => c.given !== undefined ? (
+                <li class="figure">
+                  <p><bdi dir="ltr">{c.modes[0] === 'week' ? place(c.country!) : c.given.trim()}</bdi>{expected(c)[0] !== null && <span>{c.modes[0] === 'week' ? ':' : say.gives}</span>}{expected(c).map((text, i) => <>{i > 0 && <span>{say.or}</span>}{text === null ? <span class="no">{say.refuses}</span> : <bdi>{text}</bdi>}</>)}</p>
+                  {c.modes[0] !== 'week' && <small>{place(c.country!)}</small>}
+                  {unseen(c.given, lang) && <em>{say.has}{unseen(c.given, lang)}</em>}
+                </li>
+              ) : c.order ? (
                 <li class="sorted">
                   <p lang="ar" dir="rtl">{c.order.map((group) => <span>{group.map((word) => <bdi>{word}</bdi>)}</span>)}</p>
                   {(c.language === 'fa' || unseen(c.list!.join(' '), lang)) && <em>{c.language === 'fa' ? say.persian : say.has + unseen(c.list!.join(' '), lang)}</em>}

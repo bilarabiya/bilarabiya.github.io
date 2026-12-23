@@ -4,18 +4,20 @@ import copy from './copy/rules.json';
 import join from './join/rules.json';
 import direction from './direction/rules.json';
 import sort from './sort/rules.json';
+import number from './number/rules.json';
 import searchCases from './search/cases.jsonl?raw';
 import copyCases from './copy/cases.jsonl?raw';
 import joinCases from './join/cases.jsonl?raw';
 import directionCases from './direction/cases.jsonl?raw';
 import sortCases from './sort/cases.jsonl?raw';
+import numberCases from './number/cases.jsonl?raw';
 
 export { names };
 export const repo = 'https://github.com/bilarabiya/arabic-reference';
 
 export type Lang = 'ar' | 'en';
 export type Both = Record<Lang, string>;
-export type Id = 'search' | 'copy' | 'join' | 'direction' | 'sort';
+export type Id = 'search' | 'copy' | 'join' | 'direction' | 'sort' | 'number';
 export type Form = 'alone' | 'initial' | 'medial' | 'final' | 'tatweel' | 'any';
 export interface Shape { letters: string; form: Form; marks: string[] }
 export const langOf = (path: string): Lang => (path.startsWith('/en/') ? 'en' : 'ar');
@@ -28,12 +30,11 @@ export const levels = [
 ] as const;
 
 export const later = [
-  { name: 'الأرقام والتواريخ', line: 'شكل الرقم والشهر والعملة في كل بلد.' },
   { name: 'الكتابة والتحرير', line: 'حركة المؤشر والحذف والتحديد ولوحة المفاتيح.' },
 ];
 
 export interface Example { query?: string; text?: string; match?: boolean; shown?: string; copied?: string; right?: boolean }
-export interface Case { id: string; rule: string; modes: string[]; query?: string; text: string; matches?: [number, number][]; file?: string; shapes?: Shape[]; style?: string; part?: [number, number]; direction?: 'rtl' | 'ltr' | 'auto'; lines?: string[]; after?: number; order?: string[][]; list?: string[]; language?: string }
+export interface Case { id: string; rule: string; modes: string[]; query?: string; text: string; matches?: [number, number][]; file?: string; shapes?: Shape[]; style?: string; part?: [number, number]; direction?: 'rtl' | 'ltr' | 'auto'; lines?: string[]; after?: number; order?: string[][]; list?: string[]; language?: string; given?: string; country?: string; match?: string; expected?: (string | null)[] }
 export interface Law {
   name: string;
   level: (typeof levels)[number]['id'];
@@ -102,6 +103,16 @@ export const topics = {
     english: true,
     line: { ar: 'أي كلمة تأتي قبل الأخرى في القائمة.', en: 'Which word comes first in a list.' },
     forgiving: { ar: 'في بيانات يونيكود للعربية، ولا تأخذ به البرامج إلا إن طلبته.', en: "In Unicode's Arabic data, but programs only follow it when asked." },
+  }),
+  number: make('number', number, numberCases, [
+    { id: 'read', title: { ar: 'قراءة ما يكتبه الناس', en: 'Reading what people type' } },
+    { id: 'show', title: { ar: 'عرض الأعداد', en: 'Showing numbers' } },
+    { id: 'dates', title: { ar: 'التواريخ', en: 'Dates' } },
+    { id: 'words', title: { ar: 'الكلمة مع العدد', en: 'Words with numbers' } },
+  ], {
+    english: true,
+    line: { ar: 'أن يقرأ البرنامج ١٢٣، وأن يكتب لكل بلد كما يكتب أهله.', en: 'Reading ١٢٣, and writing the way each country writes.' },
+    forgiving: { ar: 'في بيانات يونيكود لكل بلد، أو يوصي به معيار ولا يوجبه.', en: "In Unicode's data for each country, or recommended by a standard." },
   }),
 };
 

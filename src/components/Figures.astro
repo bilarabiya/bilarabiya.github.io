@@ -1,0 +1,90 @@
+---
+import { langOf } from '../reference/topics';
+import countries from '../reference/number/countries.json';
+
+const lang = langOf(Astro.url.pathname);
+const names = new Intl.DisplayNames(lang, { type: 'region', style: 'short' });
+const places = Object.keys(countries).map((code) => [code, names.of(code)!]);
+const say = {
+  ar: {
+    number: 'اكتب عددا', date: 'اختر تاريخا', country: 'البلد', script: 'تحتاج هذه الأداة إلى JavaScript. القواعد كلها مكتوبة أسفلها.',
+    read: 'قرأناه', refused: 'لم نفهم هذا العدد، فلم نضع مكانه صفرا.', empty: 'اكتب عددا لترى صورته.', other: { ',': 'وفي بلاد المغرب يقرأ', '.': 'وفي مصر والخليج يقرأ' }, unread: { ',': 'ولا يقرأ في بلاد المغرب', '.': 'ولا يقرأ في مصر والخليج' },
+    rows: { number: 'العدد', money: 'المبلغ', percent: 'النسبة', count: 'مع كلمة', long: 'التاريخ', short: 'مختصرا', hijri: 'الهجري، أم القرى', week: 'أول الأسبوع' }, code: 'رمز اللغة والبلد',
+  },
+  en: {
+    number: 'Type a number', date: 'Choose a date', country: 'Country', script: 'This needs JavaScript. All the rules are written below it.',
+    read: 'We read it as', refused: 'We did not understand this number, so we did not put 0 in its place.', empty: 'Type a number to see how it is written.', other: { ',': 'In the Maghreb it reads as', '.': 'In Egypt and the Gulf it reads as' }, unread: { ',': 'It cannot be read in the Maghreb', '.': 'It cannot be read in Egypt and the Gulf' },
+    rows: { number: 'Number', money: 'Price', percent: 'Percentage', count: 'With a word', long: 'Date', short: 'Short date', hijri: 'Hijri, Umm al-Qura', week: 'The week starts on' }, code: 'Language and country code',
+  },
+}[lang];
+---
+
+<div class="same paste figures" data-say={JSON.stringify(say)}>
+  <div class="asked">
+    <p><label for="figure">{say.number}</label><input id="figure" type="text" inputmode="decimal" dir="ltr" maxlength="24" autocomplete="off" spellcheck="false" value="١٬٢٣٤" /></p>
+    <p><label for="country">{say.country}</label><select id="country">{places.map(([code, name]) => <option value={code} selected={code === 'EG'}>{name}</option>)}</select></p>
+    <p><label for="day">{say.date}</label><input id="day" type="date" min="1900-01-01" max="2099-12-31" value="2026-01-05" /></p>
+  </div>
+  <p data-verdict aria-live="polite"></p>
+  <dl>
+    {Object.entries(say.rows).map(([row, name]) => <div data-row={row}><dt>{name}</dt><dd lang="ar" dir="rtl"></dd></div>)}
+    <div data-row="code"><dt>{say.code}</dt><dd dir="ltr"></dd></div>
+  </dl>
+  <noscript><p>{say.script}</p></noscript>
+</div>
+
+<script>
+  import { form, read } from '../reference/number/numbers.js';
+  import countries from '../reference/number/countries.json';
+
+  const books: Record<string, string> = { zero: 'لا كتب', one: 'كتاب واحد', two: 'كتابان', few: '# كتب', many: '# كتابا', other: '# كتاب' };
+  const root = document.querySelector<HTMLElement>('.figures');
+  if (root) {
+    const say = JSON.parse(root.dataset.say!);
+    const [figure, day] = ['#figure', '#day'].map((id) => root.querySelector<HTMLInputElement>(id)!);
+    const country = root.querySelector('select')!;
+    const verdict = root.querySelector<HTMLElement>('[data-verdict]')!;
+
+    const show = () => {
+      const code = country.value as keyof typeof countries;
+      const about = countries[code];
+      const language = `ar-${code}`;
+      const value = read(figure.value, code);
+      const twin = read(figure.value, about.decimal === ',' ? 'EG' : 'MA');
+      const number = (given: unknown, options = {}) => new Intl.NumberFormat(language, { maximumFractionDigits: 6, ...options }).format(given as number);
+      const date = (options: Intl.DateTimeFormatOptions, tag = language) => new Intl.DateTimeFormat(tag, { timeZone: 'UTC', ...options });
+      const when = day.value ? new Date(`${day.value}T12:00:00Z`) : null;
+      const whole = value !== null && Number.isSafeInteger(Number(value)) && Number(value) >= 0;
+      const digits = `-u-nu-${about.digits}`;
+
+      verdict.replaceChildren();
+      if (!figure.value.trim()) verdict.textContent = say.empty;
+      else if (value === null) verdict.textContent = say.refused;
+      else {
+        const part = (text: string) => Object.assign(document.createElement('bdi'), { textContent: text, dir: 'ltr' });
+        verdict.append(`${say.read} `, part(value), '.');
+        const there = about.decimal === ',' ? '.' : ',';
+        if (twin === null) verdict.append(` ${say.unread[there]}.`);
+        else if (twin !== value) verdict.append(` ${say.other[there]} `, part(twin), '.');
+      }
+      const rows: Record<string, string | null> = {
+        number: value && number(value),
+        money: value && new Intl.NumberFormat(language, { style: 'currency', currency: about.currency }).format(value as unknown as number),
+        percent: value && number(`${value}E-2`, { style: 'percent' }),
+        count: whole ? books[form(Number(value))].replace('#', number(value)) : null,
+        long: when && date({ dateStyle: 'long' }).format(when),
+        short: when && date({ dateStyle: 'short' }).format(when),
+        hijri: when && date({ dateStyle: 'long' }, `ar-SA-u-ca-islamic-umalqura${digits.slice(2)}`).format(when),
+        week: date({ weekday: 'long' }).format(new Date(Date.UTC(2026, 0, 4 + about.firstDay))),
+        code: language,
+      };
+      for (const [name, text] of Object.entries(rows)) {
+        const row = root.querySelector<HTMLElement>(`[data-row=${name}]`)!;
+        row.hidden = !text;
+        row.querySelector('dd')!.textContent = text;
+      }
+    };
+    root.addEventListener('input', show);
+    show();
+  }
+</script>

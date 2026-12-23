@@ -445,6 +445,23 @@ input[aria-invalid='true'] { border-color: var(--wrong); }
 .cases .sorted p { display: flex; flex-wrap: wrap; gap: 0.1rem 1.1rem; }
 .cases .sorted span { display: inline-flex; gap: 0.5rem; }
 .cases .sorted bdi + bdi::before { content: '='; color: var(--soft); margin-inline-end: 0.5rem; }
+.figures .asked { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 0.8rem 1.25rem; }
+.figures .asked p { margin: 0; min-width: 0; }
+.figures .asked input, .figures .asked select { width: 100%; height: 3.25rem; font-size: 1.25rem; text-align: start; }
+.figures [data-verdict] { margin-top: 1rem; font-size: 1.1875rem; }
+.prose .figures dl { margin: 0.9rem 0 0; }
+.prose .figures dl div { display: grid; grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr); align-items: baseline; gap: 0 1rem; padding-block: 0.3rem; border-top: 1px solid var(--edge); }
+.prose .figures dl div[hidden] { display: none; }
+.figures dt { color: var(--soft); font-size: 1rem; font-weight: 400; }
+.prose .figures dd { margin: 0; font-size: 1.375rem; line-height: 1.8; overflow-wrap: anywhere; text-align: start; }
+.prose .figures dd[dir='ltr'] { font: 1rem/2 var(--code); }
+[dir='rtl'] .figures dd[dir='ltr'], [dir='ltr'] .figures dd[dir='rtl'] { text-align: end; }
+@media (min-width: 40rem) { .prose .drawn.six { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.prose .drawn .heard { margin: 0; padding: 0.8rem 1rem; background: var(--raised); font: 1.5rem/1.6 var(--code); text-align: center; }
+.prose .drawn .heard.bad { color: var(--wrong); }
+.prose .cases .figure { grid-template-columns: minmax(0, 1fr) auto; }
+.cases .figure p { display: flex; flex-wrap: wrap; gap: 0.1rem 0.8rem; }
+.cases .figure p span { color: var(--soft); }
 .prose .cases .file { grid-template-columns: 11rem minmax(0, 1fr); }
 .cases .file bdi { display: block; }
 .cases .file a bdi { font-family: var(--code); font-size: 0.875rem; }
