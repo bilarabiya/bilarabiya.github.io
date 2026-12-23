@@ -52,7 +52,7 @@ If your system already has an Arabic dictionary, this replaces it, and a system 
 
 ## Known limits
 
-1. It checks each word alone, so it cannot tell whether ان should be إن or أن. Because of this it misses more than a quarter of the mistakes.
+1. It checks each word alone, so it cannot tell whether ان should be إن or أن. Because of this it misses more than a quarter of the mistakes. [Siyaq](/en/projects/siyaq/) works beside it and catches some of them.
 2. It underlines rare names.
 3. In Vim it also underlines words that carry vowel marks.
 4. We have not tried it in Chromium.

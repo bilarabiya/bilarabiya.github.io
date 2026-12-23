@@ -6,13 +6,13 @@ const say = {
   ar: {
     write: 'اكتب جملة', script: 'تحتاج هذه الأداة إلى JavaScript. القواعد كلها مكتوبة أسفلها.', rules: '/reference/spell/',
     good: 'لا خطأ في هذه الجملة.', one: 'خطأ واحد. اضغط على الصواب ليحل محله.', two: 'خطآن. اضغط على الصواب ليحل محله.', many: '# أخطاء. اضغط على الصواب ليحل محله.', empty: 'اكتب جملة لنفحصها.', failed: 'تعذر تحميل الكلمات. أعد تحميل الصفحة.', loading: 'نحمل الكلمات.',
-    or: 'أو', unsure: 'لا نعرف هذه، وقد تكون صحيحة:', note: 'تعرف هذه الأداة عشرين ألف كلمة شائعة. أما القاموس كله ففي', imla: 'إملاء', page: '/projects/imla/', limit: 'وتنظر إلى جارات الكلمة، فتكتشف «علي» في موضع «على»، ولا تكتشف «إن» في موضع «أن». تعلمت ذلك من ويكيبيديا العربية (CC BY-SA)، بمشروع', siyaq: 'سياق',
+    or: 'أو', unsure: 'لا نعرف هذه، وقد تكون صحيحة:', note: 'تعرف هذه الأداة عشرين ألف كلمة شائعة. أما القاموس كله ففي', imla: 'إملاء', page: '/projects/imla/', limit: 'وتنظر إلى جارات الكلمة، فتكتشف «علي» في موضع «على»، ولا تكتشف «إن» في موضع «أن». تعلمت ذلك من ويكيبيديا العربية (CC BY-SA)، بمشروع', siyaq: 'سياق', about: '/projects/siyaq/',
     kinds: { 'spell-known': 'خطأ معروف', 'spell-repeat': 'حرف مكرر', 'spell-space': 'مسافة ناقصة', 'spell-hamza': 'الهمزة', 'spell-slips': 'خطأ شائع', 'spell-sentence': 'من الجملة' },
   },
   en: {
     write: 'Write a sentence in Arabic', script: 'This needs JavaScript. All the rules are written below it.', rules: '/en/reference/spell/',
     good: 'There is no mistake in this sentence.', one: 'One mistake. Press the right word to put it in.', two: 'Two mistakes. Press the right word to put it in.', many: '# mistakes. Press the right word to put it in.', empty: 'Write a sentence to check it.', failed: 'The words could not be loaded. Reload the page.', loading: 'Loading the words.',
-    or: 'or', unsure: 'We do not know these, and they may be correct:', note: 'This tool knows twenty thousand common words. The whole dictionary is in', imla: 'Imla', page: '/en/projects/imla/', limit: 'It also looks at the words around each word, so it notices علي in the place of على, but not إن in the place of أن. It learned that from Arabic Wikipedia (CC BY-SA), through', siyaq: 'Siyaq',
+    or: 'or', unsure: 'We do not know these, and they may be correct:', note: 'This tool knows twenty thousand common words. The whole dictionary is in', imla: 'Imla', page: '/en/projects/imla/', limit: 'It also looks at the words around each word, so it notices علي in the place of على, but not إن in the place of أن. It learned that from Arabic Wikipedia (CC BY-SA), through', siyaq: 'Siyaq', about: '/en/projects/siyaq/',
     kinds: { 'spell-known': 'known mistake', 'spell-repeat': 'repeated letter', 'spell-space': 'missing space', 'spell-hamza': 'the hamza', 'spell-slips': 'common slip', 'spell-sentence': 'from the sentence' },
   },
 }[lang];
@@ -25,7 +25,7 @@ const say = {
   <p class="checked" dir="rtl" lang="ar" aria-hidden="true"></p>
   <ul></ul>
   <p class="unsure" hidden>{say.unsure} <bdi dir="rtl" lang="ar"></bdi></p>
-  <p class="about"><small>{say.note} <a href={say.page}>{say.imla}</a>. {say.limit} <a href="https://github.com/bilarabiya/siyaq">{say.siyaq}</a>.</small></p>
+  <p class="about"><small>{say.note} <a href={say.page}>{say.imla}</a>. {say.limit} <a href={say.about}>{say.siyaq}</a>.</small></p>
   <noscript><p>{say.script}</p></noscript>
 </div>
 
