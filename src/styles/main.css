@@ -171,7 +171,7 @@ input[aria-invalid='true'] { border-color: var(--wrong); }
 .parts a { padding-block: 0.6rem; color: var(--soft); text-decoration: none; border-bottom: 2px solid transparent; }
 .parts a:hover { color: var(--ink); }
 .parts a[aria-current] { color: var(--ink); border-color: var(--gold); }
-.body { display: grid; grid-template-columns: 14rem minmax(0, var(--read)); justify-content: space-between; gap: 3rem; padding-block: 2.5rem 4rem; }
+.body { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 3rem; padding-block: 2.5rem 4rem; }
 .body aside { align-self: start; position: sticky; top: 1.5rem; font-size: 1.0625rem; line-height: 1.8; }
 .body dl div + div { margin-top: 0.6rem; }
 .body dt { color: var(--soft); }
@@ -304,7 +304,7 @@ input[aria-invalid='true'] { border-color: var(--wrong); }
 .brief > p:last-child { text-wrap: balance; margin-top: 0.25rem; font-size: 1.25rem; color: var(--soft); }
 .tabs { border-top: 0; padding-inline: 1.25rem; }
 
-.manual { width: min(100% - 2.5rem, 78rem); margin-inline: auto; display: grid; grid-template-columns: 18rem minmax(0, 48rem); justify-content: space-between; gap: 4rem; padding-block: 2.5rem 5rem; }
+.manual { width: min(100% - 2.5rem, 70rem); margin-inline: auto; display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 3rem; padding-block: 2.5rem 5rem; }
 .manual .prose { width: 100%; margin: 0; }
 #laws { inset: auto; margin: 0; padding: 0 0 2rem; border: 0; width: auto; height: auto; background: none; color: inherit; }
 #laws label { display: block; font-size: 1rem; color: var(--soft); }
@@ -383,7 +383,8 @@ input[aria-invalid='true'] { border-color: var(--wrong); }
 .grid th:first-child { text-align: start; min-width: 13rem; padding-inline-start: 0; position: sticky; inset-inline-start: 0; background: var(--paper); }
 .grid .of th { padding-top: 1.5rem; }
 .body.reference { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
-.body.reference .prose { width: 100%; margin: 0; }
+.body .prose { width: 100%; min-width: 0; margin: 0; }
+.body .prose :not(pre) > code { white-space: normal; }
 .outcomes { width: min(100% - 2.5rem, 62rem); padding-block: 2.5rem 5rem; }
 .outcomes > p, .outcomes > ul, .outcomes > dl { max-width: var(--read); }
 .outcomes .grid table { font-size: 1.0625rem; }
