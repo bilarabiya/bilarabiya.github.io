@@ -2,16 +2,18 @@ import { names } from './names';
 import search from './search/rules.json';
 import copy from './copy/rules.json';
 import join from './join/rules.json';
+import direction from './direction/rules.json';
 import searchCases from './search/cases.jsonl?raw';
 import copyCases from './copy/cases.jsonl?raw';
 import joinCases from './join/cases.jsonl?raw';
+import directionCases from './direction/cases.jsonl?raw';
 
 export { names };
 export const repo = 'https://github.com/bilarabiya/arabic-reference';
 
 export type Lang = 'ar' | 'en';
 export type Both = Record<Lang, string>;
-export type Id = 'search' | 'copy' | 'join';
+export type Id = 'search' | 'copy' | 'join' | 'direction';
 export type Form = 'alone' | 'initial' | 'medial' | 'final' | 'tatweel' | 'any';
 export interface Shape { letters: string; form: Form; marks: string[] }
 export const langOf = (path: string): Lang => (path.startsWith('/en/') ? 'en' : 'ar');
@@ -24,14 +26,13 @@ export const levels = [
 ] as const;
 
 export const later = [
-  { name: 'الاتجاه والنص المختلط', line: 'الأسماء والأرقام والشفرة وسط الكلام العربي.' },
   { name: 'الترتيب', line: 'أي كلمة تأتي قبل الأخرى في القائمة.' },
   { name: 'الأرقام والتواريخ', line: 'شكل الرقم والشهر والعملة في كل بلد.' },
   { name: 'الكتابة والتحرير', line: 'حركة المؤشر والحذف والتحديد ولوحة المفاتيح.' },
 ];
 
 export interface Example { query?: string; text?: string; match?: boolean; shown?: string; copied?: string; right?: boolean }
-export interface Case { id: string; rule: string; modes: string[]; query?: string; text: string; matches?: [number, number][]; file?: string; shapes?: Shape[]; style?: string; part?: [number, number] }
+export interface Case { id: string; rule: string; modes: string[]; query?: string; text: string; matches?: [number, number][]; file?: string; shapes?: Shape[]; style?: string; part?: [number, number]; direction?: 'rtl' | 'ltr' | 'auto'; lines?: string[]; after?: number }
 export interface Law {
   name: string;
   level: (typeof levels)[number]['id'];
@@ -80,6 +81,16 @@ export const topics = {
     english: true,
     line: { ar: 'أي شكل يأخذ كل حرف، وأين تقع كل علامة.', en: 'Which shape each letter takes, and where each mark goes.' },
     forgiving: { ar: 'يوصي به المعيار ولا يوجبه، ويلاحظه القارئ.', en: 'The standard recommends it without requiring it, and readers notice it.' },
+  }),
+  direction: make('direction', direction, directionCases, [
+    { id: 'order', title: { ar: 'الترتيب', en: 'Ordering' } },
+    { id: 'unknown', title: { ar: 'نص لا يعرف اتجاهه', en: 'Text of unknown direction' } },
+    { id: 'inside', title: { ar: 'ما يدرج في الجملة', en: 'Things placed inside a sentence' } },
+    { id: 'reading', title: { ar: 'القراءة والكتابة', en: 'Reading and writing' } },
+  ], {
+    english: true,
+    line: { ar: 'كيف تترتب العربية والإنجليزية والأرقام في سطر واحد.', en: 'How Arabic, English and numbers are ordered in one line.' },
+    forgiving: { ar: 'يوصي به معيار ولا يوجبه، ويقع الناس في غيابه كل يوم.', en: 'A standard recommends it without requiring it.' },
   }),
 };
 

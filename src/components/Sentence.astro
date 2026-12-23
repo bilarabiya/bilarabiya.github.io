@@ -1,0 +1,94 @@
+---
+import { langOf } from '../reference/topics';
+
+const lang = langOf(Astro.url.pathname);
+const say = {
+  ar: {
+    label: 'اكتب جملة فيها عربية وغيرها', way: 'اتجاه الجملة', rtl: 'من اليمين', ltr: 'من اليسار', script: 'تحتاج هذه الأداة إلى JavaScript. القواعد كلها مكتوبة أسفلها.',
+    now: 'كما تظهر', guess: 'وإن خمن البرنامج الاتجاه', safe: 'بعد حمايتها', empty: 'اكتب جملة لترى ترتيبها.', fine: 'لا شيء في هذه الجملة يحتاج إلى حماية.', found: 'تبدل مكانه أو انعكس، فعزلناه:',
+    html: 'انسخها لصفحة ويب', plain: 'انسخها نصا', copied: 'نسخت', kinds: { number: 'رقم', link: 'رابط أو مسار', latin: 'عبارة لاتينية', arabic: 'عبارة عربية' },
+  },
+  en: {
+    label: 'Write a sentence that mixes Arabic with something else', way: 'Direction of the sentence', rtl: 'From the right', ltr: 'From the left', script: 'This needs JavaScript. All the rules are written below it.',
+    now: 'As it is shown', guess: 'If the program guesses the direction', safe: 'After protecting it', empty: 'Write a sentence to see its order.', fine: 'Nothing in this sentence needs protecting.', found: 'These changed places or reversed, so we isolated them:',
+    html: 'Copy for a web page', plain: 'Copy as text', copied: 'Copied', kinds: { number: 'number', link: 'address or path', latin: 'Latin phrase', arabic: 'Arabic phrase' },
+  },
+}[lang];
+const sample = 'اتصل على +966 50 123 4567 قبل 2026-12-23';
+---
+
+<div class="same paste sentence" data-say={JSON.stringify(say)}>
+  <label for="sentence">{say.label}</label>
+  <textarea id="sentence" lang="ar" dir="rtl" rows="2" maxlength="300" autocomplete="off" autocapitalize="off" spellcheck="false" set:text={sample} />
+  <fieldset>
+    <legend>{say.way}</legend>
+    <label><input type="radio" name="way" value="rtl" checked /> {say.rtl}</label>
+    <label><input type="radio" name="way" value="ltr" /> {say.ltr}</label>
+  </fieldset>
+  <div aria-live="polite">
+    <p data-verdict></p>
+    <ul data-parts></ul>
+    <dl>
+      <div data-row="now"><dt>{say.now}</dt><dd lang="ar"></dd></div>
+      <div data-row="safe"><dt>{say.safe}</dt><dd lang="ar"></dd></div>
+      <div data-row="guess"><dt>{say.guess}</dt><dd lang="ar"></dd></div>
+    </dl>
+  </div>
+  <p data-copy><button type="button" data-kind="html">{say.html}</button> <button type="button" data-kind="plain">{say.plain}</button></p>
+  <noscript><p>{say.script}</p></noscript>
+</div>
+
+<script>
+  import { show as visual } from '../reference/direction/order.js';
+  import { protect } from '../reference/direction/protect.js';
+
+  const place = document.querySelector<HTMLElement>('.sentence');
+  if (place) {
+    const say = JSON.parse(place.dataset.say!);
+    const field = place.querySelector('textarea')!;
+    const verdict = place.querySelector<HTMLElement>('[data-verdict]')!;
+    const list = place.querySelector<HTMLElement>('[data-parts]')!;
+    const copy = place.querySelector<HTMLElement>('[data-copy]')!;
+    const way = () => place.querySelector<HTMLInputElement>('[name=way]:checked')!.value;
+    const text = () => field.value.replace(/\s+/g, ' ').trim();
+    const rules: Record<string, string> = { number: 'dir-phone', link: 'dir-link', latin: 'dir-isolate', arabic: 'dir-isolate' };
+
+    const show = () => {
+      const [sentence, direction] = [text(), way()];
+      field.dir = direction;
+      const { parts, plain } = protect(sentence, direction);
+      const guessed = visual(sentence, 'auto') === visual(sentence, direction) ? '' : sentence;
+      verdict.textContent = !sentence ? say.empty : parts.length ? say.found : say.fine;
+      list.replaceChildren(...parts.map(({ kind, text: piece }: { kind: string; text: string }) => {
+        const item = document.createElement('li');
+        const link = Object.assign(document.createElement('a'), { href: `#${/^[+\-−]\d+([.,]\d+)*$/.test(piece) ? 'dir-minus' : rules[kind]}`, textContent: say.kinds[kind] });
+        const seen = Object.assign(document.createElement('bdi'), { textContent: piece, dir: kind === 'arabic' ? 'rtl' : 'ltr' });
+        item.append(link, ' ', seen);
+        return item;
+      }));
+      const rows: Record<string, string> = { now: sentence, safe: parts.length ? plain : '', guess: guessed };
+      for (const [name, value] of Object.entries(rows)) {
+        const row = place.querySelector<HTMLElement>(`[data-row=${name}]`)!;
+        const shown = row.querySelector('dd')!;
+        row.hidden = !value;
+        shown.textContent = value;
+        shown.dir = name === 'guess' ? 'auto' : direction;
+      }
+      copy.hidden = !sentence;
+    };
+    copy.addEventListener('click', async ({ target }) => {
+      const button = (target as HTMLElement).closest('button');
+      if (!button) return;
+      const kind = button.dataset.kind as 'html' | 'plain';
+      try {
+        await navigator.clipboard.writeText(protect(text(), way())[kind]);
+        button.textContent = say.copied;
+        setTimeout(() => (button.textContent = say[kind]), 1800);
+      } catch {
+        getSelection()?.selectAllChildren(place.querySelector('[data-row=now] dd')!);
+      }
+    });
+    place.addEventListener('input', show);
+    show();
+  }
+</script>

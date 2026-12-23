@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Topic from './Topic.astro';
+import Outcomes, { type Program } from './Outcomes.astro';
+import { langOf, repo } from '../reference/topics';
+import results from '../reference/direction/results.json';
+
+const all = results as unknown as Program[];
+const [pages, pictures, python] = ['page', 'picture', 'python'].map((kind) => all.filter((p) => p.kind === kind));
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/direction/*.png', { eager: true });
+const lang = langOf(Astro.url.pathname);
+const say = {
+  ar: { title: 'نتائج البرامج في الاتجاه والنص المختلط', description: 'ما وجدناه حين رسم خمسة عشر برنامجا جملا تجمع العربية والإنجليزية والأرقام، وحركة المؤشر في Chromium و Firefox.', line: 'كيف يرتب خمسة عشر برنامجا الجملة نفسها.' },
+  en: { title: 'Arabic direction results by program', description: 'What we found when fifteen programs drew sentences mixing Arabic, English and numbers, and how the cursor moves in Chromium and Firefox.', line: 'How fifteen programs order the same sentence.' },
+}[lang];
+const marked = [
+  ['chromium', 'Chromium', 'سليمة', 'correct'],
+  ['pygame', 'pygame', 'انعكست الإنجليزية', 'the English is backwards'],
+  ['reshaped', 'python-bidi', 'انقلبت الأقواس', 'the brackets face outwards'],
+  ['drawtext', 'FFmpeg drawtext', 'بدأت من اليسار', 'starts from the left'],
+  ['pillow', 'Pillow', 'مقطعة ومعكوسة', 'apart and backwards'],
+];
+const date = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(all[0].date));
+const drawn = marked.map(([file, name, ar, en]) => ({ src: files[`../assets/direction/${file}.png`].default, name, note: lang === 'ar' ? ar : en }));
+---
+
+<Topic id="direction" title={say.title} description={say.description} line={say.line}>
+  <div class="outcomes prose">
+    <h2>{lang === 'ar' ? 'الجملة نفسها في خمسة برامج' : 'The same sentence in five programs'}</h2>
+    <p>{lang === 'ar' ? <>الجملة: <bdi dir="rtl">مرحبا (hello) بكم!</bdi></> : <>The sentence: <bdi lang="ar" dir="rtl">مرحبا (hello) بكم!</bdi></>}</p>
+    <div class="drawn">{drawn.map((p) => <figure><Image src={p.src} alt={`مرحبا (hello) بكم! ${p.name}`} loading="eager" /><figcaption><bdi>{p.name}</bdi><span>{p.note}</span></figcaption></figure>)}</div>
+
+    {lang === 'ar' ? <>
+    <h2 id="pages">المتصفحات والمستندات</h2>
+    <p>رسم كل برنامج الحالات بخط الاختبار في {date}، وقرأ الفاحص ترتيب الحروف من الصورة. «نعم» تعني أن حالات القاعدة كلها نجحت، والنقطة تعني أن البرنامج لا يقدم هذا أو أن وصلتنا لا تجربه.</p>
+    <Outcomes id="direction" programs={pages} />
+    <h2 id="pictures">الصور والمقاطع</h2>
+    <Outcomes id="direction" programs={pictures} />
+    <h2 id="python">مكتبات بايثون</h2>
+    <Outcomes id="direction" programs={python} />
+    <h2>ما رأيناه</h2>
+    <ul>
+      <li>الترتيب نفسه سليم في أكثر البرامج، لأنها تطبق خوارزمية يونيكود. والخلل الذي يراه الناس كل يوم في نص لم يحمه أحد.</li>
+      <li>رقم الهاتف بمسافات انعكس في كل برنامج جربناه بلا حماية. و«نعم» في قاعدته تعني أن الحماية تنفع في هذا البرنامج.</li>
+      <li>يحرك <bdi>Firefox</bdi> المؤشر في جهة السهم دائما. أما <bdi>Chromium</bdi> على لينكس فيتبع ترتيب القراءة، فيتحرك عكس السهم داخل الكلمة الإنجليزية في سطر عربي.</li>
+      <li>يعطي <bdi>fpdf2</bdi> الفقرات كلها اتجاه الأولى، ولا يحفظ ترتيب رابط فيه كلمة عربية ولو عزل.</li>
+      <li>لا يأخذ <bdi>WeasyPrint</bdi> الاتجاه من أول حرف حين تطلبه في <bdi>CSS</bdi>. حدد الاتجاه فيه بنفسك.</li>
+      <li>الدالة الجديدة في <bdi>python-bidi</bdi> لا تقلب الأقواس، والقديمة تتوقف عند علامات العزل.</li>
+      <li>تنجح <bdi>libass</bdi> إذا طلب نمطها أن تأخذ الاتجاه من أول حرف. وإعدادها المعتاد من اليسار.</li>
+      <li>الذي يخالف قاعدة اختيار ليس مخطئا، فهي توصيتنا.</li>
+    </ul>
+    <h2>كيف جربنا كل برنامج</h2>
+    <dl class="topics">{all.map((p) => <div><dt><bdi>{p.program}</bdi></dt><dd>{p.about.ar}. الإصدار <bdi>{p.version}</bdi>.</dd></div>)}</dl>
+    <p>وللطرفيات <a href="/projects/arabic-terminal-tests/">اختبارات مستقلة</a>. جربت برنامجا آخر؟ <a href="/contribute/?project=arabic-reference&kind=result#form">أرسل لنا النتيجة</a>. و<a href="/reference/direction/use/#اختبر-برنامجك">طريقة الاختبار هنا</a>.</p>
+    </> : <>
+    <h2 id="pages">Browsers and documents</h2>
+    <p>Each program drew the cases with the test font on {date}, and the checker read the order of the characters from the picture. “Yes” means every case of the rule passed. A dot means the program does not offer it, or our adapter does not test it.</p>
+    <Outcomes id="direction" programs={pages} />
+    <h2 id="pictures">Pictures and video</h2>
+    <Outcomes id="direction" programs={pictures} />
+    <h2 id="python">Python libraries</h2>
+    <Outcomes id="direction" programs={python} />
+    <h2>What we saw</h2>
+    <ul>
+      <li>Most programs order text correctly, because they follow Unicode's algorithm. The faults people meet every day are in text that nobody protected.</li>
+      <li>A phone number with spaces was reversed by every program we tried when it was not protected. “Yes” for its rule means that protecting it works in that program.</li>
+      <li>Firefox always moves the cursor the way the arrow points. Chromium on Linux follows the reading order, so inside an English word in an Arabic line the cursor moves against the arrow.</li>
+      <li>fpdf2 gives every paragraph the direction of the first, and does not keep the order of an address with an Arabic word in it, even when isolated.</li>
+      <li>WeasyPrint does not take the direction from the first letter when CSS asks for it. Set the direction yourself.</li>
+      <li>The new function of python-bidi does not flip brackets, and the old one stops at isolate marks.</li>
+      <li>libass passes when its style asks for the direction of the first letter. Its usual setting starts from the left.</li>
+      <li>A program that breaks a choice rule is not wrong. Those are our recommendations.</li>
+    </ul>
+    <h2>How we tested each program</h2>
+    <dl class="topics">{all.map((p) => <div><dt>{p.program}</dt><dd>{p.about.en[0].toUpperCase() + p.about.en.slice(1)}. Version {p.version}.</dd></div>)}</dl>
+    <p>Terminals have <a href="https://github.com/bilarabiya/arabic-terminal-tests">tests of their own</a>. Tested another program? <a href={`${repo}/issues`}>Send us the result</a>. <a href="/en/reference/direction/use/#test-your-program">How to test is here</a>.</p>
+    </>}
+  </div>
+</Topic>

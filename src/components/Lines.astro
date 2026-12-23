@@ -1,0 +1,18 @@
+---
+import { langOf } from '../reference/topics';
+import type { Demo } from '../reference/demos';
+
+interface Props { demo: Demo }
+const { demo } = Astro.props;
+const lang = langOf(Astro.url.pathname);
+const say = { ar: ['صواب', 'خطأ'], en: ['Right', 'Wrong'] }[lang];
+---
+
+<div class="lines">
+  {[demo.right, demo.wrong].map((lines, i) => (
+    <figure>
+      {lines.map(([text, dir]) => <p lang="ar" dir={dir}>{text}</p>)}
+      <figcaption class={i ? 'bad' : 'good'}>{say[i]}</figcaption>
+    </figure>
+  ))}
+</div>

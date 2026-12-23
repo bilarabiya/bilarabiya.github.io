@@ -1,7 +1,9 @@
 ---
 import Forms from './Forms.astro';
 import Letters from './Letters.astro';
+import Lines from './Lines.astro';
 import Say from './Say.astro';
+import { demos } from '../reference/demos';
 import { forms, langOf, levelOf, repo, topics, unseen, type Both, type Case, type Id, type Law } from '../reference/topics';
 
 interface Props { id: Id; law: Law; cases: Case[] }
@@ -21,9 +23,14 @@ const styles: Record<string, Both> = {
   cut: { ar: 'مقسومة على سطرين', en: 'cut over two lines' },
   missing: { ar: 'والخط لا يحوي حرفا منها', en: 'with a letter the font lacks' },
 };
+const ways: Record<string, Both> = {
+  rtl: { ar: 'من اليمين', en: 'from the right' },
+  ltr: { ar: 'من اليسار', en: 'from the left' },
+  auto: { ar: 'من أول حرف', en: 'from the first letter' },
+};
 const say = {
-  ar: { copy: 'انسخ الرابط', of: 'انسخ رابط القاعدة: ', yes: 'تجد', no: 'لا تجد', letters: 'الحروف', why: 'لماذا؟', source: 'المصدر', test: 'الاختبار', look: 'تفحص بالنظر، ولا حالات لها.', none: 'لا تجد في: ', both: 'في الوضعين', has: 'فيه: ', out: 'يخرج', not: 'لا يخرج', maker: 'يفحصها في أي ملف تصنعه', file: 'الملف' },
-  en: { copy: 'Copy link', of: 'Copy the link to: ', yes: 'finds', no: 'does not find', letters: 'Letters', why: 'Why?', source: 'Source', test: 'Tests', look: 'Checked by looking, so it has no cases.', none: 'No match in: ', both: 'both modes', has: 'Contains: ', out: 'comes out as', not: 'should not come out as', maker: 'Checked in any file you make by', file: 'File' },
+  ar: { copy: 'انسخ الرابط', of: 'انسخ رابط القاعدة: ', yes: 'تجد', no: 'لا تجد', letters: 'الحروف', why: 'لماذا؟', source: 'المصدر', test: 'الاختبار', look: 'تفحص بالنظر، ولا حالات لها.', none: 'لا تجد في: ', both: 'في الوضعين', has: 'فيه: ', out: 'يخرج', not: 'لا يخرج', maker: 'يفحصها في أي ملف تصنعه', file: 'الملف', wraps: '، على سطرين', browser: 'تجرب في المتصفح بالبرنامج' },
+  en: { copy: 'Copy link', of: 'Copy the link to: ', yes: 'finds', no: 'does not find', letters: 'Letters', why: 'Why?', source: 'Source', test: 'Tests', look: 'Checked by looking, so it has no cases.', none: 'No match in: ', both: 'both modes', has: 'Contains: ', out: 'comes out as', not: 'should not come out as', maker: 'Checked in any file you make by', file: 'File', wraps: ', over two lines', browser: 'Tried in browsers with' },
 }[lang];
 const n = cases.length;
 const total = lang === 'en' ? `${n} case${n === 1 ? '' : 's'}` : n === 1 ? 'حالة واحدة' : n === 2 ? 'حالتان' : n <= 10 ? `${n} حالات` : `${n} حالة`;
@@ -69,17 +76,23 @@ const pieces = ({ text, matches = [] }: Case) => {
     )
   }
   {cases[0]?.shapes && <Forms sample={cases[0]} />}
+  {demos[law.name] && <Lines demo={demos[law.name]} />}
   <p class="why"><b>{say.why}</b> <Say text={law.why[lang]} /></p>
   <dl class="facts">
     <div><dt>{say.source}</dt><dd>{law.sources.map((s) => <a href={sources[s].url}><bdi>{sources[s].title[lang]}</bdi></a>)}</dd></div>
     <div>
       <dt>{say.test}</dt>
       <dd>
-        {n === 0 ? (law.check === 'maker' ? <>{say.maker} <a href={`${repo}/blob/main/${id}/inspect_file.py`}><bdi dir="ltr">inspect_file.py</bdi></a></> : say.look) : (
+        {n === 0 ? (law.check === 'maker' ? <>{say.maker} <a href={`${repo}/blob/main/${id}/inspect_file.py`}><bdi dir="ltr">inspect_file.py</bdi></a></> : law.check === 'browser' ? <>{say.browser} <a href={`${repo}/blob/main/direction/cursor.mjs`}><bdi dir="ltr">cursor.mjs</bdi></a></> : say.look) : (
           <details class="cases">
             <summary>{total}</summary>
             <ul>
-              {cases.map((c) => c.shapes ? (
+              {cases.map((c) => c.lines ? (
+                <li class="line">
+                  <p>{c.text.split('\n').map((line) => <bdi dir={c.direction}>{line}</bdi>)}</p>
+                  <small>{ways[c.direction!][lang]}{c.after && say.wraps}</small>
+                </li>
+              ) : c.shapes ? (
                 <li class="file">
                   <bdi>{c.text}</bdi>
                   <p>{c.shapes.map((s) => <span class="shape"><bdi>{s.letters}</bdi> {forms[s.form][lang]}</span>)}{c.style && <em>{styles[c.style][lang]}</em>}</p>
