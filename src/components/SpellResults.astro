@@ -1,0 +1,60 @@
+---
+import Topic from './Topic.astro';
+import Outcomes, { type Program } from './Outcomes.astro';
+import { langOf, repo } from '../reference/topics';
+import results from '../reference/spell/results.json';
+
+const lang = langOf(Astro.url.pathname);
+const names = { Ayaspell: 'آية سبل', Imla: 'إملاء', Example: 'شفرتنا' };
+const all = (results as unknown as Program[]).map((p) => ({ ...p, program: lang === 'en' ? p.program.replace('Example', 'Our code') : p.program.replace(/Ayaspell|Imla|Example/, (name) => names[name as keyof typeof names]) }));
+const [dictionaries, programs] = ['dictionary', 'program'].map((kind) => all.filter((p) => p.kind === kind));
+const say = {
+  ar: { title: 'نتائج المدققات الإملائية بالعربية', description: 'ما وجدناه حين سألنا القاموس العربي القديم وقاموسنا ولايبر أوفيس وفيم ونيوفيم عن الكلمات نفسها.', line: 'سألنا كل مدقق عن الكلمات نفسها، وقرأنا أول ما يقترحه.' },
+  en: { title: 'Checking Arabic spelling: results by program', description: 'What we found when we asked the old Arabic dictionary, ours, LibreOffice, Vim and Neovim about the same words.', line: 'We asked every checker about the same words, and read its first suggestion.' },
+}[lang];
+const date = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(all[0].date));
+---
+
+<Topic id="spell" title={say.title} description={say.description} line={say.line}>
+  <div class="outcomes prose">
+    {lang === 'ar' ? <>
+    <h2 id="dictionaries">القواميس</h2>
+    <p>آية سبل هو القاموس العربي في أكثر البرامج الحرة، وإملاء هو ما بنيناه عليه. و«شفرتنا» هي شفرة هذا المرجع تسأل القاموس القديم نفسه. جربناها في {date}. «نعم» تعني أن حالات القاعدة كلها نجحت، و«بعضها» أن منها ما فشل.</p>
+    <Outcomes id="spell" programs={dictionaries} />
+    <h2 id="programs">البرامج</h2>
+    <p>في لايبر أوفيس جربنا القاموس الذي يأتي معه ثم إملاء. وفي فيم ونيوفيم جربنا ملف إملاء وحده.</p>
+    <Outcomes id="spell" programs={programs} />
+    <h2>ما رأيناه</h2>
+    <ul>
+      <li>يضع آية سبل الخط تحت «كتبوه» و«يعرفونه» و«استخدموها». في ملف كلماته رموز لهذه الضمائر، وليس في ملف قواعده ما يشرحها. أضفنا القواعد في إملاء 0.1.1، فقبل نحو 5900 صورة شائعة كان يرفضها.</li>
+      <li>من كتب «جدااا» اقترح عليه القاموس القديم «جدالا»، ومن كتب «انشاءالله» اقترح عليه «انشلاله».</li>
+      <li>الهمزة المخزنة وحدها بعد حرفها كانت تجعل «الإسلام» خطأ وهي صحيحة. ولا يرى الكاتب بين الصورتين فرقا.</li>
+      <li>الكلمة التي تضيفها إلى hunspell تقبل وحدها، ولا تقبل مع الواو أو الباء. ولا يصلح القاموس ذلك، بل البرنامج الذي يسأله.</li>
+      <li>في فيم ونيوفيم يوضع الخط تحت الكلمة المشكولة وتحت الأرقام العربية، وليس فيهما خيار يمنع ذلك.</li>
+      <li>الذي يخالف قاعدة اختيار ليس مخطئا، فهي توصيتنا.</li>
+    </ul>
+    <h2>كيف جربنا كل واحد</h2>
+    <dl class="topics">{all.map((p) => <div><dt><bdi>{p.program}</bdi></dt><dd>{p.about.ar}. الإصدار <bdi>{p.version}</bdi>.</dd></div>)}</dl>
+    <p>لم نجرب وورد ولا متصفحات الهواتف ولا كروميوم. إن كانت عندك <a href="/contribute/?project=arabic-reference&kind=result#form">فأرسل لنا النتيجة</a>. و<a href="/reference/spell/use/#اختبر-برنامجك">طريقة الاختبار هنا</a>.</p>
+    </> : <>
+    <h2 id="dictionaries">Dictionaries</h2>
+    <p>Ayaspell is the Arabic dictionary in most free programs, and Imla is what we built on it. “Our code” is the code of this reference asking the same old dictionary. We tried them on {date}. “Yes” means every case of the rule passed, and “some” means that some failed.</p>
+    <Outcomes id="spell" programs={dictionaries} />
+    <h2 id="programs">Programs</h2>
+    <p>In LibreOffice we tried the dictionary that comes with it, and then Imla. In Vim and Neovim we tried only the file made from Imla.</p>
+    <Outcomes id="spell" programs={programs} />
+    <h2>What we saw</h2>
+    <ul>
+      <li>Ayaspell underlines كتبوه (they wrote it), يعرفونه (they know him) and استخدموها (they used it). Its word file has flags for these pronouns, but its rules file never explains them. We added the rules in Imla 0.1.1, which now accepts about 5,900 common forms that were refused.</li>
+      <li>For جدااا (very) the old dictionary suggested جدالا (an argument), and for انشاءالله (God willing) a word that does not exist.</li>
+      <li>A hamza stored on its own after its letter made الإسلام a mistake although it is correct. The writer sees no difference.</li>
+      <li>A word you add to hunspell is accepted only by itself, not with و (and) or ب (in) before it. A dictionary cannot repair that. The program that asks it can.</li>
+      <li>Vim and Neovim underline words with vowel marks and Arabic digits, and have no option to stop it.</li>
+      <li>A program that breaks a choice rule is not wrong. Those are our recommendations.</li>
+    </ul>
+    <h2>How we tested each one</h2>
+    <dl class="topics">{all.map((p) => <div><dt>{p.program}</dt><dd>{p.about.en[0].toUpperCase() + p.about.en.slice(1)}. Version {p.version}.</dd></div>)}</dl>
+    <p>We have not tried Word, phone browsers or Chromium. If you have them, <a href={`${repo}/issues`}>send us the result</a>. <a href="/en/reference/spell/use/#test-your-program">How to test is here</a>.</p>
+    </>}
+  </div>
+</Topic>

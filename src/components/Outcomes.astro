@@ -17,7 +17,7 @@ const groups = levels.map((l) => ({ ...l, laws: laws.filter((r) => r.level === l
 <div class="grid" role="region" aria-label={say.table} tabindex="0">
   <table>
     <thead>
-      <tr><th scope="col">{say.rule}</th>{programs.map((p) => <th scope="col"><bdi>{p.program}</bdi><small><bdi>{p.version.split('.').slice(0, 2).join('.')}</bdi></small></th>)}</tr>
+      <tr><th scope="col">{say.rule}</th>{programs.map((p) => <th scope="col"><bdi>{p.program}</bdi><small><bdi>{p.kind === 'dictionary' ? p.version : p.version.split('.').slice(0, 2).join('.')}</bdi></small></th>)}</tr>
     </thead>
     {
       groups.map((l) => (

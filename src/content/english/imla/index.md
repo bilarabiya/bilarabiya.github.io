@@ -30,7 +30,10 @@ We also learned to be careful with rare words. كأن ("as if") looks like a sli
 1. **A better first suggestion**: on mistakes we kept aside and did not build on, the right word comes first in 72% of those it marks. It was 60%.
 2. **Mistakes it used to accept**: such as شيئ, انجليزي, اكثر and أستخدام.
 3. **Words it did not know**: about 2,800 words and names, such as عصائر (juices), هشة (fragile) and إنزيمات (enzymes).
-4. **Fewer false alarms**: in forty featured Wikipedia articles, 3.2% of the words were underlined. Now 2.1% are, and most of those are rare names.
+4. **Verbs it refused**: such as كتبوه (they wrote it) and يعرفونه (they know him), because its file is missing the rules for a pronoun after a plural verb.
+5. **Fewer false alarms**: in forty featured Wikipedia articles, 3.2% of the words were underlined. Now 2.0% are, and most of those are rare names.
+
+The rules we follow, with a tool that checks your sentence, are in the [spelling reference](/en/reference/spell/).
 
 ## Installing
 

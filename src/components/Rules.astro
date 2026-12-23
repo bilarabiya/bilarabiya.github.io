@@ -8,6 +8,7 @@ import Sentence from './Sentence.astro';
 import List from './List.astro';
 import Figures from './Figures.astro';
 import Keys from './Keys.astro';
+import Spell from './Spell.astro';
 import { langOf, repo, topics, type Id } from '../reference/topics';
 
 interface Props { id: Id }
@@ -27,6 +28,7 @@ const say = {
       sort: { title: 'مرجع الترتيب', description: 'أي كلمة عربية تأتي قبل الأخرى في القوائم: القواعد وأسبابها ومصادرها، وأداة ترتب قائمتك.', try: 'رتب قائمة' },
       number: { title: 'مرجع الأرقام والتواريخ', description: 'كيف يقرأ البرنامج الأرقام العربية، وكيف يكتب العدد والمبلغ والتاريخ في كل بلد عربي: القواعد وأسبابها ومصادرها، وأداة تريك عددك في كل بلد.', try: 'جرب عددا وتاريخا' },
       type: { title: 'مرجع الكتابة والتحرير بالعربية', description: 'ما ينبغي أن يحدث حين تكتب بالعربية: مفتاح «لا»، والحذف مع الحركات، والتحديد والاختصارات والحقول، مع الأسباب والمصادر وأداة تريك ما يكتبه كل مفتاح.', try: 'جرب لوحة مفاتيحك' },
+      spell: { title: 'مرجع الإملاء', description: 'ما الذي يعده المدقق العربي خطأ وما الذي يقبله، وأي تصحيح يعرض أولا: القواعد وأسبابها ومصادرها، وأداة تفحص جملتك.', try: 'افحص جملة' },
     }[id],
     index: 'فهرس القواعد', rules: 'القواعد', close: 'أغلق القائمة', filter: 'ابحث في القواعد', none: 'لا قاعدة بهذه الكلمات.', glance: 'نظرة سريعة', choices: 'أين يختلف الناس',
     edition: 'الإصدار', files: 'الملفات على', fix: 'صحح قاعدة', copy: 'انسخ الرابط', copied: 'نسخ الرابط', address: 'الرابط في شريط العنوان',
@@ -40,6 +42,7 @@ const say = {
       sort: { title: 'Sorting Arabic', description: 'Which Arabic word comes first in a list: the rules, the reasons, the sources, and a tool that sorts your list.', try: 'Sort a list' },
       number: { title: 'Arabic numbers and dates', description: 'How a program should read Arabic digits, and how numbers, prices and dates are written in each Arab country: the rules, the reasons, the sources, and a tool that shows your number in each one.', try: 'Try a number and a date' },
       type: { title: 'Typing and editing Arabic', description: 'What should happen when someone types Arabic: the لا key, deleting with marks, selecting, shortcuts and fields, with reasons, sources, and a tool that shows what each key stores.', try: 'Try your keyboard' },
+      spell: { title: 'Checking Arabic spelling', description: 'What an Arabic spelling checker should mark, what it should accept and which correction comes first: the rules, the reasons, the sources, and a tool that checks your sentence.', try: 'Check a sentence' },
     }[id],
     index: 'All rules', rules: 'Rules', close: 'Close the list', filter: 'Search the rules', none: 'No rule has these words.', glance: 'At a glance', choices: 'Where people disagree',
     edition: 'Version', files: 'Files on', fix: 'Correct a rule', copy: 'Copy link', copied: 'Link copied', address: 'The link is in the address bar',
@@ -87,7 +90,7 @@ const [Problem, Choices] = [page('problem'), page('choices')];
       }
 
       <h2 id="try">{say.try}</h2>
-      {id === 'search' ? <Same /> : id === 'copy' ? <Paste /> : id === 'join' ? <Shapes /> : id === 'direction' ? <Sentence /> : id === 'sort' ? <List /> : id === 'number' ? <Figures /> : <Keys />}
+      {id === 'search' ? <Same /> : id === 'copy' ? <Paste /> : id === 'join' ? <Shapes /> : id === 'direction' ? <Sentence /> : id === 'sort' ? <List /> : id === 'number' ? <Figures /> : id === 'type' ? <Keys /> : <Spell />}
 
       {
         groups.map((g) => (

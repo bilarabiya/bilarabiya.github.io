@@ -6,6 +6,7 @@ import direction from './direction/rules.json';
 import sort from './sort/rules.json';
 import number from './number/rules.json';
 import type from './type/rules.json';
+import spell from './spell/rules.json';
 import searchCases from './search/cases.jsonl?raw';
 import copyCases from './copy/cases.jsonl?raw';
 import joinCases from './join/cases.jsonl?raw';
@@ -13,13 +14,14 @@ import directionCases from './direction/cases.jsonl?raw';
 import sortCases from './sort/cases.jsonl?raw';
 import numberCases from './number/cases.jsonl?raw';
 import typeCases from './type/cases.jsonl?raw';
+import spellCases from './spell/cases.jsonl?raw';
 
 export { names };
 export const repo = 'https://github.com/bilarabiya/arabic-reference';
 
 export type Lang = 'ar' | 'en';
 export type Both = Record<Lang, string>;
-export type Id = 'search' | 'copy' | 'join' | 'direction' | 'sort' | 'number' | 'type';
+export type Id = 'search' | 'copy' | 'join' | 'direction' | 'sort' | 'number' | 'type' | 'spell';
 export type Form = 'alone' | 'initial' | 'medial' | 'final' | 'tatweel' | 'any';
 export interface Shape { letters: string; form: Form; marks: string[] }
 export const langOf = (path: string): Lang => (path.startsWith('/en/') ? 'en' : 'ar');
@@ -32,7 +34,7 @@ export const levels = [
 ] as const;
 
 export interface Example { query?: string; text?: string; match?: boolean; shown?: string; copied?: string; right?: boolean }
-export interface Case { id: string; rule: string; modes: string[]; query?: string; text: string; matches?: [number, number][]; file?: string; shapes?: Shape[]; style?: string; part?: [number, number]; direction?: 'rtl' | 'ltr' | 'auto'; lines?: string[]; after?: number; order?: string[][]; list?: string[]; language?: string; given?: string; country?: string; match?: string; before?: string; keys?: string[]; after?: string; expected?: (string | null)[] }
+export interface Case { id: string; rule: string; modes: string[]; query?: string; text: string; matches?: [number, number][]; file?: string; shapes?: Shape[]; style?: string; part?: [number, number]; direction?: 'rtl' | 'ltr' | 'auto'; lines?: string[]; after?: number; order?: string[][]; list?: string[]; language?: string; given?: string; country?: string; match?: string; before?: string; keys?: string[]; after?: string; word?: string; add?: string; answer?: string[]; expected?: (string | null)[] }
 export interface Law {
   name: string;
   level: (typeof levels)[number]['id'];
@@ -122,6 +124,15 @@ export const topics = {
     english: true,
     line: { ar: 'مفتاح «لا»، والحذف والتحديد، والاختصارات بلوحة عربية.', en: 'The لا key, deleting, selecting, and shortcuts in the Arabic layout.' },
     forgiving: { ar: 'توصي به معايير يونيكود، أو يعمل به أكثر البرامج.', en: "Recommended by Unicode's standards, or what most programs do." },
+  }),
+  spell: make('spell', spell, spellCases, [
+    { id: 'accept', title: { ar: 'ما لا يعد خطأ', en: 'What is not a mistake' } },
+    { id: 'correct', title: { ar: 'الخطأ وتصحيحه', en: 'Mistakes and corrections' } },
+    { id: 'program', title: { ar: 'ما على البرنامج', en: 'What the program does' } },
+  ], {
+    english: true,
+    line: { ar: 'متى يوضع الخط الأحمر، وأي تصحيح يعرض أولا.', en: 'When to draw the red line, and which correction to offer first.' },
+    forgiving: { ar: 'تؤيده الأخطاء التي عددناها، أو يعمل به أكثر المدققات.', en: 'Supported by the mistakes we counted, or by what most checkers do.' },
   }),
 };
 
