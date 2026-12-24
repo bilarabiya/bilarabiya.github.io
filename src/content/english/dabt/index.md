@@ -85,6 +85,11 @@ It writes in Arabic. Add `--en` to any command for English.
 2. **[Siyaq](/en/projects/siyaq/)**, with `dabt add sentence`: real words in the wrong place, in LibreOffice.
 3. **[Naskh](/en/projects/naskh/)**, with `dabt add pdf`: correct Arabic text from PDF files. It needs Python 3.10 or later.
 4. **[Terminal](/en/projects/st-arabic/)**, with `dabt add terminal`: a terminal that shows Arabic joined and in order, with the Kawkab Mono font if you do not have it. For 64 bit Intel and AMD computers, on systems released since about 2022.
+5. **[Yusr](https://github.com/bilarabiya/yusr)**, with `dabt add search`: finds words in your files and their names however they were written, with the Neovim plugin if you have version 0.9 or later.
+6. **[Menu](https://github.com/bilarabiya/dmenu-arabic)**, with `dabt add menu`: a dmenu that reads and finds Arabic.
+7. **[Qatf](/en/projects/qatf/)**, with `dabt add fzf`: an fzf that finds Arabic lines however they were written.
+
+Dabt offers the menu and Qatf only to people who use dmenu and fzf, and puts them beside what you have, not in its place. Yusr, the menu and Qatf are for 64 bit Intel and AMD computers.
 
 Dabt connects to the internet only when you add or update something, sends nothing about you, and refuses any file that does not match its known checksum.
 

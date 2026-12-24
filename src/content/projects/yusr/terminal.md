@@ -7,6 +7,16 @@ order: 11
 
 ## التثبيت
 
+أسهل طريق هو [ضبط](/projects/dabt/)، ويضيف معه إضافة Neovim إن كنت تستعمله:
+
+```sh
+dabt add search
+```
+
+النسخة الجاهزة في [صفحة الإصدارات](https://github.com/bilarabiya/yusr/releases)، لأجهزة إنتل و AMD ذات 64 بت.
+
+### البناء من المصدر
+
 تحتاج إلى [Rust](https://www.rust-lang.org/tools/install)، ثم:
 
 ```sh

@@ -7,7 +7,13 @@ order: 12
 
 ## التثبيت
 
-مع lazy.nvim، ولا تحتاج الإضافة إلى بناء شيء:
+أسهل طريق هو [ضبط](/projects/dabt/)، ويضيف معها أمر الطرفية:
+
+```sh
+dabt add search
+```
+
+ومع lazy.nvim أضف هذا السطر، ولا تحتاج الإضافة إلى بناء شيء:
 
 ```lua
 { "bilarabiya/yusr", lazy = false }
