@@ -4,6 +4,7 @@ name: يُسر
 line: بحث يجد الكلمة العربية كيفما كتبت
 category: search
 order: 1
+published: 2026-12-23T05:52:40Z
 repo: https://github.com/bilarabiya/yusr
 problem: تبحث عن «احمد» فلا تجد «أحمد»، مع أن الكلمة أمامك.
 license: MIT

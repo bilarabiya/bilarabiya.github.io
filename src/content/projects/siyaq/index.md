@@ -5,6 +5,7 @@ line: مدقق إملائي يقرأ الجملة
 problem: تكتب «حصل علي جائزة» فلا يظهر خط أحمر، لأن «علي» وحدها كلمة صحيحة.
 category: writing
 order: 2.6
+published: 2026-12-23T22:37:42Z
 repo: https://github.com/bilarabiya/siyaq
 license: MIT، وما تعلمه برخصة CC BY-SA 4.0
 works: لايبر أوفيس

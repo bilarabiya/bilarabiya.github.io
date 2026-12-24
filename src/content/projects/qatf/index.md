@@ -4,6 +4,7 @@ name: قطف
 line: نسخة من fzf تجد العربية كيفما كتبت
 category: search
 order: 1.5
+published: 2026-12-24T07:55:56Z
 repo: https://github.com/bilarabiya/qatf
 problem: تختار من قائمة طويلة في الطرفية، فلا تجد السطر العربي لأن فيه همزة أو تشكيلا.
 license: MIT

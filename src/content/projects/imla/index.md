@@ -5,6 +5,7 @@ line: قاموس حر يدقق الإملاء العربي في برامجك
 problem: يضع المدقق خطا أحمر تحت «عصائر» وهي صحيحة، ويترك «شيئ» وهي خطأ.
 category: writing
 order: 2.5
+published: 2026-12-23T20:52:23Z
 repo: https://github.com/bilarabiya/imla
 license: GPL 2 أو LGPL 2.1 أو MPL 1.1
 works: لايبر أوفيس وثندربيرد وفيرفكس وكيت وفيم ونيوفيم

@@ -9,6 +9,7 @@ const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.da
 export const root = (entry: Entry) => entry.id.split('/')[0];
 export const address = (entry: Entry) => `/projects/${entry.id}/`;
 export const projects = all.filter((e): e is Project => e.data.kind === 'project');
+export const recent = [...projects].sort((a, b) => b.data.published.getTime() - a.data.published.getTime()).slice(0, 7);
 export const partsOf = (project: Project) => all.filter((e) => e.data.kind === 'part' && root(e) === root(project));
 export const entries = all;
 

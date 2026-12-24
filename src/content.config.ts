@@ -15,6 +15,7 @@ const projects = defineCollection({
         problem: z.string(),
         category: z.enum(ids),
         order: z.number(),
+        published: z.coerce.date(),
         repo: z.url(),
         license: z.string(),
         works: z.string(),

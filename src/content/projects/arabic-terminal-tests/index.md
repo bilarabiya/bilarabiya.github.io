@@ -4,6 +4,7 @@ name: arabic-terminal-tests
 line: اختبارات تبين كيف تظهر العربية في الطرفيات
 category: developers
 order: 6
+published: 2026-12-23T07:12:56Z
 repo: https://github.com/bilarabiya/arabic-terminal-tests
 problem: من يريد أن يدعم العربية في طرفيته لا يجد أين يقرأ الجواب الصحيح.
 license: MIT

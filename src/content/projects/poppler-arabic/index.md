@@ -5,6 +5,7 @@ line: ابحث في ملفات PDF العربية وانسخ منها
 problem: تبحث في كتاب عن كلمة أمامك فلا تجدها، وتنسخ «خلال» فتلصق «خالل».
 category: reading
 order: 2
+published: 2026-12-23T11:59:24Z
 repo: https://github.com/bilarabiya/poppler-arabic
 license: GPL 2
 works: آرتش، مع قارئ zathura
@@ -58,5 +59,5 @@ cd poppler-arabic
 
 1. إذا حدث نظامك poppler إلى إصدار أحدث عاد القارئ إلى مكتبة النظام دون تنبيه.
 2. جرب مع [zathura](https://pwmt.org/projects/zathura/). أما غيره فلم يجرب بعد.
-3. لا يصلح خطأ في الملف نفسه، ولهذا صنعنا [نسخ](/projects/naskh/). ولا يقرأ الكتب المصورة.
+3. لا يصلح خطأ في الملف نفسه، ولهذا صنعنا [نسخ](/projects/naskh/). ولا يقرأ الكتب المصورة، وهذه يقرؤها [كشف](/projects/kashf/).
 4. البحث يفرق بين أ و ا، وبين ة و ه.

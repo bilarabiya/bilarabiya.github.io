@@ -64,7 +64,7 @@ It puts `[؟]` after each word it doubts so that you can check it, as in the pic
 
 ## Known limits
 
-1. It does not read scanned pages, and tells you their numbers.
+1. It does not read scanned pages, and tells you their numbers. For those we made [Kashf](/en/projects/kashf/).
 2. The marks miss most of the mistakes that remain, and may fall on a correct word. Check whatever cannot be wrong, numbers first.
 3. It does not keep the layout of tables, and footnotes or side by side columns may come out in a different order.
 4. We have not tried it with Persian or Urdu, or on anything but Linux.

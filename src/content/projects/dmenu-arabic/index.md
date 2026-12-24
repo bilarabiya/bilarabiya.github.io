@@ -4,6 +4,7 @@ name: dmenu-arabic
 line: قائمة لسطح المكتب تقرأ العربية وتجدها
 category: desktop
 order: 4
+published: 2026-12-23T08:05:14Z
 repo: https://github.com/bilarabiya/dmenu-arabic
 problem: تفتح برامجك وملفاتك من قائمة لا تقرأ أسماءها العربية.
 license: MIT

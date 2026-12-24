@@ -3,7 +3,7 @@ import Page from '../layouts/Page.astro';
 import Rule from '../components/Rule.astro';
 import Demo from '../components/Demo.astro';
 import Clip from '../components/Clip.astro';
-import { address, projects, studies, studyAddress } from '../projects';
+import { address, recent, studies, studyAddress } from '../projects';
 
 const troubles = [
   { say: 'تراها مقطعة', wrong: [...'مكتبة'].join('\u200c'), right: 'مكتبة', cut: true, shown: 'على الشاشة', source: 'ما كتبته', text: 'حروف منفصلة تسير من اليسار إلى اليمين في الطرفيات وبرامج كثيرة.', to: '/research/terminal/' },
@@ -53,10 +53,10 @@ const troubles = [
   </section>
 
   <section class="list">
-    <h2>ما بنيناه</h2>
+    <h2>أحدث ما بنيناه</h2>
     <ul>
       {
-        projects.map((p) => (
+        recent.map((p) => (
           <li>
             <Clip name={p.data.clip} alt={p.data.alt} to={address(p)} />
             <a href={address(p)}>
@@ -67,7 +67,7 @@ const troubles = [
         ))
       }
     </ul>
-    <p class="more"><a href="/projects/">المشاريع وما وراء كل منها</a></p>
+    <p class="more"><a href="/projects/">كل المشاريع، وما وراء كل منها</a></p>
   </section>
 
   <section class="call">

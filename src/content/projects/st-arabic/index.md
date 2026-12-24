@@ -4,6 +4,7 @@ name: st-arabic
 line: طرفية تعرض العربية كما تكتب
 category: desktop
 order: 3
+published: 2026-12-23T06:18:38Z
 repo: https://github.com/bilarabiya/st-arabic
 problem: تفتح ملفا عربيا في الطرفية فترى حروفا مقطعة تسير بالعكس.
 license: MIT
