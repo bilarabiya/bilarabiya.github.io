@@ -3,7 +3,7 @@ title: Dabt, Arabic on Linux in one command
 line: One command that sets up Arabic on Linux and adds what is missing
 works: Arch, Debian and Fedora, with Python 3.9 or later
 license: MIT
-alt: A terminal shows Arabic backwards, so Dabt opens its report in Arabic in the browser
+alt: A terminal shows Arabic backwards, so Dabt opens its report in the browser and adds a terminal that shows it joined and in order
 ---
 
 Most Linux programs can show Arabic, but the settings around them are left to chance: an odd font while you have a better one, file names shown as numbers, and no spell checker. Dabt (ضبط, "setting right") finds what needs repair, says it plainly, and repairs it if you agree. Then it adds what is missing, with one command.
@@ -12,7 +12,9 @@ Most Linux programs can show Arabic, but the settings around them are left to ch
 
 ### A terminal that cannot show Arabic
 
-The letters are cut apart and backwards, as in the recording above. Dabt first asks whether they look right. If not, it writes in English and opens the report in Arabic in your browser. It does not repair the terminal itself. It names terminals that do show Arabic, such as [st-arabic](https://github.com/bilarabiya/st-arabic).
+The letters are cut apart and backwards, as in the recording above. Dabt first asks whether they look right. If not, it writes in English and opens the report in Arabic in your browser, then offers to add a terminal that shows Arabic.
+
+It does not change your terminal. It puts [st-arabic](/en/projects/st-arabic/) beside it, in the applications menu. You can add it at any time with `dabt add terminal`.
 
 ### File names shown as numbers
 
@@ -75,13 +77,14 @@ It writes in Arabic. Add `--en` to any command for English.
 1. **Fonts**: which font really draws Arabic in normal, reading and fixed width text.
 2. **git**: whether Arabic file names appear as they are.
 3. **Keyboard**: whether it has Arabic, and whether the لا key types two letters. It only tells you.
-4. **Terminal**: whether it joins and orders the letters. It only tells you.
+4. **Terminal**: whether it joins and orders the letters. If not, it offers one that does.
 
 ## What it adds
 
 1. **[Imla](/en/projects/imla/)**, with `dabt add spelling`: Arabic spelling in LibreOffice, Firefox, KDE and GNOME programs, Vim and Neovim.
 2. **[Siyaq](/en/projects/siyaq/)**, with `dabt add sentence`: real words in the wrong place, in LibreOffice.
 3. **[Naskh](/en/projects/naskh/)**, with `dabt add pdf`: correct Arabic text from PDF files. It needs Python 3.10 or later.
+4. **[Terminal](/en/projects/st-arabic/)**, with `dabt add terminal`: a terminal that shows Arabic joined and in order, with the Kawkab Mono font if you do not have it. For 64 bit Intel and AMD computers, on systems released since about 2022.
 
 Dabt connects to the internet only when you add or update something, sends nothing about you, and refuses any file that does not match its known checksum.
 
@@ -93,6 +96,7 @@ Dabt connects to the internet only when you add or update something, sends nothi
 4. On systems other than Arch, Debian and Fedora the check works, but it does not know the commands that install what is missing.
 5. A font rule of your own may win over its rule. It then shows you your file and leaves it as it is.
 6. It cannot see the keyboard on some Wayland desktops.
+7. On Fedora, the added terminal leaves an empty space for colour emoji.
 
 ## Add a check
 
