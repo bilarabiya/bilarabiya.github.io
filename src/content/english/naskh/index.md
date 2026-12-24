@@ -1,0 +1,75 @@
+---
+title: Naskh, Arabic text from PDF files
+line: Correct Arabic text out of PDF files
+works: Linux, from the terminal
+license: GPL 3 or later
+alt: A page copied from Chrome pastes as scattered letters in LibreOffice, then Naskh extracts its text and it pastes correctly
+---
+
+Some Arabic PDF files never give correct text, whichever reader you open them in, because the mistake is stored in the file. Naskh (نسخ, "copying", and the name of the script most Arabic books are set in) takes the file and writes out its correct text, to put in a document, search, or hear with a screen reader. It all runs on your computer, and your file is sent to nobody.
+
+![The page as Chrome shows it, with every word correct](../../../assets/naskh-page.png)
+
+*The page as you see it*
+
+![What pastes into LibreOffice after copying from Chrome: scattered and reversed letters](../../../assets/naskh-before.png)
+
+*Before: copied from Chrome and pasted*
+
+![The same text after Naskh extracted it](../../../assets/naskh-after.png)
+
+*After: the text Naskh wrote from the same file*
+
+## Behind it
+
+A PDF file does not store words. It stores drawn shapes, and a list that says which letter each shape stands for. Copying, searching and screen readers all depend on that list, and in Arabic it is often wrong: a letter recorded as a space, one letter in the place of another, or the body of a letter without its dots.
+
+So we stopped relying on the list alone, and ask four witnesses about each shape:
+
+1. The letter table in the font stored inside the file, if it is still there.
+2. The drawing itself, compared with shapes learned from 81 free fonts.
+3. The words: which letter turns them into known words?
+4. The letter recorded in the list, trusted as far as the rest of the file shows it can be.
+
+Reading by eye taught us what counting words did not show. Comparing pages with their pictures, we found a journal that records the digit ٥ (5) as 2, and ٠ (0) as 4. So Naskh now compares digits with their drawings too, and marks every one it corrects.
+
+## How often it is right
+
+The United Nations publishes its documents both as PDF and as Word files, so the correct text is known. We took nine documents the program had not seen before, with 118,000 words. This is the average share of their words that came out right:
+
+1. Naskh: 99.5%, and 96.2% in the weakest file.
+2. qalam: 87.6%.
+3. PDFium, the engine in Chrome: 44.3%, and arafix the same.
+4. pdftotext: 42.8%.
+
+We then took six more new documents, and it got 99.6%. All of these come from one publisher. Files from other publishers have no correct text to measure against, so we read some of their pages and compared them with their pictures.
+
+## Installing
+
+It needs Python 3.10 or newer, and [pipx](https://pipx.pypa.io).
+
+```sh
+pipx install git+https://github.com/bilarabiya/naskh
+```
+
+Then give it the file:
+
+```sh
+naskh book.pdf -o book.txt
+```
+
+It puts `[؟]` after each word it doubts so that you can check it, as in the picture. For text without the marks, add `--plain`.
+
+## Known limits
+
+1. It does not read scanned pages, and tells you their numbers.
+2. The marks miss most of the mistakes that remain, and may fall on a correct word. Check whatever cannot be wrong, numbers first.
+3. It does not keep the layout of tables, and footnotes or side by side columns may come out in a different order.
+4. We have not tried it with Persian or Urdu, or on anything but Linux.
+5. A book of 342 pages takes about a minute and a half.
+
+If searching inside your reader is all that troubles you, see [poppler-arabic](https://github.com/bilarabiya/poppler-arabic) (in Arabic). It repairs the reader itself, for files that are sound.
+
+## Help us
+
+Do you have a public file whose text comes out wrong? [Send us its link](https://github.com/bilarabiya/naskh/issues) and the page number. Most of what we fixed began with a file we did not expect.
