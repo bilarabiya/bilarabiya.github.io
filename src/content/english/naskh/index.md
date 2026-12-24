@@ -46,6 +46,8 @@ We then took six more new documents, and it got 99.6%. All of these come from on
 
 ## Installing
 
+On Linux one command does it with [Dabt](/en/projects/dabt/): `dabt add pdf`. Or install it yourself:
+
 It needs Python 3.10 or newer, and [pipx](https://pipx.pypa.io).
 
 ```sh

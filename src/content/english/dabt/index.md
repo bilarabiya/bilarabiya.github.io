@@ -1,0 +1,99 @@
+---
+title: Dabt, Arabic on Linux in one command
+line: One command that sets up Arabic on Linux and adds what is missing
+works: Arch, Debian and Fedora, with Python 3.9 or later
+license: MIT
+alt: A terminal shows Arabic backwards, so Dabt opens its report in Arabic in the browser
+---
+
+Most Linux programs can show Arabic, but the settings around them are left to chance: an odd font while you have a better one, file names shown as numbers, and no spell checker. Dabt (ضبط, "setting right") finds what needs repair, says it plainly, and repairs it if you agree. Then it adds what is missing, with one command.
+
+## The difference
+
+### A terminal that cannot show Arabic
+
+The letters are cut apart and backwards, as in the recording above. Dabt first asks whether they look right. If not, it writes in English and opens the report in Arabic in your browser. It does not repair the terminal itself. It names terminals that do show Arabic, such as [st-arabic](https://github.com/bilarabiya/st-arabic).
+
+### File names shown as numbers
+
+`dabt fix` repairs them along with the fonts, and asks before every change.
+
+<div class="clip"><div><video src="/clips/dabt-fix.mp4" poster="/clips/dabt-fix.webp" width="1000" height="560" muted loop playsinline preload="none" aria-label="Arabic file names shown as numbers, then as they are after dabt fix"></video></div><button type="button" aria-label="Play or pause" hidden><svg class="stop" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"></path></svg><svg class="play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></button></div>
+
+### No spell checking
+
+These two sentences have three mistakes, and LibreOffice sees none of them. After `dabt add spelling sentence`, each has a red line under it.
+
+![Three Arabic mistakes in LibreOffice with nothing under them](../../../assets/dabt-spelling-before.png)
+
+*Before: nothing appears*
+
+![The same three mistakes, each with a red line under it](../../../assets/dabt-spelling-after.png)
+
+*After: Imla found the two in the first line, and Siyaq found علي in the second*
+
+### Broken text from a PDF file
+
+The words come out in pieces that no search can find. After `dabt add pdf`, the text comes out whole.
+
+<div class="clip"><div><video src="/clips/dabt-pdf.mp4" poster="/clips/dabt-pdf.webp" width="1000" height="560" muted loop playsinline preload="none" aria-label="Text from a PDF in pieces, then whole after adding Naskh"></video></div><button type="button" aria-label="Play or pause" hidden><svg class="stop" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"></path></svg><svg class="play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></button></div>
+
+## Behind it
+
+Arabic breaks in many places, and each place needs its own repair. No single fix can reach every program on your computer, but everything we made can have one door. Before, you had to find our projects, read a page for each, and install every one in a different way. Now one command asks what you want.
+
+What matters most is what it does not do. It changes nothing before asking, never puts a file in place of yours, never asks for the administrator password, and takes its own change back if English looks different.
+
+## Installing
+
+With [pipx](https://pipx.pypa.io):
+
+```sh
+pipx install git+https://github.com/bilarabiya/dabt
+```
+
+Or try it without installing:
+
+```sh
+git clone https://github.com/bilarabiya/dabt
+cd dabt
+python3 -m dabt
+```
+
+It writes in Arabic. Add `--en` to any command for English.
+
+## Using it
+
+1. `dabt` checks and changes nothing.
+2. `dabt fix` repairs, and asks before every change.
+3. `dabt add` shows what can be added, and asks about each one.
+4. `dabt remove` takes away what you added, and `dabt update` brings a newer version.
+5. `dabt undo` puts everything back as it was.
+
+## What it checks
+
+1. **Fonts**: which font really draws Arabic in normal, reading and fixed width text.
+2. **git**: whether Arabic file names appear as they are.
+3. **Keyboard**: whether it has Arabic, and whether the لا key types two letters. It only tells you.
+4. **Terminal**: whether it joins and orders the letters. It only tells you.
+
+## What it adds
+
+1. **[Imla](/en/projects/imla/)**, with `dabt add spelling`: Arabic spelling in LibreOffice, Firefox, KDE and GNOME programs, Vim and Neovim.
+2. **[Siyaq](/en/projects/siyaq/)**, with `dabt add sentence`: real words in the wrong place, in LibreOffice.
+3. **[Naskh](/en/projects/naskh/)**, with `dabt add pdf`: correct Arabic text from PDF files. It needs Python 3.10 or later.
+
+Dabt connects to the internet only when you add or update something, sends nothing about you, and refuses any file that does not match its known checksum.
+
+## Known limits
+
+1. Programs that draw Arabic by themselves need a repair of their own, which Dabt does not do.
+2. It adds nothing to LibreOffice or Firefox installed from Flatpak or Snap.
+3. Firefox sees the dictionary after you log out and in.
+4. On systems other than Arch, Debian and Fedora the check works, but it does not know the commands that install what is missing.
+5. A font rule of your own may win over its rule. It then shows you your file and leaves it as it is.
+6. It cannot see the keyboard on some Wayland desktops.
+
+## Add a check
+
+Each check is a small file in `dabt/checks`, and each addition is a file in `dabt/parts`. If you know a setting that repairs Arabic and few people know it, it belongs here.

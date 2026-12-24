@@ -37,6 +37,8 @@ The rules we follow, with a tool that checks your sentence, are in the [spelling
 
 ## Installing
 
+On Linux one command does it with [Dabt](/en/projects/dabt/): `dabt add spelling`. Or install it yourself:
+
 The files are on the [releases page](https://github.com/bilarabiya/imla/releases/latest).
 
 1. **LibreOffice**: download the `.oxt` file, open it, restart the program, and set the document language to Arabic.

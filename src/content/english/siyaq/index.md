@@ -35,6 +35,8 @@ The [sentence tool](/en/reference/spell/) in our spelling reference uses a light
 
 ## Installing
 
+On Linux one command does it with [Dabt](/en/projects/dabt/): `dabt add sentence`. Or install it yourself:
+
 1. Download the `.oxt` file from the [releases page](https://github.com/bilarabiya/siyaq/releases/latest) and open it.
 2. Restart LibreOffice, and set the document language to Arabic.
 3. Install the [Imla](/en/projects/imla/) dictionary with it. Each sees what the other cannot.
