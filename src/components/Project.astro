@@ -18,10 +18,11 @@ const say = en
   ? { area: 'Area', works: 'Works in', basis: 'Based on', license: 'License', version: 'Version', changed: 'Last change', stars: 'Stars', forks: 'Forks', star: 'Give it a star', code: 'Source code on', problem: 'Report a problem', here: 'On this page', other: 'العربية' }
   : { area: 'الباب', works: 'يعمل على', basis: 'أصله', license: 'الرخصة', version: 'الإصدار', changed: 'آخر تغيير', stars: 'النجوم', forks: 'النسخ المشتقة', star: 'امنحه نجمة', code: 'الشفرة على', problem: 'أبلغ عن مشكلة', here: 'في هذه الصفحة', other: 'English' };
 const project = projects.find((p) => root(p) === root(entry))!;
-const parts = partsOf(project);
+const parts = partsOf(project).filter((p) => !en || englishOf(p));
+const nameOf = (p: Entry) => (en && englishOf(p)?.data.name) || p.data.name;
 const category = categories.find((c) => c.id === project.data.category)!;
 const isPart = entry.data.kind === 'part';
-const facts = en ? { ...project.data, ...translation!.data } : project.data;
+const facts = en ? { ...project.data, ...englishOf(project)?.data, ...translation!.data } : project.data;
 const line = en ? translation!.data.line : entry.data.line;
 const other = translation && `${en ? '' : '/en'}${address(entry)}`;
 const title = en ? translation!.data.title : isPart ? `${project.data.name}: ${entry.data.name}` : entry.data.name;
@@ -45,10 +46,10 @@ const slug = project.data.repo.split('/').pop();
 
     {
       parts.length > 0 && (
-        <nav class="parts" aria-label={`أقسام ${project.data.name}`}>
+        <nav class="parts" aria-label={en ? 'Parts of this project' : `أقسام ${project.data.name}`}>
           {[project, ...parts].map((p) => (
-            <a href={address(p)} aria-current={p.id === entry.id ? 'page' : undefined}>
-              {p === project ? 'نظرة عامة' : p.data.name}
+            <a href={`${en ? '/en' : ''}${address(p)}`} aria-current={p.id === entry.id ? 'page' : undefined}>
+              {p !== project ? nameOf(p) : en ? 'Overview' : 'نظرة عامة'}
             </a>
           ))}
         </nav>
@@ -83,7 +84,7 @@ const slug = project.data.repo.split('/').pop();
         }
       </aside>
       <div class="prose">
-        {isPart && <h2 class="part"><bdi>{entry.data.name}</bdi></h2>}
+        {isPart && <h2 class="part"><bdi>{nameOf(entry)}</bdi></h2>}
         {!isPart && <Clip name={project.data.clip} alt={facts.alt} />}
         <Content />
         {

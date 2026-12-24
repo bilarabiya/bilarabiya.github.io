@@ -35,11 +35,12 @@ const projects = defineCollection({
 const english = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/english' }),
   schema: z.object({
+    name: z.string().optional(),
     line: z.string(),
-    works: z.string(),
+    works: z.string().optional(),
     basis: z.string().optional(),
-    license: z.string(),
-    alt: z.string(),
+    license: z.string().optional(),
+    alt: z.string().optional(),
     title: z.string(),
   }),
 });

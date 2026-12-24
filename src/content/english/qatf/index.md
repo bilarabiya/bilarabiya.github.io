@@ -13,7 +13,7 @@ Type `احمد 2004` and it finds «تقرير أَحْمَد ٢٠٠٤». Qatf (
 
 People like fzf because it finds a line from a few letters. It forgives almost everything except Arabic: a single hamza is enough for it to say the line is not there.
 
-We did not write a new picker, because people are used to this one. We gave it the letter rules of [Yusr](https://github.com/bilarabiya/yusr) and left the rest alone.
+We did not write a new picker, because people are used to this one. We gave it the letter rules of [Yusr](/en/projects/yusr/) and left the rest alone.
 
 ## What changed
 

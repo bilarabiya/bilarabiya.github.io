@@ -3,7 +3,6 @@ import '@fontsource/aref-ruqaa/arabic-400.css';
 import '@fontsource-variable/noto-naskh-arabic';
 import '../styles/main.css';
 import Logo from '../components/Logo.astro';
-import { address, projects, studies, studyAddress } from '../projects';
 
 interface Props {
   title?: string;
@@ -95,10 +94,18 @@ const links = en ? [
           <a class="home" href="/" aria-label="Bilarabiya, home page in Arabic"><Logo /></a>
           <p>Bilarabiya makes Arabic work on computers the way it should. Free programs, with source code open to anyone who wants to read or change it.</p>
         </div>
-        <nav aria-label="Links">
+        <nav aria-label="Browse">
+          <h2>Browse</h2>
           <ul>
-            <li><a href="https://github.com/bilarabiya">GitHub</a></li>
+            <li><a href="/en/projects/dabt/">Dabt</a></li>
+            <li><a href="/en/reference/search/">Reference</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="More">
+          <h2>More</h2>
+          <ul>
             <li><a href={other} lang="ar" hreflang="ar">العربية</a></li>
+            <li><a href="https://github.com/bilarabiya">GitHub</a></li>
           </ul>
         </nav>
       </div>
@@ -114,23 +121,12 @@ const links = en ? [
           <a class="home" href="/" aria-label="بالعربية، الصفحة الأولى"><Logo /></a>
           <p>العربية تعمل على حاسوبك كما ينبغي. برامج حرة، شفرتها مفتوحة لمن أراد أن يقرأها أو يغيرها.</p>
         </div>
-        <nav aria-label="المشاريع">
-          <h2>المشاريع</h2>
-          <ul>{projects.map((p) => <li><a href={address(p)}><bdi>{p.data.name}</bdi></a></li>)}</ul>
-        </nav>
-        <nav aria-label="الأبحاث">
-          <h2>الأبحاث</h2>
+        <nav aria-label="تصفح">
+          <h2>تصفح</h2>
           <ul>
-            {studies.map((s) => <li><a href={studyAddress(s)}>{s.data.title}</a></li>)}
-            <li><a href="/research/#open">أسئلة مفتوحة</a></li>
-            <li><a href="/reference/search/">مرجع البحث</a></li>
-            <li><a href="/reference/copy/">مرجع النسخ</a></li>
-            <li><a href="/reference/join/">مرجع الوصل والتشكيل</a></li>
-            <li><a href="/reference/direction/">مرجع الاتجاه</a></li>
-            <li><a href="/reference/sort/">مرجع الترتيب</a></li>
-            <li><a href="/reference/number/">مرجع الأرقام والتواريخ</a></li>
-            <li><a href="/reference/type/">مرجع الكتابة</a></li>
-            <li><a href="/reference/spell/">مرجع الإملاء</a></li>
+            <li><a href="/projects/">المشاريع</a></li>
+            <li><a href="/reference/">المرجع</a></li>
+            <li><a href="/research/">الأبحاث</a></li>
           </ul>
         </nav>
         <nav aria-label="شارك">
@@ -138,8 +134,7 @@ const links = en ? [
           <ul>
             <li><a href="/contribute/?kind=problem#form">أبلغ عن مشكلة</a></li>
             <li><a href="/contribute/?kind=idea#form">اقترح</a></li>
-            <li><a href="/contribute/#code">ساهم في الشفرة</a></li>
-            <li><a href="https://github.com/bilarabiya"><bdi>GitHub</bdi></a></li>
+            <li><a href="https://github.com/bilarabiya">GitHub</a></li>
           </ul>
         </nav>
       </div>
