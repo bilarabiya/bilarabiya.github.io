@@ -33,6 +33,8 @@ So we stopped relying on the list alone, and ask four witnesses about each shape
 
 Reading by eye taught us what counting words did not show. Comparing pages with their pictures, we found a journal that records the digit ٥ (5) as 2, and ٠ (0) as 4. So Naskh now compares digits with their drawings too, and marks every one it corrects.
 
+The first version needed Python and several libraries, and took a minute and a half on a book of 342 pages. So we wrote it again with the same rules: one file of 11 MB that needs nothing beside it. It finishes the same book in one second on a computer with 16 threads, and in four and a half seconds with two.
+
 ## How often it is right
 
 The United Nations publishes its documents both as PDF and as Word files, so the correct text is known. We took nine documents the program had not seen before, with 118,000 words. This is the average share of their words that came out right:
@@ -42,16 +44,18 @@ The United Nations publishes its documents both as PDF and as Word files, so the
 3. PDFium, the engine in Chrome: 44.3%, and arafix the same.
 4. pdftotext: 42.8%.
 
-We then took six more new documents, and it got 99.6%. All of these come from one publisher. Files from other publishers have no correct text to measure against, so we read some of their pages and compared them with their pictures.
+We then took six more new documents, and it got 99.6%. Those are the results of the first version. After writing it again, we measured both versions on eight documents neither had seen, with 49,000 words, and both got 99.9%. All of these come from one publisher. Files from other publishers have no correct text to measure against, so we read some of their pages and compared them with their pictures.
 
 ## Installing
 
-On Linux one command does it with [Dabt](/en/projects/dabt/): `dabt add pdf`. Or install it yourself:
+On Linux one command does it with [Dabt](/en/projects/dabt/): `dabt add pdf`.
 
-It needs Python 3.10 or newer, and [pipx](https://pipx.pypa.io).
+Or download the ready made version from the [releases page](https://github.com/bilarabiya/naskh/releases). It is for 64 bit Intel and AMD computers, and runs on any Linux distribution.
 
 ```sh
-pipx install git+https://github.com/bilarabiya/naskh
+tar xzf naskh-0.2.0-x86_64.tar.gz
+mkdir -p ~/.local/bin
+cp naskh/naskh ~/.local/bin/
 ```
 
 Then give it the file:
@@ -68,7 +72,6 @@ It puts `[؟]` after each word it doubts so that you can check it, as in the pic
 2. The marks miss most of the mistakes that remain, and may fall on a correct word. Check whatever cannot be wrong, numbers first.
 3. It does not keep the layout of tables, and footnotes or side by side columns may come out in a different order.
 4. We have not tried it with Persian or Urdu, or on anything but Linux.
-5. A book of 342 pages takes about a minute and a half.
 
 If searching inside your reader is all that troubles you, see [poppler-arabic](https://github.com/bilarabiya/poppler-arabic) (in Arabic). It repairs the reader itself, for files that are sound.
 
