@@ -22,9 +22,23 @@ It does not change your terminal. It puts [st-arabic](/en/projects/st-arabic/) b
 
 <div class="clip"><div><video src="/clips/dabt-fix.mp4" poster="/clips/dabt-fix.webp" width="1000" height="560" muted loop playsinline preload="none" aria-label="Arabic file names shown as numbers, then as they are after dabt fix"></video></div><button type="button" aria-label="Play or pause" hidden><svg class="stop" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"></path></svg><svg class="play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></button></div>
 
+### Crowded letters in the terminal
+
+On Fedora, GNOME's terminal joins and orders Arabic, but its Arabic font is not fixed width, so letters crowd and run over each other. `dabt fix` downloads a font that suits it and sets it up, without the administrator password.
+
+![The letters of الناس and وقف crowded in GNOME's terminal](../../../assets/dabt-font-before.png)
+
+*Before: the س in الناس and the ق in وقف sit on top of their neighbours*
+
+![The same lines with every letter in its place](../../../assets/dabt-font-after.png)
+
+*After: every letter is in its place with its mark, and English is as it was*
+
 ### No spell checking
 
 These two sentences have three mistakes, and LibreOffice sees none of them. After `dabt add spelling sentence`, each has a red line under it.
+
+On an English system, LibreOffice takes Arabic text for Hindi, so it does not check it even when it has the dictionary. Dabt corrects this when it adds the spelling, and a language you chose yourself stays.
 
 ![Three Arabic mistakes in LibreOffice with nothing under them](../../../assets/dabt-spelling-before.png)
 
@@ -74,14 +88,14 @@ It writes in Arabic. Add `--en` to any command for English.
 
 ## What it checks
 
-1. **Fonts**: which font really draws Arabic in normal, reading and fixed width text.
+1. **Fonts**: which font really draws Arabic in normal, reading and fixed width text. If you have no fixed width font with Arabic, it offers to download DejaVu Sans Mono (about 6 MB).
 2. **git**: whether Arabic file names appear as they are.
 3. **Keyboard**: whether it has Arabic, and whether the لا key types two letters. It only tells you.
 4. **Terminal**: whether it joins and orders the letters. If not, it offers one that does.
 
 ## What it adds
 
-1. **[Imla](/en/projects/imla/)**, with `dabt add spelling`: Arabic spelling in LibreOffice, Firefox, KDE and GNOME programs, Vim and Neovim.
+1. **[Imla](/en/projects/imla/)**, with `dabt add spelling`: Arabic spelling in LibreOffice, Firefox, KDE and GNOME programs, Vim and Neovim. It tells you where to turn checking on in GNOME Text Editor and Kate.
 2. **[Siyaq](/en/projects/siyaq/)**, with `dabt add sentence`: real words in the wrong place, in LibreOffice.
 3. **[Naskh](/en/projects/naskh/)**, with `dabt add pdf`: correct Arabic text from PDF files.
 4. **[Kashf](/en/projects/kashf/)**, with `dabt add scan`: makes scanned Arabic books searchable.
@@ -93,7 +107,7 @@ It writes in Arabic. Add `--en` to any command for English.
 
 Dabt offers the reader, the menu and Qatf only to people who use zathura, dmenu and fzf. The menu and Qatf go beside what you have, not in its place. Naskh, Kashf, the reader, Yusr, the menu and Qatf are for 64 bit Intel and AMD computers.
 
-Dabt connects to the internet only when you add or update something, sends nothing about you, and refuses any file that does not match its known checksum.
+Dabt connects to the internet only when you add or update something or agree to download a font, sends nothing about you, and refuses any file that does not match its known checksum.
 
 ## Known limits
 
