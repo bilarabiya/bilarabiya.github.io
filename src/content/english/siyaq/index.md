@@ -6,7 +6,7 @@ license: MIT. What it learned is under CC BY-SA 4.0
 alt: Correcting four mistakes from the right click menu in LibreOffice
 ---
 
-A dictionary checks each word alone, so it misses a mistake that happens to be another real word. Siyaq (سياق, "context") looks at the two words before and the two after, and knows which spelling belongs between them. In حصل علي جائزة ("won a prize") it underlines علي, the name Ali, because على ("on") was meant. In محمد علي (Muhammad Ali) it leaves the same word alone.
+A dictionary checks each word alone, so it misses a mistake that happens to be another real word. Siyaq (سياق, "context") reads the whole sentence, and knows which spelling belongs in it. In حصل الطالب علي جائزة كبيرة من الجامعة في نهاية العام ("the student won a big prize from the university at the end of the year") it underlines علي, the name Ali, because على ("on") was meant. In محمد علي (Muhammad Ali) it leaves the same word alone.
 
 ![The dictionary alone underlines one word and misses three](../../../assets/siyaq-before.png)
 
@@ -20,18 +20,21 @@ A dictionary checks each word alone, so it misses a mistake that happens to be a
 
 When we measured the [Imla](/en/projects/imla/) dictionary with real mistakes, it missed 345 of 1,582. We read those, and more than two thirds were one of three slips: final ي in the place of ى, the hamza of the alef, and final ه in the place of ة. No dictionary can see them, because the word that was typed is in it.
 
-So we counted the neighbours of each of these words in Arabic Wikipedia, and the question became simple: which of the two spellings do people write between these words?
+In the first version we counted the neighbours of each of these words in Arabic Wikipedia, and asked: which of the two spellings do people write between these words? Then we found that two words on each side are not enough. So the second version reads the whole sentence. It learned that from Arabic Wikipedia, Wikisource, Wikiquote and Tatoeba, and it can now tell إن from أن.
 
-The harder part was staying silent when it does not know. In the first trial half of its marks were wrong. We read hundreds of marks one by one, and made it speak only when the neighbours support it, even if some mistakes get past. A red line under a correct word teaches people to ignore red lines.
+The harder part was staying silent when it does not know. In the first trial half of its marks were wrong. We read more than a thousand marks one by one, and made it stay silent when in doubt, even if some mistakes get past. A red line under a correct word teaches people to ignore red lines.
 
 ## How often it is right
 
-1. Of 214 real mistakes that the dictionary cannot see, it corrected 102.
-2. In news and books, which it did not learn from, 109 of the 120 marks we read were right. We then repaired some of what it got wrong, and have not measured that on new text yet.
+1. Of 214 real mistakes that the dictionary cannot see, it corrected 113. The first version corrected 102.
+2. We read 100 of its marks on news and books it had never seen: 93 were right, 5 wrong and 2 unclear. We then repaired 3 of the 5.
+3. The marks on أن and إن were read apart from those. Of 45, 42 were right, 2 wrong and 1 unclear.
+
+All 145 of these marks are published with our judgment in the [project files](https://github.com/bilarabiya/siyaq/tree/main/judged). We used to say here that 109 of 120 marks of the first version were right. On new text it was right only about 8 times in 10.
 
 ## Try it now
 
-The [sentence tool](/en/reference/spell/) in our spelling reference uses a lighter copy of it. It works in your browser and sends nothing you write.
+The [sentence tool](/en/reference/spell/) in our spelling reference uses the smaller checker, which looks only at the words around each word and cannot tell إن from أن. It works in your browser and sends nothing you write.
 
 ## Installing
 
@@ -41,14 +44,15 @@ On Linux one command does it with [Dabt](/en/projects/dabt/): `dabt add sentence
 2. Restart LibreOffice, and set the document language to Arabic.
 3. Install the [Imla](/en/projects/imla/) dictionary with it. Each sees what the other cannot.
 
-If you build software, it is also a small library for Python and JavaScript, explained on the [project page](https://github.com/bilarabiya/siyaq#readme) (in Arabic).
+If you build software, the full checker is a small Linux library you can use from Python, and the smaller one is written in Python and JavaScript. Both are explained on the [project page](https://github.com/bilarabiya/siyaq#readme) (in Arabic).
 
 ## Known limits
 
-1. It misses about half of these mistakes, such as وصل الرجل إلي البيت ("the man arrived home").
-2. It does not tell إن from أن, which depends on the grammar of the sentence.
-3. It may be wrong more often in literary writing and in the first person.
-4. We tried it only in LibreOffice 26.8 on Linux. Some Linux systems need LibreOffice's Python package as well.
+1. It misses about half of these mistakes.
+2. It often stays silent in very short sentences, such as حصل علي جائزة ("won a prize") alone, because the right spelling is not always clear there.
+3. It may be wrong more often in literary writing, which we have not measured.
+4. The full checker works on Linux, on ordinary computers (x86_64), from about 2021 onward. We tried it on Debian, Ubuntu, Fedora and Arch. Elsewhere the smaller checker works from the same file. We have not tried that on Windows or Mac.
+5. Some Linux systems need LibreOffice's Python package as well.
 
 ## Help us
 
