@@ -1,0 +1,111 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../layouts/Page.astro';
+import Rule from './Rule.astro';
+import Bars from './Bars.astro';
+import Pair from './Pair.astro';
+import { comparisons } from '../compare';
+import { desktops, pictures } from '../pictures';
+import book from '../assets/compare/book.png';
+
+interface Props { lang: 'ar' | 'en' }
+const { lang } = Astro.props;
+const root = lang === 'en' ? '/en' : '';
+const say = {
+  ar: {
+    title: 'المقارنات', line: 'برامجنا وغيرها أمام النص نفسه.',
+    description: 'مقارنة برامج بالعربية بغيرها في البحث و PDF والكتب المصورة والإملاء، مع طريقة القياس وأين لا نسبق.',
+    start: 'لا نطلب منك أن تصدقنا. هذه نتائج برامجنا بجانب البرامج المعروفة، ومع كل نتيجة ما قسناه وكيف. أجريناها كلها في ديسمبر 2026. في كل صورتين البرنامج الآخر أولا، ثم ما صنعناه بالذهبي. اضغط الصورة لتكبرها.',
+    thanks: 'شكر قبل المقارنة',
+    respect: 'لا نقارن لنتباهى. نقدر جهد كل من بنى البرامج المذكورة هنا، وأكثرها صنعه أناس أتاحوا عملهم للجميع. نقارن لنعرف أين تنكسر العربية، وليرى من يستعملها ما الذي تغير.',
+    built: 'وكثير مما صنعناه قائم على عملهم. مهدوا لنا الطريق، فلم نبدأ من الصفر. فشكرا لأصحاب', and: ' و ', comma: ' و ', stop: '، ولكل من شارك فيها.',
+    program: 'صفحة المشروع', source: 'تفاصيل القياس',
+    seen: 'على أسطح مكتب مختلفة', look: 'صور من ثلاثة أسطح مكتب حقيقية، كبرنا الخط في كدي لتقرأه، ولم نغير غير ذلك.', page: 'الأصل: صفحة من «قادة الفكر» لطه حسين، من ويكيميديا كومنز، وهي ملك عام', numbers: 'بالأرقام',
+    limits: 'أين لا نسبق',
+    points: [
+      'البحث داخل صفحة في كروم جيد: نجح في 13 قاعدة من 16. مشكلة البحث أكبر خارج المتصفح.',
+      'يقرأ Tesseract لغات كثيرة، وكشف للعربية وحدها. وتكثر أخطاء كشف في الطباعة القديمة.',
+      'يصحح سياق أقل من نصف الأخطاء التي لا يراها القاموس: 102 من 214.',
+      'إن كان في نظامك قاموس عربي آخر، كما في بعض أنظمة دبيان، قبل لايبر أوفيس الكلمة إن قبلها أحد القاموسين. فلا يظهر الخط تحت بعض الأخطاء التي يعرفها إملاء، مثل «شيئ».',
+      'نحن من اختار الاختبارات وأجراها. لذلك ننشر الحالات والطريقة، ونقيس على ملفات لم تبن عليها برامجنا متى استطعنا.',
+    ],
+    wrong: 'وجدت خطأ في مقارنة؟', ask: 'أو تعرف برنامجا أفضل لم نذكره؟ أخبرنا، ونعيد القياس ونصحح الصفحة.', act: 'أخبرنا',
+  },
+  en: {
+    title: 'Compared', line: 'Our programs and others, given the same text.',
+    description: 'Bilarabiya programs compared with others in Arabic search, PDF, scanned books and spelling, with how each was measured and where we are not ahead.',
+    start: 'You do not have to take our word for it. These are our results beside well known programs, each with what we measured and how. All were run in December 2026. In every two pictures the other program comes first, then ours in gold. Open a picture to see it larger.',
+    thanks: 'Thanks before comparing',
+    respect: 'We do not compare to show off. We appreciate the effort of everyone who built the programs named here, most of them made by people who shared their work with everyone. We compare to learn where Arabic breaks, and so that people who use it can see what changed.',
+    built: 'Much of what we made stands on their work. They cleared the road for us, so we did not have to build everything from scratch. Thank you to the makers of', and: ' and ', comma: ', ', stop: ', and to everyone who contributed to them.',
+    program: 'Project page', source: 'Measurement details',
+    seen: 'On different desktops', look: 'Pictures from three real desktops, with larger text on KDE so you can read it, and nothing else changed.', page: 'The original: a page of «قادة الفكر» by Taha Hussein, from Wikimedia Commons, in the public domain', numbers: 'In numbers',
+    limits: 'Where we are not ahead',
+    points: [
+      'Finding text on a page in Chrome works well: it passed 13 rules of 16. Search is a bigger problem outside the browser.',
+      'Tesseract reads many languages, and Kashf only Arabic. Kashf makes many more mistakes on old print.',
+      'Siyaq corrects fewer than half of the mistakes a dictionary cannot see: 102 of 214.',
+      'If your system has another Arabic dictionary, as some Debian systems do, LibreOffice accepts a word when either dictionary accepts it. Some mistakes that Imla knows, such as «شيئ», are then not underlined.',
+      'We chose the tests and ran them ourselves. That is why we publish the cases and the method, and measure on files our programs were not built on whenever we can.',
+    ],
+    wrong: 'Found a mistake in a comparison?', ask: 'Or know a better program we left out? Tell us, and we will measure again and correct the page.', act: 'Tell us',
+  },
+}[lang];
+const makers = [
+  ['Poppler', 'https://poppler.freedesktop.org/'],
+  ['fzf', 'https://github.com/junegunn/fzf'],
+  ['st', 'https://st.suckless.org/'],
+  ['dmenu', 'https://tools.suckless.org/dmenu/'],
+  ['Ayaspell', 'https://ayaspell.sourceforge.net/'],
+  ['Kraken', 'https://github.com/mittagessen/kraken'],
+];
+---
+
+<Page title={say.title} description={say.description} other={lang === 'en' ? '/compare/' : '/en/compare/'}>
+  <header class="title" slot="cover">
+    <h1>{say.title}</h1>
+    <Rule />
+    <p>{say.line}</p>
+  </header>
+
+  <div class="prose long">
+    <p>{say.start}</p>
+    <section id="thanks">
+      <h2>{say.thanks}</h2>
+      <p>{say.respect}</p>
+      <p>{say.built} {makers.map(([name, to], i) => <Fragment>{i > 0 && (i === makers.length - 1 ? say.and : say.comma)}<a href={to}><bdi>{name}</bdi></a></Fragment>)}{say.stop}</p>
+    </section>
+    <h2 id="desktops">{say.seen}</h2>
+    <p>{say.look}</p>
+    {desktops.map((d) => (
+      <section id={d.id}>
+        <h3><a href={`${root}/projects/${d.to}/`}><bdi>{d.title}</bdi></a></h3>
+        <p>{d.look[lang]}</p>
+        <Pair before={d.before} after={d.after} names={d.names[lang]} alts={d.alts[lang]} lang={lang} />
+      </section>
+    ))}
+
+    {comparisons.map((c) => (
+      <section id={c.id}>
+        <h2>{c.title[lang]}</h2>
+        {c.id === 'scan' && <figure class="page"><Image src={book} alt={say.page} loading="eager" /><figcaption>{say.page}</figcaption></figure>}
+        {pictures[c.id].map((p) => (
+          <Fragment>
+            <p>{p.look[lang]}</p>
+            <Pair before={p.before} after={p.after} names={p.names[lang]} alts={p.alts[lang]} lang={lang} />
+          </Fragment>
+        ))}
+        <h3>{say.numbers}</h3>
+        <Bars given={c} lang={lang} />
+        <p>{c.how[lang]}</p>
+        <p class="refs"><a href={`${root}/projects/${c.to}/`}>{say.program}</a> <a href={c.source}>{say.source}</a></p>
+      </section>
+    ))}
+
+    <h2 id="limits">{say.limits}</h2>
+    <ul>{say.points.map((point) => <li>{point}</li>)}</ul>
+
+    <h2>{say.wrong}</h2>
+    <p>{say.ask} <a href={lang === 'en' ? 'https://github.com/bilarabiya/bilarabiya.github.io/issues' : '/contribute/?kind=problem#form'}>{say.act}</a></p>
+  </div>
+</Page>

@@ -1,0 +1,19 @@
+---
+import type { Comparison } from '../compare';
+
+interface Props { given: Comparison; lang: 'ar' | 'en'; titled?: boolean }
+const { given, lang, titled } = Astro.props;
+const shown = (value: number) => (given.of ? `${value}` : `${value}%`);
+---
+
+<table class="bars">
+  <caption>{titled ? <Fragment><b>{given.title[lang]}</b><small>{given.measure[lang]}</small></Fragment> : given.measure[lang]}</caption>
+  <tbody>
+    {given.rows.map((row) => (
+      <tr class:list={[row.ours && 'ours']}>
+        <th scope="row"><bdi>{row.name[lang]}</bdi>{row.note && <small>{row.note[lang]}</small>}</th>
+        <td><div><div class="track"><i style={`--share: ${(row.value / (given.of ?? 100)) * 100}%`}></i></div><span><bdi dir="ltr">{shown(row.value)}</bdi></span></div></td>
+      </tr>
+    ))}
+  </tbody>
+</table>

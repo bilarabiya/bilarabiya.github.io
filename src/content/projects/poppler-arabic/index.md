@@ -8,7 +8,7 @@ order: 2
 published: 2026-12-23T11:59:24Z
 repo: https://github.com/bilarabiya/poppler-arabic
 license: GPL 2
-works: آرتش وفيدورا ودبيان 13 وأوبنتو 24.04، مع قارئ zathura
+works: آرتش وفيدورا ودبيان 13 وأوبنتو 24.04، مع Papers و zathura
 basis: poppler
 research: [pdf]
 clip: poppler-arabic
@@ -65,6 +65,6 @@ cd poppler-arabic
 ## حدود معروفة
 
 1. القارئ يستعمل poppler الذي في مكتبتنا، فتصله إصلاحات poppler الأمنية بنسخة جديدة منا، لا مع تحديث نظامك.
-2. جرب مع [zathura](https://pwmt.org/projects/zathura/). أما غيره فلم يجرب بعد.
+2. جرب مع [zathura](https://pwmt.org/projects/zathura/) ومع [Papers](https://apps.gnome.org/Papers/)، قارئ غنوم، ولهذا الثاني استعمل ضبط. ولا يصل الإصلاح إلى Okular، قارئ كدي، لأنه يستعمل مكتبة أخرى من poppler.
 3. لا يصلح خطأ في الملف نفسه، ولهذا صنعنا [نسخ](/projects/naskh/). ولا يقرأ الكتب المصورة، وهذه يقرؤها [كشف](/projects/kashf/).
 4. البحث يفرق بين أ و ا، وبين ة و ه.

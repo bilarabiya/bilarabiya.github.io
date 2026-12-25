@@ -3,6 +3,10 @@ import Page from '../layouts/Page.astro';
 import Rule from '../components/Rule.astro';
 import Demo from '../components/Demo.astro';
 import Clip from '../components/Clip.astro';
+import Bars from '../components/Bars.astro';
+import Pair from '../components/Pair.astro';
+import { front } from '../compare';
+import { desktops } from '../pictures';
 import { address, recent, studies, studyAddress } from '../projects';
 
 const troubles = [
@@ -50,6 +54,20 @@ const troubles = [
         ))
       }
     </ul>
+  </section>
+
+  <section class="measured">
+    <h2>قسناها بغيرها</h2>
+    <div class="shots">
+      {desktops.slice(0, 2).map((d) => (
+        <div>
+          <p>{d.look.ar}</p>
+          <Pair before={d.before} after={d.after} names={d.names.ar} alts={d.alts.ar} lang="ar" />
+        </div>
+      ))}
+    </div>
+    <div>{front.map((c) => <Bars given={c} lang="ar" titled />)}</div>
+    <p class="more"><a href="/compare/">كل المقارنات، وكيف قسنا، وأين لا نسبق</a></p>
   </section>
 
   <section class="list">

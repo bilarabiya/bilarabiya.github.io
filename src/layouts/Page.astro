@@ -16,6 +16,7 @@ const site = en ? 'Bilarabiya' : 'بالعربية';
 const full = title ? `${title} | ${site}` : site;
 const url = new URL(Astro.url.pathname, Astro.site);
 const links = en ? [
+  { to: '/en/compare/', text: 'Compared' },
   { to: '/en/reference/search/', text: 'Searching' },
   { to: '/en/reference/copy/', text: 'Copying' },
   { to: '/en/reference/join/', text: 'Joining' },
@@ -28,6 +29,7 @@ const links = en ? [
 ] : [
   { to: '/about/', text: 'الفكرة' },
   { to: '/projects/', text: 'المشاريع' },
+  { to: '/compare/', text: 'المقارنات' },
   { to: '/reference/', text: 'المرجع' },
   { to: '/research/', text: 'الأبحاث' },
   { to: '/contribute/', text: 'شارك' },

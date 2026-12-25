@@ -1,7 +1,7 @@
 ---
 title: poppler-arabic, find and copy Arabic in PDF files
 line: Search inside Arabic PDF files, and copy from them
-works: Arch, Fedora, Debian 13 and Ubuntu 24.04, with the zathura reader
+works: Arch, Fedora, Debian 13 and Ubuntu 24.04, with Papers and zathura
 license: GPL 2
 alt: Searching for an Arabic word in a PDF page highlights it in four places
 ---
@@ -56,6 +56,6 @@ A system update to poppler does not stop the repair, because the library carries
 ## Known limits
 
 1. The reader uses the poppler inside our library, so poppler's security fixes reach it with a new version from us, not with your system updates.
-2. It was tested with [zathura](https://pwmt.org/projects/zathura/) only.
+2. It was tested with [zathura](https://pwmt.org/projects/zathura/) and with [Papers](https://apps.gnome.org/Papers/), the GNOME reader. For Papers, use Dabt. The fix does not reach Okular, the KDE reader, because it uses a different poppler library.
 3. It cannot repair a mistake in the file itself, which is why we made [Naskh](/en/projects/naskh/). Nor does it read scanned books, which [Kashf](/en/projects/kashf/) does.
 4. Search tells أ from ا, and ة from ه.
