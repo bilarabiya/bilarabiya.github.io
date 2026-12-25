@@ -1,7 +1,7 @@
 ---
 title: poppler-arabic, find and copy Arabic in PDF files
 line: Search inside Arabic PDF files, and copy from them
-works: Arch, Fedora, Debian 13 and Ubuntu 24.04, with Papers and zathura
+works: Arch, Fedora, Debian 13 and Ubuntu 24.04, with Papers, Okular and zathura
 license: GPL 2
 alt: Searching for an Arabic word in a PDF page highlights it in four places
 ---
@@ -29,9 +29,15 @@ Most of the files are sound. The mistake is in how they are read.
 3. «لا» is in its place, whether the file stores it in order or reversed.
 4. Words stay whole, and vowel marks stay on their letters.
 5. Copied text has no hidden marks, and English inside an Arabic line is in order.
-6. Search does not skip the top line of a page, and selecting does not drop the last line.
+6. Search does not skip the top line of a page, and no line is lost when you select the whole page.
 
 The look of the pages does not change, nor does the text of English files.
+
+## Okular
+
+Okular, the KDE reader, puts the letters of every line in left to right order by itself, so a repaired library is not enough for it. A small part of ours runs beside it, asks our library for the text of Arabic pages, and leaves other pages as they are. None of Okular's files change.
+
+We tried it on 76 real Arabic files on four systems, and the text came out the same on all of them. 74 of the files needed the repair.
 
 ## Installing
 
@@ -49,6 +55,8 @@ cd poppler-arabic
 ./install.sh
 ```
 
+This is for zathura. For another reader, give its name: `./install.sh okular` or `./install.sh papers`.
+
 The library is ready made, a download of about 2.3 MB for 64 bit Intel and AMD computers. It goes in your own folder and needs no administrator password. To take it away, run `dabt remove reader` or `./install.sh undo`, whichever way you added it.
 
 A system update to poppler does not stop the repair, because the library carries all of poppler inside it. Each time the reader starts, a quick check makes sure that the library still suits it. If not, the reader opens with the system library and tells you.
@@ -56,6 +64,7 @@ A system update to poppler does not stop the repair, because the library carries
 ## Known limits
 
 1. The reader uses the poppler inside our library, so poppler's security fixes reach it with a new version from us, not with your system updates.
-2. It was tested with [zathura](https://pwmt.org/projects/zathura/) and with [Papers](https://apps.gnome.org/Papers/), the GNOME reader. For Papers, use Dabt. The fix does not reach Okular, the KDE reader, because it uses a different poppler library.
-3. It cannot repair a mistake in the file itself, which is why we made [Naskh](/en/projects/naskh/). Nor does it read scanned books, which [Kashf](/en/projects/kashf/) does.
-4. Search tells أ from ا, and ة from ه.
+2. It was tested with [zathura](https://pwmt.org/projects/zathura/), with [Papers](https://apps.gnome.org/Papers/), the GNOME reader, and with [Okular](https://okular.kde.org/), the KDE reader.
+3. It works with Okular 25.04 to 26.12, so not with the older one in Ubuntu 24.04. A version we have not tried opens as it is, and you are told.
+4. It cannot repair a mistake in the file itself, which is why we made [Naskh](/en/projects/naskh/). Nor does it read scanned books, which [Kashf](/en/projects/kashf/) does.
+5. Search tells أ from ا, and ة from ه. In Okular it does not ignore vowel marks either.

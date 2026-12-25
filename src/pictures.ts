@@ -15,6 +15,8 @@ import gnomeBefore from './assets/compare/gnome-before.png';
 import gnomeAfter from './assets/compare/gnome-after.png';
 import kdeBefore from './assets/compare/kde-before.png';
 import kdeAfter from './assets/compare/kde-after.png';
+import okularBefore from './assets/compare/okular-before.png';
+import okularAfter from './assets/compare/okular-after.png';
 import xBefore from './assets/compare/x11-before.png';
 import xAfter from './assets/compare/x11-after.png';
 
@@ -83,6 +85,12 @@ export const desktops: Desktop[] = [
     names: { ar: ['Konsole', 'st-arabic'], en: ['Konsole', 'st-arabic'] },
     alts: { ar: ['طرفية كدي تقدم أمس إلى أول السطر وتقلب القوسين', 'الأسطر نفسها مرتبة في st-arabic'], en: ['The KDE terminal moves أمس to the start of the line and flips the brackets', 'The same lines in the right order in st-arabic'] },
     look: { ar: 'دبيان 13. تصل Konsole الحروف جيدا، لكن السطر الذي فيه Linux اختلط ترتيبه، وانقلب القوسان حول السنة، وانفصلت «لا».', en: 'Debian 13. Konsole joins letters well, but the line with Linux in it is out of order, the brackets around the year are flipped, and «لا» comes apart.' },
+  },
+  {
+    id: 'okular', title: 'Okular', to: 'poppler-arabic', before: okularBefore, after: okularAfter,
+    names: { ar: ['Okular كما يأتي', 'بعد ضبط'], en: ['Okular as it comes', 'After Dabt'] },
+    alts: { ar: ['قارئ كدي لا يجد المكتبة وهي في السطر الأول، وخانة البحث حمراء', 'القارئ نفسه يجد المكتبة ويلونها'], en: ['The KDE reader does not find المكتبة on the first line, and the search box turns red', 'The same reader finds المكتبة and highlights it'] },
+    look: { ar: 'قارئ كدي على دبيان 13. نبحث عن «المكتبة»، وهي في السطر الأول. Okular يقرأ السطر العربي من آخره.', en: 'The KDE reader on Debian 13. We search for «المكتبة», which is on the first line. Okular reads an Arabic line from its end.' },
   },
   {
     id: 'x11', title: 'dwm', to: 'dmenu-arabic', before: xBefore, after: xAfter,

@@ -101,13 +101,13 @@ It writes in Arabic. Add `--en` to any command for English.
 2. **[Siyaq](/en/projects/siyaq/)**, with `dabt add sentence`: real words in the wrong place, in LibreOffice.
 3. **[Naskh](/en/projects/naskh/)**, with `dabt add pdf`: correct Arabic text from PDF files.
 4. **[Kashf](/en/projects/kashf/)**, with `dabt add scan`: makes scanned Arabic books searchable.
-5. **[Reader](/en/projects/poppler-arabic/)**, with `dabt add reader`: makes Papers, the GNOME reader, and zathura find Arabic words in PDF files and copy them correctly. For Arch, Fedora, Debian 13 and Ubuntu 24.04.
+5. **[Reader](/en/projects/poppler-arabic/)**, with `dabt add reader`: makes Papers, the GNOME reader, Okular, the KDE reader, and zathura find Arabic words in PDF files and copy them correctly. For Arch, Fedora, Debian 13 and Ubuntu 24.04.
 6. **[Terminal](/en/projects/st-arabic/)**, with `dabt add terminal`: a terminal that shows Arabic joined and in order, with the Kawkab Mono font if you do not have it. For 64 bit Intel and AMD computers, on systems released since about 2022.
 7. **[Yusr](/en/projects/yusr/terminal/)**, with `dabt add search`: finds words in your files and their names however they were written, with the Neovim plugin if you have version 0.9 or later.
 8. **[Menu](/en/projects/dmenu-arabic/)**, with `dabt add menu`: a dmenu that reads and finds Arabic.
 9. **[Qatf](/en/projects/qatf/)**, with `dabt add fzf`: an fzf that finds Arabic lines however they were written.
 
-Dabt offers the reader, the menu and Qatf only to people who use Papers or zathura, dmenu, and fzf. The menu and Qatf go beside what you have, not in its place. Naskh, Kashf, the reader, Yusr, the menu and Qatf are for 64 bit Intel and AMD computers.
+Dabt offers the reader, the menu and Qatf only to people who use Papers, Okular or zathura, dmenu, and fzf. The menu and Qatf go beside what you have, not in its place. Naskh, Kashf, the reader, Yusr, the menu and Qatf are for 64 bit Intel and AMD computers.
 
 Dabt connects to the internet only when you add or update something or agree to download a font, sends nothing about you, and refuses any file that does not match its known checksum.
 
