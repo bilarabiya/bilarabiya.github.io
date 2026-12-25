@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import Page from '../layouts/Page.astro';
 import Rule from './Rule.astro';
 import Clip from './Clip.astro';
+import Specimen from './Specimen.astro';
 import { categories } from '../categories';
 import { lifeOf } from '../github';
 import { address, englishOf, partsOf, projects, root, studies, studyAddress, type Entry } from '../projects';
@@ -86,6 +87,7 @@ const slug = project.data.repo.split('/').pop();
       <div class="prose">
         {isPart && <h2 class="part"><bdi>{nameOf(entry)}</bdi></h2>}
         {!isPart && <Clip name={project.data.clip} alt={facts.alt} />}
+        {entry.id === 'qiyas/design' && <Specimen />}
         <Content />
         {
           related.length > 0 && (

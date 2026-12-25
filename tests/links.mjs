@@ -1,8 +1,9 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const pages = readdirSync('dist', { recursive: true }).filter((f) => f.endsWith('.html'));
-const ids = new Map(pages.map((p) => [p, new Set([...readFileSync(join('dist', p), 'utf8').matchAll(/ id="([^"]+)"/g)].map((m) => m[1]))]));
+const files = readdirSync('dist', { recursive: true });
+const pages = files.filter((f) => f.endsWith('.html'));
+const ids = new Map(files.filter((f) => /\.(html|svg)$/.test(f)).map((p) => [p, new Set([...readFileSync(join('dist', p), 'utf8').matchAll(/ id="([^"]+)"/g)].map((m) => m[1]))]));
 let broken = 0;
 for (const page of pages) {
   const html = readFileSync(join('dist', page), 'utf8');

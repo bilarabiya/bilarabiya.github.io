@@ -1,0 +1,41 @@
+---
+const en = Astro.url.pathname.startsWith('/en/');
+const families = [['Naskh', 'نسخ'], ['Mubassat', 'مبسّط'], ['Jarida', 'جريدة']];
+const styles = [['Regular', 400, 'normal'], ['Bold', 700, 'normal'], ['Italic', 400, 'italic'], ['BoldItalic', 700, 'italic']];
+const faces = families.flatMap(([f]) => styles.map(([n, w, s]) => `@font-face{font-family:'Qiyas ${f}';src:url('/qiyas/Qiyas${f}-${n}.woff2') format('woff2');font-weight:${w};font-style:${s};font-display:swap}`)).join('');
+const say = en ? { type: 'Type here to try the fonts', bold: 'Bold', italic: 'Italic', size: 'Size' } : { type: 'اكتب هنا لتجرب الخطوط', bold: 'عريض', italic: 'مائل', size: 'الحجم' };
+---
+
+<Fragment set:html={`<style>${faces}</style>`} />
+<div class="specimen">
+  <label for="try">{say.type}</label>
+  <input id="try" type="text" lang="ar" dir="rtl" maxlength="80" autocomplete="off" spellcheck="false" value="كَتَبَ محمدٌ 1.250 صفحة في عام ٢٠٢٦" />
+  <div class="set">
+    <button type="button" data-set="bold" aria-pressed="false">{say.bold}</button>
+    <button type="button" data-set="italic" aria-pressed="false">{say.italic}</button>
+    <label>{say.size}<input type="range" min="20" max="72" value="38" dir="ltr" /></label>
+  </div>
+  <dl lang="ar" dir="rtl">
+    {families.map(([f, name]) => <div><dt>{name}</dt><dd style={`font-family:'Qiyas ${f}'`}>كَتَبَ محمدٌ 1.250 صفحة في عام ٢٠٢٦</dd></div>)}
+  </dl>
+</div>
+
+<script>
+  const box = document.querySelector<HTMLElement>('.specimen')!;
+  const text = box.querySelector<HTMLInputElement>('#try')!;
+  const size = box.querySelector<HTMLInputElement>('input[type="range"]')!;
+  const lines = box.querySelectorAll<HTMLElement>('dd');
+  const write = () => lines.forEach((line) => (line.textContent = text.value || '\u00a0'));
+  const resize = () => box.style.setProperty('--size', `${size.value}px`);
+  text.addEventListener('input', write);
+  size.addEventListener('input', resize);
+  write();
+  resize();
+  for (const button of box.querySelectorAll<HTMLElement>('button')) {
+    button.addEventListener('click', () => {
+      const on = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', String(on));
+      box.classList.toggle(button.dataset.set!, on);
+    });
+  }
+</script>

@@ -686,3 +686,22 @@ footer { background: var(--deep); color: var(--on-deep); font-size: 1.0625rem; }
 @media (max-width: 44rem) { .two { grid-template-columns: minmax(0, 1fr); } }
 .prose section > .two + h3 { margin-top: 2.25rem; }
 .prose section > .two + p { margin-top: 2rem; }
+
+.specimen { background: var(--raised); padding: 1.4rem clamp(1.1rem, 4vw, 2rem) 1.2rem; margin-bottom: 2.5rem; }
+.specimen label { color: var(--soft); }
+.specimen > input { display: block; width: 100%; margin-top: 0.3rem; padding: 0.35rem 0.8rem; font: 400 1.375rem/1.8 var(--text); color: var(--ink); background: var(--paper); border: 1px solid var(--edge); border-radius: 4px; }
+.specimen .set { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.8rem; margin-top: 0.9rem; }
+.specimen .set label { display: flex; align-items: center; gap: 0.6rem; flex: 1 1 11rem; }
+.specimen .set input { flex: 1; min-width: 0; accent-color: var(--gold); }
+.specimen button { font: inherit; line-height: 1.7; padding: 0.1rem 1rem; color: var(--ink); background: none; border: 1px solid var(--edge); border-radius: 4px; cursor: pointer; }
+.specimen button[aria-pressed='true'] { background: var(--gold); border-color: var(--gold); color: var(--paper); }
+.specimen dl > div { width: 100%; border-top: 1px solid var(--hair); padding-block: 0.6rem; }
+.specimen dl { display: block; margin-top: 1.1rem; }
+.specimen dt { font-size: 1rem; line-height: 1.5; color: var(--soft); }
+.specimen dd { font-size: var(--size, 38px); line-height: 1.66; overflow-wrap: anywhere; }
+.specimen.bold dd { font-weight: 700; }
+.specimen.italic dd { font-style: italic; }
+.drawn { margin-block: 1.75rem; }
+.drawn svg { display: block; width: 100%; height: auto; direction: ltr; background: var(--raised); }
+.drawn figcaption { margin-top: 0.5rem; text-align: center; font-size: 1rem; line-height: 1.8; color: var(--soft); }
+.drawn ~ .grid th:first-child { min-width: 0; }
