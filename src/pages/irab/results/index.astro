@@ -1,0 +1,125 @@
+---
+import Page from '../../../layouts/Page.astro';
+import Rule from '../../../components/Rule.astro';
+import IrabNav from '../../../components/IrabNav.astro';
+import { data, words } from '../../../irab/data';
+
+const asked = words.filter((w) => w.q).length;
+---
+
+<Page title="نتائج الإعراب" description="كم كلمة حكم عليها الناس، وأين اتفقوا، وأين اختلفوا.">
+  <header class="title" slot="cover">
+    <h1>النتائج</h1>
+    <Rule />
+    <p>ما قاله المشاركون في إعرابنا، نحسبه من جديد كل عشر دقائق.</p>
+  </header>
+  <IrabNav />
+  <section class="irab tally" data-asked={asked}>
+    <h2>أين وصلنا</h2>
+    <p data-none aria-live="polite">نحمل النتائج.</p>
+    <noscript><p>تحتاج النتائج إلى JavaScript.</p></noscript>
+    <div data-some hidden>
+      <dl class="sum">
+        <div><dt>كلمات اتفق المشاركون عليها</dt><dd data-n="agreed"></dd></div>
+        <div><dt>كلمات اختلفوا فيها</dt><dd data-n="disputed"></dd></div>
+        <div><dt>كلمات تنتظر مزيدا من الأجوبة</dt><dd data-n="open"></dd></div>
+      </dl>
+      <p class="soft" data-people></p>
+
+      <h2>الاتفاق في كل باب</h2>
+      <p>كم مرة وافقنا المشاركون من كل مئة حكم. لا نعرض بابا فيه أقل من عشرة أحكام.</p>
+      <table data-kinds><thead><tr><th scope="col">الباب</th><th scope="col">الموافقة</th><th scope="col">الأحكام</th></tr></thead><tbody></tbody></table>
+      <p class="soft" data-nokinds hidden>لا يوجد باب بلغ عشرة أحكام بعد.</p>
+
+      <h2>أكثر الكلمات خلافا</h2>
+      <p>التصويت لا يغير الإعراب وحده. نعرض هذه الكلمات على مختص في النحو، ثم نكتب القرار وسببه.</p>
+      <ol data-disputed></ol>
+      <p class="soft" data-nodisputed hidden>لا توجد كلمة مختلف فيها بلغت خمسة أحكام بعد.</p>
+
+      <div data-wrong hidden><h2>أين يرون الخطأ</h2><ul data-parts></ul></div>
+    </div>
+
+    <h2>اختبار القواعد</h2>
+    <p>نبدأ إعراب كل دفعة بقواعد كتبناها، ونقيس صوابها على جمل لم ترها قبل أن نصحح شيئا. الحكم في هذا القياس لنا وحدنا.</p>
+    <table>
+      <thead><tr><th scope="col">الدفعة</th><th scope="col">جملها</th><th scope="col">جمل القياس</th><th scope="col">الصواب</th></tr></thead>
+      <tbody>{data.batches.map((b) => <tr><td>{b.n} <small><time datetime={b.date}><bdi>{b.date}</bdi></time></small></td><td>{b.sentences}</td><td>{b.fresh}</td><td>{b.right}%</td></tr>)}</tbody>
+    </table>
+    <p class="soft">في الدفعة الأولى كان القياس على {data.batches[0].words.toLocaleString('en')} كلمة، دون الحروف السهلة، وخلت {data.batches[0].clean} جملة من {data.batches[0].fresh} من أي خطأ.</p>
+  </section>
+</Page>
+
+<script>
+  import { API, PARTS, count, load, results, state } from '../../../irab/shared';
+
+  const root = document.querySelector<HTMLElement>('.tally')!;
+  const $ = (q: string) => root.querySelector<HTMLElement>(q)!;
+  const make = (name: string, text = '', ...more: (Node | string)[]) => {
+    const e = document.createElement(name);
+    e.append(text, ...more);
+    return e;
+  };
+  const none = $('[data-none]');
+  if (!API) none.textContent = 'لم تفتح المشاركة بعد.';
+  else Promise.all([load(), results()]).then(([data, r]) => {
+    const list = data.sentences.flatMap((s) => s.w.filter((w) => w.q).map((w) => ({ w, s, t: r.words[w.i!] })));
+    if (!r.answers) {
+      none.innerHTML = 'لم تصل أجوبة بعد. <a href="/irab/">كن أول من يحكم</a>.';
+      return;
+    }
+    none.hidden = true;
+    $('[data-some]').hidden = false;
+    for (const k of ['agreed', 'disputed', 'open']) $(`[data-n=${k}]`).textContent = list.filter((x) => state(x.t) === k).length.toLocaleString('en');
+    $('[data-people]').textContent = `وصلنا ${count(r.answers, 'جواب واحد', 'جوابان', 'أجوبة', 'جوابا')} من ${count(r.people, 'مشارك واحد', 'مشاركين اثنين', 'مشاركين', 'مشاركا')}.${r.people > r.trusted ? ` لم نحسب أجوبة ${count(r.people - r.trusted, 'مشارك واحد', 'مشاركين اثنين', 'مشاركين', 'مشاركا')} لأنها لم تجتز كلمات الاختبار.` : ''}`;
+
+    const kinds = new Map<string, [number, number]>();
+    for (const { w, t } of list) if (t) {
+      const k = kinds.get(w.k!) ?? [0, 0];
+      kinds.set(w.k!, [k[0] + t.yes, k[1] + t.yes + t.no]);
+    }
+    const rows = [...kinds].filter(([, [, n]]) => n >= 10).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1]);
+    $('[data-kinds]').hidden = !rows.length;
+    $('[data-nokinds]').hidden = !!rows.length;
+    $('[data-kinds] tbody').append(...rows.map(([k, [yes, n]]) => {
+      const share = Math.round((100 * yes) / n);
+      const bar = make('td', '', make('span', `${share}%`));
+      bar.style.setProperty('--share', `${share}%`);
+      bar.className = 'bar';
+      return make('tr', '', make('td', k), bar, make('td', n.toLocaleString('en')));
+    }));
+
+    const hot = list.filter((x) => state(x.t) === 'disputed').sort((a, b) => a.t!.yes / (a.t!.yes + a.t!.no) - b.t!.yes / (b.t!.yes + b.t!.no) || b.t!.no - a.t!.no).slice(0, 20);
+    $('[data-nodisputed]').hidden = !!hot.length;
+    $('[data-disputed]').append(...hot.map(({ w, s, t }) => {
+      const line = make('p');
+      line.className = 'line';
+      for (const x of s.w) line.append(x === w ? make('mark', x.w) : x.w, x.g ? '' : ' ');
+      const other = Object.entries(t!.roles ?? {}).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} (${n})`).join('، ');
+      return make('li', '', line, make('p', `إعرابنا: ${w.x}. وافق ${t!.yes} من ${t!.yes + t!.no}.${other ? ` واقترحوا: ${other}.` : ''}`));
+    }));
+
+    const parts = Object.entries(r.parts).sort((a, b) => b[1] - a[1]);
+    $('[data-wrong]').hidden = !parts.length;
+    $('[data-parts]').append(...parts.map(([p, n]) => make('li', `${PARTS[p]}: ${count(n, 'مرة واحدة', 'مرتين', 'مرات', 'مرة')}`)));
+  }).catch(() => {
+    none.textContent = 'تعذر تحميل النتائج. أعد المحاولة بعد قليل.';
+  });
+</script>
+
+<style is:global>
+  .tally .sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 2rem; margin-block: 0.5rem 0.75rem; }
+  .tally .sum div { display: flex; flex-direction: column-reverse; justify-content: flex-end; border-top: 2px solid var(--gold); padding-top: 0.4rem; }
+  .tally .sum dd { font-size: 2.5rem; line-height: 1.5; font-weight: 600; }
+  .tally .sum dt { color: var(--soft); font-size: 1.0625rem; line-height: 1.7; }
+  .tally table { width: 100%; border-collapse: collapse; margin-block: 0.75rem; }
+  .tally th { text-align: start; font-weight: 600; }
+  .tally th, .tally td { padding: 0.35rem 0; padding-inline-end: 1rem; border-bottom: 1px solid var(--hair); }
+  .tally .bar { width: 50%; }
+  .tally .bar span { display: grid; grid-template-columns: 3.25rem 1fr; align-items: center; gap: 0.5rem; }
+  .tally .bar span::after { content: ''; height: 0.55rem; width: var(--share); background: var(--gold); border-radius: 4px 0 0 4px; }
+  .tally ol { padding: 0; list-style: none; }
+  .tally ol li { border-top: 1px solid var(--hair); padding-block: 0.9rem; }
+  .tally .line { font-size: 1.25rem; }
+  .tally mark { background: none; color: var(--link); box-shadow: inset 0 -0.14em var(--gold); }
+  @media (max-width: 34rem) { .tally .sum { grid-template-columns: 1fr; } .tally .bar { width: 45%; } }
+</style>

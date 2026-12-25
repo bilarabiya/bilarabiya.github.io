@@ -1,0 +1,26 @@
+---
+const path = Astro.url.pathname;
+const links = [
+  ['/irab/', 'احكم'],
+  ['/irab/results/', 'النتائج'],
+  ['/irab/sentences/', 'كل الجمل'],
+  ['/irab/about/', 'عن المشروع'],
+];
+---
+
+<nav class="parts-nav" aria-label="صفحات الإعراب">
+  {links.map(([to, text]) => <a href={to} aria-current={path === to ? 'page' : undefined}>{text}</a>)}
+</nav>
+
+<style is:global>
+  .parts-nav { width: min(100% - 2.5rem, 52rem); margin: 1.5rem auto 0; display: flex; flex-wrap: wrap; gap: 0 1.75rem; border-bottom: 1px solid var(--hair); }
+  .parts-nav a { color: inherit; text-decoration: none; padding-block: 0.35rem; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .parts-nav a:hover { color: var(--link); }
+  .parts-nav a[aria-current] { border-color: var(--gold); }
+  .irab { width: min(100% - 2.5rem, 52rem); margin-inline: auto; padding-block: 2rem 4.5rem; }
+  .irab h2 { font: 400 2.25rem/1.7 var(--hand); margin-top: 2.5rem; }
+  .irab h2:first-child { margin-top: 0; }
+  .irab > p, .irab > ul { max-width: var(--read); }
+  .irab small, .irab .soft { color: var(--soft); font-size: 1.0625rem; }
+  .irab [hidden] { display: none !important; }
+</style>

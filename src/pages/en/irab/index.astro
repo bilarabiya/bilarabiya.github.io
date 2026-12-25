@@ -1,0 +1,24 @@
+---
+import Page from '../../../layouts/Page.astro';
+import Rule from '../../../components/Rule.astro';
+import '../../../components/IrabNav.astro';
+import { data, words } from '../../../irab/data';
+---
+
+<Page title="Arabic grammar" description="A free set of modern Arabic sentences with full traditional grammar, checked word by word by the public." other="/irab/">
+  <header class="title" slot="cover">
+    <h1>Arabic grammar</h1>
+    <Rule />
+    <p>Modern sentences with their full traditional grammar, the iʿrab, open for anyone to check.</p>
+  </header>
+  <section class="irab">
+    <h2>What it is</h2>
+    <p>{data.sentences.length} sentences from news and encyclopedias, split into {words.length.toLocaleString('en')} pieces. Each piece has its role, its case or mood and the sign that shows it. We wrote rules that made the first version, then read every word and corrected the mistakes we found. No grammar specialist has reviewed it yet.</p>
+    <h2>How you can help</h2>
+    <p>If you know Arabic grammar, <a href="/irab/" hreflang="ar">judge a few words</a>. You see one word and our answer, and say if it is right. You do not need an account. The page is in Arabic.</p>
+    <h2>How answers are counted</h2>
+    <p>A word needs five judgments. When eighty percent or more agree with us, it counts as agreed. A vote never changes the grammar by itself: disputed words go to a specialist. Some easy test words are mixed in, and people who miss more than a third of them are not counted.</p>
+    <h2>Download</h2>
+    <p><a href="/irab/irab.json" download>Sentences and grammar in JSON</a>, under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. The sentences and their links come from the <a href="https://github.com/UniversalDependencies/UD_Arabic-PUD">Arabic PUD treebank</a>, changed and extended by us. <a href="https://github.com/CAMeL-Lab/camel_parser">CamelParser</a>, CamelTB, PADT, I3rab, MASAQ and the Quranic Arabic Corpus came before us, and we thank them.</p>
+  </section>
+</Page>

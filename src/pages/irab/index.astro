@@ -1,0 +1,17 @@
+---
+import Page from '../../layouts/Page.astro';
+import Rule from '../../components/Rule.astro';
+import IrabNav from '../../components/IrabNav.astro';
+import Judge from '../../components/Judge.astro';
+import { data } from '../../irab/data';
+---
+
+<Page title="الإعراب" description="قاعدة إعراب حرة لجمل حديثة، يحكم الناس عليها كلمة كلمة وتكبر بمشاركتهم." other="/en/irab/">
+  <header class="title" slot="cover">
+    <h1>الإعراب</h1>
+    <Rule />
+    <p>أعربنا {data.sentences.length} جملة حديثة. اقرأ إعرابنا للكلمة، وقل أصبنا أم أخطأنا.</p>
+  </header>
+  <IrabNav />
+  <section class="irab"><Judge /></section>
+</Page>

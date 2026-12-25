@@ -1,0 +1,71 @@
+---
+import Page from '../../../layouts/Page.astro';
+import Rule from '../../../components/Rule.astro';
+import IrabNav from '../../../components/IrabNav.astro';
+import { data } from '../../../irab/data';
+import type { Sentence } from '../../../irab/shared';
+
+const line = (s: Sentence) => s.w.map((w) => w.w + (w.g ? '' : ' ')).join('').trim();
+---
+
+<Page title="جمل الإعراب" description="كل الجمل التي أعربناها، بموقع كل كلمة وعلامتها.">
+  <header class="title" slot="cover">
+    <h1>كل الجمل</h1>
+    <Rule />
+    <p>افتح أي جملة لترى إعرابها كاملا.</p>
+  </header>
+  <IrabNav />
+  <section class="irab every">
+    <p><label for="find">ابحث في الجمل</label> <input id="find" type="search" autocomplete="off" /> <small data-found aria-live="polite"></small></p>
+    {data.sentences.map((s) => (
+      <details id={`s${s.n}`}>
+        <summary>{line(s)}</summary>
+        <dl>{s.w.filter((w) => w.i).map((w) => <div data-w={w.q && w.i}><dt>{w.s}</dt><dd>{w.x}{w.n && `. ${w.n}`}{w.d && <small>ترددنا هنا: {w.d}</small>}</dd></div>)}</dl>
+        <p><a href={`/irab/?sentence=${s.n}`}>احكم على كلمات هذه الجملة</a></p>
+      </details>
+    ))}
+  </section>
+</Page>
+
+<script>
+  import { results } from '../../../irab/shared';
+
+  const root = document.querySelector('.every')!;
+  const all = [...root.querySelectorAll('details')];
+  const plain = (t: string) => t.normalize('NFKC').replace(/[\u064b-\u0652\u0670\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+  const text = all.map((d) => plain(d.querySelector('summary')!.textContent!));
+  root.querySelector<HTMLInputElement>('#find')!.addEventListener('input', (e) => {
+    const q = plain((e.target as HTMLInputElement).value.trim());
+    let n = 0;
+    all.forEach((d, i) => {
+      d.hidden = !text[i].includes(q);
+      if (!d.hidden) n++;
+    });
+    root.querySelector('[data-found]')!.textContent = q ? (n ? `الجمل التي وجدناها: ${n}` : 'لا جملة فيها هذا.') : '';
+  });
+  const open = () => {
+    const d = location.hash && document.querySelector<HTMLDetailsElement>(`details${CSS.escape(location.hash).replace('\\#', '#')}`);
+    if (d) d.open = true;
+  };
+  open();
+  addEventListener('hashchange', open);
+  results().then((r) => {
+    for (const [id, t] of Object.entries(r.words)) {
+      const box = root.querySelector(`[data-w="${id}"] dd`);
+      if (box && t.yes + t.no) box.append(Object.assign(document.createElement('small'), { textContent: `وافق ${t.yes} من ${t.yes + t.no}` }));
+    }
+  }).catch(() => {});
+</script>
+
+<style is:global>
+  .every input { max-width: 100%; width: 20rem; }
+  .every details { border-top: 1px solid var(--hair); }
+  .every summary { cursor: pointer; padding-block: 0.6rem; font-size: 1.25rem; }
+  .every summary:hover { color: var(--link); }
+  .every dl { padding-inline: 1.25rem; background: var(--raised); }
+  .every dl div { display: grid; grid-template-columns: 8rem 1fr; gap: 0 1.25rem; padding-block: 0.35rem; border-bottom: 1px solid var(--hair); }
+  .every dt { font-weight: 600; font-size: 1.25rem; }
+  .every dd small { display: block; }
+  .every details > p { padding-block: 0.6rem 1.25rem; }
+  @media (max-width: 34rem) { .every dl div { grid-template-columns: 1fr; } }
+</style>

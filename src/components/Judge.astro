@@ -1,0 +1,266 @@
+<div class="judge">
+  <p class="soft" data-load aria-live="polite">نحمل الجمل.</p>
+  <div data-card hidden>
+    <p class="line" lang="ar"></p>
+    <div aria-live="polite">
+      <p class="name"><b></b><span></span></p>
+      <p class="soft" data-doubt></p>
+    </div>
+    <div class="answers" role="group" aria-label="هل الإعراب صحيح؟">
+      <button type="button" class="button" data-say="yes">صحيح</button>
+      <button type="button" class="button other" data-say="no" aria-expanded="false" aria-controls="wrong">غير صحيح</button>
+      <button type="button" class="button other" data-say="unsure">لا أدري</button>
+    </div>
+    <form id="wrong" hidden>
+      <fieldset><legend>أين الخطأ؟</legend><span data-parts></span></fieldset>
+      <p data-role><label for="role">الموقع الصحيح عندك</label>
+        <select id="role"><option value="">اختر إن شئت</option></select></p>
+      <p><label for="why">الإعراب الذي تراه، ولماذا</label>
+        <textarea id="why" rows="3" maxlength="500"></textarea></p>
+      <button class="button">أرسل</button>
+    </form>
+  </div>
+  <p class="soft" data-end hidden></p>
+  <div class="after" aria-live="polite"><p data-last></p><p class="soft" data-state></p></div>
+  <p class="terms"><small>لا نطلب اسما ولا بريدا. تحفظ أجوبتك برقم عشوائي في هذا المتصفح، وننشرها مجموعة برخصة <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ar">CC BY-SA 3.0</a>، ولا ننشر ما تكتبه من تعليل إلا بعد مراجعته. <button type="button" data-forget>احذف كل أجوبتي</button></small></p>
+  <noscript><p>تحتاج المشاركة إلى JavaScript. ويمكنك أن تقرأ <a href="/irab/sentences/">الجمل كلها</a> دونه.</p></noscript>
+</div>
+
+<script>
+  import { API, PARTS, PARTS_OF, ROLES, count, load, results, state, type Answer, type Data, type Results, type Sentence, type Word } from '../irab/shared';
+
+  interface Asked { id: string; rev: string; word: Word; sentence: Sentence; shown: string; check?: 'yes' | 'no' }
+  interface Mine { who: string; said: Record<string, string>; wait: Answer[] }
+
+  const root = document.querySelector<HTMLElement>('.judge');
+  if (root) {
+    const $ = <T extends HTMLElement = HTMLElement>(q: string) => root.querySelector<T>(q)!;
+    const KEY = 'irab';
+    const uuid = () => {
+      const b = crypto.getRandomValues(new Uint8Array(16));
+      b[6] = (b[6] & 15) | 64;
+      b[8] = (b[8] & 63) | 128;
+      return [...b].map((x) => x.toString(16).padStart(2, '0')).join('').replace(/^(.{8})(.{4})(.{4})(.{4})/, '$1-$2-$3-$4-');
+    };
+    const fresh = (): Mine => ({ who: uuid(), said: {}, wait: [] });
+    let mine = fresh();
+    try {
+      const old = JSON.parse(localStorage.getItem(KEY) ?? 'null');
+      if (old?.who && old.said && Array.isArray(old.wait)) mine = old;
+    } catch {}
+    const keep = () => {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(mine));
+      } catch {}
+    };
+
+    const params = new URLSearchParams(location.search);
+    const only = Number(params.get('sentence')) || 0;
+    const form = $<HTMLFormElement>('form');
+    const no = $('[data-say=no]');
+    const role = $<HTMLSelectElement>('#role');
+    const why = $<HTMLTextAreaElement>('#why');
+    role.append(...ROLES.map((r) => new Option(r, r)));
+    let data: Data;
+    let votes: Results | null = null;
+    let now: Asked | null = null;
+    let before: Asked | null = null;
+    let run = 0;
+    let sending = false;
+    let again: ReturnType<typeof setTimeout> | undefined;
+
+    const said = (id: string, rev: string) => mine.said[id]?.split(' ')[0] === rev;
+    const left = (s: Sentence) => s.w.filter((w) => w.q && !said(w.i!, w.r!) && (only || state(votes?.words[w.i!]) === 'open'));
+    const ask = (sentence: Sentence, word: Word): Asked => ({ id: word.i!, rev: word.r!, word, sentence, shown: word.x! });
+    const pick = <T,>(list: T[]) => list[Math.floor(Math.random() * list.length)];
+
+    const next = (): Asked | null => {
+      const n = Object.keys(mine.said).length;
+      const tests = data.checks.filter((c) => c.i in mine.said).length;
+      if (tests < Math.floor((n + 6) / 8)) {
+        const c = data.checks.filter((c) => !(c.i in mine.said) && !(c.of in mine.said));
+        if (c.length) {
+          const { i, of, x, a } = pick(c);
+          const s = data.sentences.find((s) => s.w.some((w) => w.i === of))!;
+          return { id: i, rev: '', word: s.w.find((w) => w.i === of)!, sentence: s, shown: x, check: a };
+        }
+      }
+      if (only) {
+        const s = data.sentences.find((x) => x.n === only);
+        const w = s && left(s)[0];
+        return w ? ask(s!, w) : null;
+      }
+      if (now && !now.check && run < 4) {
+        const w = left(now.sentence)[0];
+        if (w) {
+          run++;
+          return ask(now.sentence, w);
+        }
+      }
+      run = 1;
+      const open = data.sentences.filter((s) => left(s).length);
+      if (!open.length) return null;
+      const doubt = open.filter((s) => left(s).some((w) => w.d));
+      const s = n % 12 > 7 && doubt.length ? pick(doubt) : pick(open.slice(0, 12));
+      return ask(s, left(s).find((w) => w.d && n % 12 > 7) ?? left(s)[0]);
+    };
+
+    const show = (asked: Asked | null) => {
+      now = asked;
+      form.reset();
+      form.hidden = true;
+      no.setAttribute('aria-expanded', 'false');
+      $('[data-load]').hidden = true;
+      $('[data-card]').hidden = !asked;
+      const end = $('[data-end]');
+      end.hidden = !!asked;
+      if (!asked) {
+        end.innerHTML = only ? 'حكمت على كل كلمات هذه الجملة. <a href="/irab/sentences/">اختر جملة أخرى</a>، أو <a href="/irab/">أكمل من حيث نحتاج</a>.' : 'حكمت على كل الكلمات المفتوحة. شكرا لك. نضيف جملا جديدة على دفعات، فعد إلينا.';
+        return;
+      }
+      const line = $('.line');
+      line.replaceChildren();
+      for (const w of asked.sentence.w) {
+        if (w === asked.word) line.append(Object.assign(document.createElement('mark'), { textContent: w.w }));
+        else line.append(w.w);
+        if (!w.g) line.append(' ');
+      }
+      $('.name b').textContent = asked.word.s!;
+      $('.name span').textContent = asked.shown + (asked.word.n && !asked.check ? `. ${asked.word.n}` : '');
+      const doubt = $('[data-doubt]');
+      doubt.hidden = !asked.word.d || !!asked.check;
+      doubt.textContent = `ترددنا هنا: ${asked.word.d}`;
+      $('[data-parts]').replaceChildren(...PARTS_OF[asked.word.t!].map((p) => {
+        const label = document.createElement('label');
+        label.append(Object.assign(document.createElement('input'), { type: 'checkbox', name: 'part', value: p }), ` ${PARTS[p]}`);
+        return label;
+      }));
+      $('[data-role]').hidden = asked.word.t !== 'n';
+    };
+
+    const status = (failed = false) => {
+      const n = Object.keys(mine.said).length;
+      const text = n ? `أجبت حتى الآن عن ${count(n, 'كلمة واحدة', 'كلمتين', 'كلمات', 'كلمة')}.` : '';
+      $('[data-state]').textContent = failed && mine.wait.length ? `${text} لم نصل إلى الخادم، وأجوبتك محفوظة هنا وسنرسلها حين يعود الاتصال.` : text;
+      $('[data-forget]').hidden = !n;
+    };
+
+    const flush = async () => {
+      if (sending || !mine.wait.length) return status();
+      if (!API) return status(true);
+      sending = true;
+      let failed = false;
+      try {
+        while (mine.wait.length) {
+          const batch = mine.wait.slice(0, 25);
+          const r = await fetch(`${API}/answers`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ who: mine.who, answers: batch }) });
+          if (!r.ok && r.status !== 400) throw 0;
+          mine.wait = mine.wait.filter((a) => !batch.includes(a));
+          keep();
+        }
+      } catch {
+        failed = true;
+      }
+      sending = false;
+      clearTimeout(again);
+      if (failed) again = setTimeout(() => void flush(), 60000);
+      status(failed);
+    };
+
+    const answer = (say: Answer['say'], more: Partial<Answer> = {}) => {
+      if (!now) return;
+      const a = now;
+      mine.said[a.id] = `${a.rev} ${say}`;
+      mine.wait = [...mine.wait.filter((x) => x.word !== a.id), { word: a.id, rev: a.rev, say, ...more }];
+      keep();
+      const last = $('[data-last]');
+      last.replaceChildren();
+      if (a.check) {
+        before = null;
+        const right = a.check === say;
+        const real = a.word.x!;
+        if (a.check === 'no') last.textContent = `${right ? 'أحسنت.' : 'انتبه.'} وضعنا لكلمة «${a.word.s}» إعرابا خاطئا عمدا لنعرف أثر التسرع. والصواب: ${real}.`;
+        else if (say === 'no') last.textContent = `كلمة «${a.word.s}» مما لا خلاف فيه: ${real}. إن رأيت غير ذلك فاكتب لنا.`;
+      } else {
+        before = a;
+        const words = { yes: 'صحيح', no: 'غير صحيح', unsure: 'لا أدري' };
+        const back = Object.assign(document.createElement('button'), { type: 'button', textContent: 'غيّره' });
+        back.addEventListener('click', () => {
+          const b = before!;
+          last.replaceChildren();
+          show(b);
+          $('[data-say=yes]').focus();
+        });
+        last.append(`جوابك عن «${a.word.s}»: ${words[say]}. `, back);
+      }
+      const inForm = form.contains(document.activeElement);
+      show(next());
+      if (inForm) $('[data-say=yes]').focus();
+      void flush();
+    };
+
+    root.querySelectorAll<HTMLButtonElement>('[data-say]').forEach((b) => b.addEventListener('click', () => {
+      const s = b.dataset.say as Answer['say'];
+      if (s !== 'no') return answer(s);
+      form.hidden = !form.hidden;
+      no.setAttribute('aria-expanded', String(!form.hidden));
+      if (!form.hidden) form.querySelector('input')?.focus();
+    }));
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      answer('no', { parts: [...form.querySelectorAll<HTMLInputElement>('input:checked')].map((x) => x.value), role: now?.word.t === 'n' ? role.value : '', why: why.value.trim() });
+    });
+    $('[data-forget]').addEventListener('click', async () => {
+      if (!confirm('تحذف كل أجوبتك من هذا المتصفح ومن قاعدتنا، ولا يمكن استرجاعها. أتريد ذلك؟')) return;
+      const last = $('[data-last]');
+      try {
+        if (API) {
+          const r = await fetch(`${API}/answers`, { method: 'DELETE', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ who: mine.who }) });
+          if (!r.ok) throw 0;
+        }
+        mine = fresh();
+        before = null;
+        keep();
+        status();
+        show(next());
+        last.textContent = 'حذفت أجوبتك كلها.';
+      } catch {
+        last.textContent = 'لم نصل إلى الخادم، فلم يحذف شيء. أعد المحاولة بعد قليل.';
+      }
+    });
+    addEventListener('online', () => void flush());
+
+    try {
+      [data, votes] = await Promise.all([load(), results().catch(() => null)]);
+      const id = params.get('word');
+      const s = id && data.sentences.find((s) => s.w.some((w) => w.i === id && w.q));
+      show(s ? ask(s, s.w.find((w) => w.i === id)!) : next());
+      void flush();
+    } catch {
+      $('[data-load]').textContent = 'تعذر تحميل الجمل. أعد تحميل الصفحة.';
+    }
+  }
+</script>
+
+<style is:global>
+  .judge [data-card] { min-height: 21rem; }
+  .judge .line { font-size: clamp(1.5rem, 3.6vw, 2rem); line-height: 2.1; }
+  .judge mark { background: none; color: var(--link); box-shadow: inset 0 -0.14em var(--gold); }
+  .judge .name { margin-top: 1.25rem; display: grid; grid-template-columns: auto 1fr; gap: 0 1.5rem; align-items: baseline; padding: 1rem 1.25rem; background: var(--raised); }
+  .judge .name b { font-size: 1.5rem; }
+  .judge [data-doubt] { padding: 0 1.25rem 1rem; background: var(--raised); }
+  .judge .answers { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+  .judge .button.other { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--edge); }
+  .judge .button.other:hover, .judge .button.other[aria-expanded='true'] { background: var(--raised); }
+  .judge form { display: grid; gap: 1rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--hair); justify-items: start; }
+  .judge fieldset { border: 0; padding: 0; }
+  .judge legend, .judge form p > label { font-weight: 600; display: block; padding: 0; }
+  .judge form p { width: 100%; }
+  .judge fieldset label { display: inline-flex; align-items: center; gap: 0.5rem; margin-inline-end: 1.5rem; cursor: pointer; }
+  .judge input { width: 1.1rem; height: 1.1rem; accent-color: var(--gold); }
+  .judge textarea { width: 100%; }
+  .judge .after { margin-top: 1.5rem; min-height: 5rem; }
+  .judge .after button, .judge .terms button { border: 0; background: none; padding: 0; font: inherit; color: var(--link); text-decoration: underline; text-underline-offset: 0.35em; cursor: pointer; }
+  .judge .terms { border-top: 1px solid var(--hair); padding-top: 1rem; }
+  @media (max-width: 30rem) { .judge .name { grid-template-columns: 1fr; } }
+</style>
