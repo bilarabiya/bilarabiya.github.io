@@ -34,6 +34,8 @@ On Fedora, GNOME's terminal joins and orders Arabic, but its Arabic font is not 
 
 *After: every letter is in its place with its mark, and English is as it was*
 
+When Fedora itself is in Arabic the problem is wider: it uses this font for all fixed width text, even English code, so the columns do not line up. `dabt fix` repairs that too.
+
 ### No spell checking
 
 These two sentences have three mistakes, and LibreOffice sees none of them. After `dabt add spelling sentence`, each has a red line under it.
@@ -119,6 +121,7 @@ Dabt connects to the internet only when you add or update something or agree to 
 6. It cannot see the keyboard on some Wayland desktops.
 7. On Fedora, the added terminal leaves an empty space for colour emoji.
 8. A version older than 0.6 does not know that it is old. Update it once with `pipx upgrade dabt`.
+9. If your system has its own Arabic dictionary, Kate and other KDE programs prefer it to Imla, and it is older. LibreOffice, Firefox and GNOME Text Editor use Imla.
 
 ## Add a check
 
