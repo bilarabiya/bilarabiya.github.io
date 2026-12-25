@@ -25,11 +25,14 @@ Most of the files are sound. The mistake is in how they are read.
 ## What changed
 
 1. Search finds words with أ or إ or آ, which never appeared in the results.
-2. Search ignores vowel marks and stretching: type `عليكم` and it finds «عَلَيْكُمْ». If you type the marks, they must match.
-3. «لا» is in its place, whether the file stores it in order or reversed.
-4. Words stay whole, and vowel marks stay on their letters.
-5. Copied text has no hidden marks, and English inside an Arabic line is in order.
-6. Search does not skip the top line of a page, and no line is lost when you select the whole page.
+2. Search ignores vowel marks and stretching: type `عليكم` and it finds «عَلَيْكُمْ». Type «عَلَيْكُمْ» and it finds `عليكم`.
+3. Search is forgiving, as [our reference](/en/reference/search/) describes: type `احمد` and it finds «أحمد», `رساله` finds «رسالة», `الي` finds «إلى», and `٢٠٢٦` finds «2026».
+4. «لا» is in its place, whether the file stores it in order or reversed.
+5. Words stay whole, and vowel marks stay on their letters.
+6. Copied text has no hidden marks, and English inside an Arabic line is in order.
+7. Search does not skip the top line of a page, and no line is lost when you select the whole page.
+
+We took 2239 words from real files, each with a hamza, ة, ى or vowel marks, and typed them without those. Search used to find 431 of them, and now finds 2231.
 
 The look of the pages does not change, nor does the text of English files.
 
@@ -67,4 +70,4 @@ A system update to poppler does not stop the repair, because the library carries
 2. It was tested with [zathura](https://pwmt.org/projects/zathura/), with [Papers](https://apps.gnome.org/Papers/), the GNOME reader, and with [Okular](https://okular.kde.org/), the KDE reader.
 3. It works with Okular 25.04 to 26.12, so not with the older one in Ubuntu 24.04. A version we have not tried opens as it is, and you are told.
 4. It cannot repair a mistake in the file itself, which is why we made [Naskh](/en/projects/naskh/). Nor does it read scanned books, which [Kashf](/en/projects/kashf/) does.
-5. Search tells أ from ا, and ة from ه. In Okular it does not ignore vowel marks either.
+5. The price of being forgiving is that a search for «علي» also finds «على». For the exact letter, turn on match case in Papers or Okular. zathura has no such option.
