@@ -83,7 +83,7 @@ const date = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', {
       {[...readers, ...makers].map((p) => <div><dt>{p.program}</dt><dd>{p.about.en[0].toUpperCase() + p.about.en.slice(1)}. Version {p.version}.</dd></div>)}
     </dl>
     <p>
-      The second Poppler is <a href="https://github.com/bilarabiya/poppler-arabic">the one we fixed ourselves</a>. We tested it like the others, and it still has faults to fix. A viewer may
+      The second Poppler is <a href="/en/projects/poppler-arabic/">the one we fixed ourselves</a>. We tested it like the others, and it still has faults to fix. A viewer may
       give different text from its library, so the table is about the library.
     </p>
     <p>Tested another program? <a href={`${repo}/issues`}>Send us the result</a>. <a href="/en/reference/copy/use/#test-your-program">How to test is here</a>.</p>

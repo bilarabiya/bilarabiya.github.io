@@ -73,7 +73,7 @@ It puts `[؟]` after each word it doubts so that you can check it, as in the pic
 3. It does not keep the layout of tables, and footnotes or side by side columns may come out in a different order.
 4. We have not tried it with Persian or Urdu, or on anything but Linux.
 
-If searching inside your reader is all that troubles you, see [poppler-arabic](https://github.com/bilarabiya/poppler-arabic) (in Arabic). It repairs the reader itself, for files that are sound.
+If searching inside your reader is all that troubles you, see [poppler-arabic](/en/projects/poppler-arabic/). It repairs the reader itself, for files that are sound.
 
 ## Help us
 
