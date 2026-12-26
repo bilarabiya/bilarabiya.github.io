@@ -9,7 +9,7 @@ const [readers, makers] = ['read', 'make'].map((kind) => all.filter((p) => p.kin
 const example = all.find((p) => p.kind === 'example')!;
 const lang = langOf(Astro.url.pathname);
 const say = {
-  ar: { title: 'نتائج البرامج في النسخ', description: 'ما وجدناه حين جربنا قواعد النسخ على قارئات PDF وصانعيها: Poppler و MuPDF و PDFium و PDF.js و Chromium و Typst وغيرها.', line: 'ما يخرج حين تنسخ العربية من ملف، وما يكتبه في الملف من صنعه.' },
+  ar: { title: 'نتائج البرامج في النسخ', description: 'ما وجدناه حين جربنا قواعد النسخ على قارئات PDF وصانعيها: Poppler و MuPDF و PDFium و PDF.js و Chromium و Typst وغيرها.', line: 'ما يخرج حين تنسخ العربية من ملف، وما يكتبه في الملف مَن صنعه.' },
   en: { title: 'Arabic copying results by program', description: 'What we found when we ran the copying rules on programs that read and make PDF files: Poppler, MuPDF, PDFium, PDF.js, Chromium, Typst and others.', line: 'What comes out when you copy Arabic from a file, and what programs write into the files they make.' },
 }[lang];
 const date = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(all[0].date));
@@ -18,10 +18,10 @@ const date = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', {
 <Topic id="copy" title={say.title} description={say.description} line={say.line}>
   <div class="outcomes prose">
     {lang === 'ar' ? <>
-    <h2 id="readers">من يقرأ الملفات</h2>
+    <h2 id="readers">مَن يقرأ الملفات</h2>
     <p>
       جربنا الحالات في {date}. «نعم» تعني أن حالات القاعدة كلها نجحت، و«بعضها» أن بعضها نجح. وفي السطر الأخير تجربة أخرى: تسعة سطور عربية في ستة
-      ملفات سليمة صنعتها برامج معروفة، وكم سطرا منها خرج كما كتب.
+      ملفات سليمة صنعتها برامج معروفة، وكم سطرا منها خرج كما كُتب.
     </p>
     <Outcomes id="copy" programs={readers} />
     <p>
@@ -29,15 +29,15 @@ const date = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', {
       لكنه يبين أن النص موجود في الملف، وأن إخراجه سليما ممكن.
     </p>
 
-    <h2 id="makers">من يصنع الملفات</h2>
-    <p>أعطينا كل برنامج السطور نفسها مرتين: بخط يرسم الحرف قطعة واحدة، وبخط يرسم الجسم وحده والنقط وحدها. ثم فتحنا الملف ونظرنا في ما كتب فيه. «بعضها» تعني أن أحد الملفين سليم.</p>
+    <h2 id="makers">مَن يصنع الملفات</h2>
+    <p>أعطينا كل برنامج السطور نفسها مرتين: بخط يرسم الحرف قطعة واحدة، وبخط يرسم الجسم وحده والنقط وحدها. ثم فتحنا الملف ونظرنا في ما كُتب فيه. «بعضها» تعني أن أحد الملفين سليم.</p>
     <Outcomes id="copy" programs={makers} />
     <p>الصفحة سليمة لمن ينظر إليها في ثمانية من الملفات العشرة، والفرق في النص الذي تحتها. أما ملفا <bdi>fpdf2</bdi> فتنفصل فيهما حروف الكلمة المشكولة في الرسم أيضا.</p>
 
     <h2>ما رأيناه</h2>
     <ul>
-      <li>«لا» المعكوسة هي الخطأ الذي يقع فيه أكثر القارئات، والملف بريء منه: الحرفان فيه مرتبان.</li>
-      <li>الخط الذي يرسم الحرف قطعا، مثل <bdi>Noto Naskh Arabic</bdi>، أصعب على الجميع. وفي <bdi>WeasyPrint</bdi> تضيع معه حروف من الملف، وهي <a href="https://github.com/Kozea/WeasyPrint/issues/2841">مشكلة معروفة عندهم</a>. ويكرر <bdi>Typst</bdi> الحرف مع كل قطعة، ويترك <bdi>fpdf2</bdi> القطعة الثانية بلا نص.</li>
+      <li>«لا» المعكوسة هي الخطأ الذي يقع فيه أكثر القارئات، والملف بريء منه: الحرفان فيه مرتّبان.</li>
+      <li>الخط الذي يرسم الحرف قِطَعا، مثل <bdi>Noto Naskh Arabic</bdi>، أصعب على الجميع. وفي <bdi>WeasyPrint</bdi> تضيع معه حروف من الملف، وهي <a href="https://github.com/Kozea/WeasyPrint/issues/2841">مشكلة معروفة عندهم</a>. ويكرر <bdi>Typst</bdi> الحرف مع كل قطعة، ويترك <bdi>fpdf2</bdi> القطعة الثانية بلا نص.</li>
       <li>تسقط من ملف <bdi>Cairo</bdi> المسافة التي بين كلمة إنجليزية والكلمة العربية بعدها.</li>
       <li>يخرج <bdi>Ghostscript</bdi> النص بترتيب رسمه من اليسار، فلا تصح فيه قاعدة تعتمد على الترتيب.</li>
       <li>الذي يخالف قاعدة اختيار ليس مخطئا، فهي توصيتنا.</li>
@@ -51,7 +51,7 @@ const date = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', {
       النسخة الثانية من <bdi>Poppler</bdi> هي <a href="/projects/poppler-arabic/">التي أصلحناها نحن</a>، واختبرناها كما اختبرنا غيرها، وما زال فيها ما يصلح. وبرنامج العرض قد يخرج
       نصا غير الذي تخرجه مكتبته، فالجدول عن المكتبة.
     </p>
-    <p>جربت برنامجا آخر؟ <a href="/contribute/?project=arabic-reference&kind=result#form">أرسل لنا النتيجة</a>. و<a href="/reference/copy/use/#اختبر-برنامجك">طريقة الاختبار هنا</a>.</p>
+    <p>جرّبت برنامجا آخر؟ <a href="/contribute/?project=arabic-reference&kind=result#form">أرسل لنا النتيجة</a>. و<a href="/reference/copy/use/#اختبر-برنامجك">طريقة الاختبار هنا</a>.</p>
     </> : <>
     <h2 id="readers">Programs that read files</h2>
     <p>

@@ -22,7 +22,7 @@
   </div>
   <p class="soft" data-end hidden></p>
   <div class="after" aria-live="polite"><p data-last></p><p class="soft" data-state></p></div>
-  <p class="terms"><small>لا نطلب اسما ولا بريدا. تحفظ أجوبتك برقم عشوائي في هذا المتصفح، وننشرها مجموعة برخصة <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ar">CC BY-SA 3.0</a>، ولا ننشر ما تكتبه من تعليل إلا بعد مراجعته. <button type="button" data-forget>احذف كل أجوبتي</button></small></p>
+  <p class="terms"><small>لا نطلب اسما ولا بريدا. تُحفظ أجوبتك برقم عشوائي في هذا المتصفح، وننشرها مجموعة برخصة <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ar">CC BY-SA 3.0</a>، ولا ننشر ما تكتبه من تعليل إلا بعد مراجعته. <button type="button" data-forget>احذف كل أجوبتي</button></small></p>
   <noscript><p>تحتاج المشاركة إلى JavaScript. ويمكنك أن تقرأ <a href="/irab/sentences/">الجمل كلها</a> دونه.</p></noscript>
 </div>
 
@@ -115,7 +115,7 @@
       const end = $('[data-end]');
       end.hidden = !!asked;
       if (!asked) {
-        end.innerHTML = only ? 'حكمت على كل كلمات هذه الجملة. <a href="/irab/sentences/">اختر جملة أخرى</a>، أو <a href="/irab/">أكمل من حيث نحتاج</a>.' : 'حكمت على كل الكلمات المفتوحة. شكرا لك. نضيف جملا جديدة على دفعات، فعد إلينا.';
+        end.innerHTML = only ? 'حكمت على كل كلمات هذه الجملة. <a href="/irab/sentences/">اختر جملة أخرى</a>، أو <a href="/irab/">أكمل من حيث نحتاج</a>.' : 'حكمت على كل الكلمات المفتوحة. شكرا لك. نضيف جملا جديدة على دفعات، فعُد إلينا.';
         return;
       }
       const line = $('.line');
@@ -211,7 +211,7 @@
       answer('no', { parts: [...form.querySelectorAll<HTMLInputElement>('input:checked')].map((x) => x.value), role: now?.word.t === 'n' ? role.value : '', why: why.value.trim() });
     });
     $('[data-forget]').addEventListener('click', async () => {
-      if (!confirm('تحذف كل أجوبتك من هذا المتصفح ومن قاعدتنا، ولا يمكن استرجاعها. أتريد ذلك؟')) return;
+      if (!confirm('تُحذف كل أجوبتك من هذا المتصفح ومن قاعدتنا، ولا يمكن استرجاعها. أتريد ذلك؟')) return;
       const last = $('[data-last]');
       try {
         if (API) {
@@ -223,9 +223,9 @@
         keep();
         status();
         show(next());
-        last.textContent = 'حذفت أجوبتك كلها.';
+        last.textContent = 'حُذفت أجوبتك كلها.';
       } catch {
-        last.textContent = 'لم نصل إلى الخادم، فلم يحذف شيء. أعد المحاولة بعد قليل.';
+        last.textContent = 'لم نصل إلى الخادم، فلم يُحذف شيء. أعد المحاولة بعد قليل.';
       }
     });
     addEventListener('online', () => void flush());

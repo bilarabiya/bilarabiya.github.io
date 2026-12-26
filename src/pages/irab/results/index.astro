@@ -60,11 +60,11 @@ const asked = words.filter((w) => w.q).length;
     return e;
   };
   const none = $('[data-none]');
-  if (!API) none.textContent = 'لم تفتح المشاركة بعد.';
+  if (!API) none.textContent = 'لم تُفتح المشاركة بعد.';
   else Promise.all([load(), results()]).then(([data, r]) => {
     const list = data.sentences.flatMap((s) => s.w.filter((w) => w.q).map((w) => ({ w, s, t: r.words[w.i!] })));
     if (!r.answers) {
-      none.innerHTML = 'لم تصل أجوبة بعد. <a href="/irab/">كن أول من يحكم</a>.';
+      none.innerHTML = 'لم تصل أجوبة بعد. <a href="/irab/">كن أول مَن يحكم</a>.';
       return;
     }
     none.hidden = true;

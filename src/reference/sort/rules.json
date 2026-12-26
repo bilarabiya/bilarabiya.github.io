@@ -90,7 +90,7 @@
    "level": "basic",
    "group": "letters",
    "title": {
-    "ar": "رتب بلغة، لا بأرقام الحروف",
+    "ar": "رتّب بلغة، لا بأرقام الحروف",
     "en": "Sort by a language, not by character numbers"
    },
    "rule": {
@@ -143,7 +143,7 @@
     "en": "پ comes after ب, چ after ج, ژ after ز, ڤ after ف, and گ after ك."
    },
    "why": {
-    "ar": "أضيفت هذه الحروف إلى يونيكود بعد الياء، فمن رتب بالأرقام جعل «پدر» بعد «يد». وهي في الأسماء والأماكن والكلمات المنقولة.",
+    "ar": "أضيفت هذه الحروف إلى يونيكود بعد الياء، فمَن رتّب بالأرقام جعل «پدر» بعد «يد». وهي في الأسماء والأماكن والكلمات المنقولة.",
     "en": "Unicode numbers these letters after yeh, so sorting by number puts پدر after يد. They appear in names, places and borrowed words."
    },
    "examples": [],
@@ -161,7 +161,7 @@
     "en": "Hamza and alef share one place"
    },
    "rule": {
-    "ar": "ء أ إ ؤ ئ ا كلها في موضع واحد. ولا ينظر إلى الفرق بينها إلا إذا تساوت الكلمتان في كل شيء آخر.",
+    "ar": "ء أ إ ؤ ئ ا كلها في موضع واحد. ولا يُنظر إلى الفرق بينها إلا إذا تساوت الكلمتان في كل شيء آخر.",
     "en": "ء أ إ ؤ ئ ا all share one place. The difference between them only counts when two words are equal in everything else."
    },
    "why": {
@@ -183,11 +183,11 @@
     "en": "Alef with madda is a hamza and an alef"
    },
    "rule": {
-    "ar": "تعد آ حرفين: همزة بعدها ألف. فتأتي «آدم» قبل «أبجد»، و«قراءة» قبل «قرآن».",
+    "ar": "تُعَدّ آ حرفين: همزة بعدها ألف. فتأتي «آدم» قبل «أبجد»، و«قراءة» قبل «قرآن».",
     "en": "آ counts as two letters, a hamza then an alef. So آدم comes before أبجد, and قراءة before قرآن."
    },
    "why": {
-    "ar": "هكذا تنطق، وهكذا هي في بيانات يونيكود للعربية.",
+    "ar": "هكذا تُنطق، وهكذا هي في بيانات يونيكود للعربية.",
     "en": "That is how it is pronounced, and how Unicode's Arabic data treats it."
    },
    "examples": [],
@@ -209,7 +209,7 @@
     "en": "ة and ت share one place. Between equal words, the one with ة comes first."
    },
    "why": {
-    "ar": "يكتب الاسم الواحد «نعمة» و«نعمت»، فيبقيان معا.",
+    "ar": "يُكتب الاسم الواحد «نعمة» و«نعمت»، فيبقيان معا.",
     "en": "One name is written نعمة and نعمت, and the two stay together."
    },
    "examples": [],
@@ -231,7 +231,7 @@
     "en": "ى and ي share one place, together with the Persian ی."
    },
    "why": {
-    "ar": "في مصر وغيرها تكتب الياء في آخر الكلمة بلا نقط، فيكون «مصطفى» و«مصطفي» اسما واحدا.",
+    "ar": "في مصر وغيرها تُكتب الياء في آخر الكلمة بلا نقط، فيكون «مصطفى» و«مصطفي» اسما واحدا.",
     "en": "In Egypt and elsewhere the final yeh is written without dots, so مصطفى and مصطفي are one name."
    },
    "examples": [],
@@ -249,7 +249,7 @@
     "en": "Vowel marks do not move a word"
    },
    "rule": {
-    "ar": "رتب الكلمة كأنها بلا تشكيل. وانظر إلى التشكيل إذا تساوت الكلمتان فقط.",
+    "ar": "رتّب الكلمة كأنها بلا تشكيل. وانظر إلى التشكيل إذا تساوت الكلمتان فقط.",
     "en": "Sort a word as if it had no vowel marks. Look at the marks only when two words are otherwise equal."
    },
    "why": {
@@ -268,7 +268,7 @@
    "level": "basic",
    "group": "still",
    "title": {
-    "ar": "التطويل والحروف الخفية لا تعد",
+    "ar": "التطويل والحروف الخفية لا تُعَدّ",
     "en": "Tatweel and hidden characters are not counted"
    },
    "rule": {
@@ -294,7 +294,7 @@
     "en": "The same letter under another code"
    },
    "rule": {
-    "ar": "الأشكال القديمة المتصلة، والهمزة المكتوبة علامة منفصلة، ترتب كحروفها المعتادة.",
+    "ar": "الأشكال القديمة المتصلة، والهمزة المكتوبة علامة منفصلة، تُرتَّب كحروفها المعتادة.",
     "en": "Old joined shapes, and a hamza stored as a separate mark, sort as their ordinary letters."
    },
    "why": {
@@ -343,7 +343,7 @@
     "en": "٢, 2 and ۲ share one place, and digits come before letters."
    },
    "why": {
-    "ar": "تجتمع الصورتان في قائمة واحدة، بحسب لوحة المفاتيح التي كتبت بها.",
+    "ar": "تجتمع الصورتان في قائمة واحدة، بحسب لوحة المفاتيح التي كُتبت بها.",
     "en": "Both forms end up in one list, depending on the keyboard that typed them."
    },
    "examples": [],
@@ -387,7 +387,7 @@
     "en": "In a list for an Arabic reader, Arabic names come before Latin ones."
    },
    "why": {
-    "ar": "يبدأ القارئ بما كتب بلغته، ولا ينزل تحت كل اسم لاتيني ليصل إليه.",
+    "ar": "يبدأ القارئ بما كُتب بلغته، ولا ينزل تحت كل اسم لاتيني ليصل إليه.",
     "en": "Readers start with their own language instead of scrolling past every Latin name."
    },
    "examples": [],
@@ -410,7 +410,7 @@
     "en": "The letters are shared and the order is not: Persian puts waw before heh, Arabic puts heh first. Take the order from the reader's language."
    },
    "why": {
-    "ar": "لا يوجد ترتيب واحد لكل ما يكتب بالحرف العربي. ومن اختار العربية للجميع أخطأ على قراء الفارسية والأردية.",
+    "ar": "لا يوجد ترتيب واحد لكل ما يُكتب بالحرف العربي. ومَن اختار العربية للجميع أخطأ على قرّاء الفارسية والأردية.",
     "en": "There is no single order for everything written in Arabic script. Using Arabic for everyone is wrong for readers of Persian and Urdu."
    },
    "examples": [],
@@ -425,15 +425,15 @@
    "level": "choice",
    "group": "people",
    "title": {
-    "ar": "«ال» تعد ما لم يقل صاحب القائمة غير ذلك",
+    "ar": "«ال» تُعَدّ ما لم يقل صاحب القائمة غير ذلك",
     "en": "Al is counted unless the list says otherwise"
    },
    "rule": {
-    "ar": "رتب «البيت» في الألف. وإن اختارت مكتبة أو معجم إهمال «ال»، فليحدد صاحب القائمة ذلك لكل اسم، ولتبق ظاهرة.",
+    "ar": "رتّب «البيت» في الألف. وإن اختارت مكتبة أو معجم إهمال «ال»، فليحدد صاحب القائمة ذلك لكل اسم، ولتبق ظاهرة.",
     "en": "Sort البيت under alef. If a library or dictionary chooses to skip al, let its owner mark that for each entry, and keep al on screen."
    },
    "why": {
-    "ar": "كل برنامج جربناه يعدها، فاعتادها الناس. ولا يعرف البرنامج وحده أن «ال» في «الياس» من الاسم. ولهذا تحدد فهارس المكتبات عدد الحروف التي تترك.",
+    "ar": "كل برنامج جربناه يَعُدّها، فاعتادها الناس. ولا يعرف البرنامج وحده أن «ال» في «الياس» من الاسم. ولهذا تحدد فهارس المكتبات عدد الحروف التي تُترك.",
     "en": "Every program we tried counts it, so people are used to it. A program alone cannot know that the al in الياس belongs to the name, which is why library catalogues record how many characters to skip."
    },
    "examples": [],
@@ -456,7 +456,7 @@
     "en": "For lists of names, offer an order that ignores spaces and punctuation."
    },
    "why": {
-    "ar": "يكتب الاسم بمسافة ومن غيرها، وقد يقع بين الصورتين عشرات الأسماء. وهذا يخالف قاعدة المسافة، فاجعله لقوائم الأشخاص وحدها.",
+    "ar": "يُكتب الاسم بمسافة ومن غيرها، وقد يقع بين الصورتين عشرات الأسماء. وهذا يخالف قاعدة المسافة، فاجعله لقوائم الأشخاص وحدها.",
     "en": "The name is written with and without a space, and dozens of names can fall between the two. This goes against the rule about spaces, so use it for lists of people only."
    },
    "examples": [],
@@ -501,7 +501,7 @@
     "en": "When two words are equal in the order, decide between them with something fixed, such as their character numbers."
    },
    "why": {
-    "ar": "من غيره تتغير القائمة كلما فتحت، ويتكرر سطر أو يضيع عند الانتقال بين الصفحات.",
+    "ar": "من غيره تتغير القائمة كلما فُتحت، ويتكرر سطر أو يضيع عند الانتقال بين الصفحات.",
     "en": "Otherwise the list changes each time it opens, and a row can repeat or vanish between pages."
    },
    "examples": [],

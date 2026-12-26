@@ -90,15 +90,15 @@
       "level": "basic",
       "group": "order",
       "title": {
-        "ar": "النص يحفظ كما يقرأ",
+        "ar": "النص يُحفظ كما يُقرأ",
         "en": "Text is stored as it is read"
       },
       "rule": {
-        "ar": "يحفظ النص بالترتيب الذي يكتب ويقرأ به، ويرتبه البرنامج للعين وقت العرض فقط، بخوارزمية يونيكود.",
+        "ar": "يُحفظ النص بالترتيب الذي يُكتب ويُقرأ به، ويرتبه البرنامج للعين وقت العرض فقط، بخوارزمية يونيكود.",
         "en": "Text is kept in the order it is written and read. The program arranges it for the eye only when showing it, with Unicode's algorithm."
       },
       "why": {
-        "ar": "إن حفظ مقلوبا ليبدو سليما، انكسر البحث والنسخ والقراءة الصوتية. والترتيب المعياري يجعل الجملة نفسها في كل برنامج.",
+        "ar": "إن حُفظ مقلوبا ليبدو سليما، انكسر البحث والنسخ والقراءة الصوتية. والترتيب المعياري يجعل الجملة نفسها في كل برنامج.",
         "en": "Text stored backwards so that it looks right breaks searching, copying and screen readers. With one standard order, a sentence looks the same in every program."
       },
       "examples": [],
@@ -117,7 +117,7 @@
         "en": "The writer decides the direction of a sentence"
       },
       "rule": {
-        "ar": "إذا حدد اتجاه الجملة التزمه البرنامج، ولو بدأت بكلمة من الاتجاه الآخر.",
+        "ar": "إذا حُدّد اتجاه الجملة التزمه البرنامج، ولو بدأت بكلمة من الاتجاه الآخر.",
         "en": "When a sentence has a set direction, the program follows it, even if the sentence starts with a word from the other direction."
       },
       "why": {
@@ -140,7 +140,7 @@
         "en": "The digits of a number run left to right"
       },
       "rule": {
-        "ar": "يعرض العدد كما يكتب، بالأرقام 123 أو ١٢٣، ومعه فاصلته وعلامة الوقت، ولو كان وسط نص عربي.",
+        "ar": "يُعرض العدد كما يُكتب، بالأرقام 123 أو ١٢٣، ومعه فاصلته وعلامة الوقت، ولو كان وسط نص عربي.",
         "en": "A number is shown as it is written, in 123 or ١٢٣, with its separators and the colon of a time, even inside Arabic."
       },
       "why": {
@@ -163,7 +163,7 @@
         "en": "Brackets follow the direction"
       },
       "rule": {
-        "ar": "ينقلب شكل القوس في النص العربي، ويبقى القوسان حول ما كتب بينهما.",
+        "ar": "ينقلب شكل القوس في النص العربي، ويبقى القوسان حول ما كُتب بينهما.",
         "en": "A bracket's shape flips in Arabic text, and a pair stays around what was written inside it."
       },
       "why": {
@@ -185,11 +185,11 @@
         "en": "The first line holds the first words"
       },
       "rule": {
-        "ar": "إذا انقسمت الجملة على سطرين، رتب كل سطر وحده بعد القسمة، فيبقى أول الكلام في السطر الأول.",
+        "ar": "إذا انقسمت الجملة على سطرين، رُتّب كل سطر وحده بعد القسمة، فيبقى أول الكلام في السطر الأول.",
         "en": "When a sentence wraps, each line is arranged after the cut, so the first words stay on the first line."
       },
       "why": {
-        "ar": "إن رتب النص كاملا ثم قسم، نزل أول العبارة الإنجليزية إلى السطر الثاني، فقرئت من أسفل إلى أعلى.",
+        "ar": "إن رُتّب النص كاملا ثم قُسم، نزل أول العبارة الإنجليزية إلى السطر الثاني، فقُرئت من أسفل إلى أعلى.",
         "en": "If the whole text is arranged first and then cut, the start of an English phrase drops to the second line and is read from bottom to top."
       },
       "examples": [],
@@ -204,7 +204,7 @@
       "level": "basic",
       "group": "order",
       "title": {
-        "ar": "كل فقرة ترتب وحدها",
+        "ar": "كل فقرة تُرتَّب وحدها",
         "en": "Each paragraph is arranged alone"
       },
       "rule": {
@@ -250,11 +250,11 @@
       "level": "forgiving",
       "group": "unknown",
       "title": {
-        "ar": "إن جهل الاتجاه فأول حرف",
+        "ar": "إن جُهل الاتجاه فأول حرف",
         "en": "If the direction is unknown, use the first letter"
       },
       "rule": {
-        "ar": "إذا لم يعرف اتجاه النص أخذ من أول حرف فيه، وتجاوز البرنامج الأرقام والرموز.",
+        "ar": "إذا لم يُعرف اتجاه النص أُخذ من أول حرف فيه، وتجاوز البرنامج الأرقام والرموز.",
         "en": "If nobody has said which direction a text has, take it from its first letter, skipping digits and signs."
       },
       "why": {
@@ -277,7 +277,7 @@
         "en": "Store the direction with the text"
       },
       "rule": {
-        "ar": "إذا اختار الكاتب الاتجاه أو عرفه البرنامج، حفظ مع النص وأرسل معه.",
+        "ar": "إذا اختار الكاتب الاتجاه أو عرفه البرنامج، حُفظ مع النص وأُرسل معه.",
         "en": "When the writer has chosen the direction, or the program knows it, keep it with the text and send it along."
       },
       "why": {
@@ -303,7 +303,7 @@
         "en": "If the text is only digits or signs, or the field is empty, use the direction of the page or conversation."
       },
       "why": {
-        "ar": "لا حرف هنا يخمن منه. ومعيار HTML يختار اليسار، فيقفز المؤشر في الصفحة العربية قبل أن يكتب أحد شيئا.",
+        "ar": "لا حرف هنا يُخمَّن منه. ومعيار HTML يختار اليسار، فيقفز المؤشر في الصفحة العربية قبل أن يكتب أحد شيئا.",
         "en": "There is no letter to guess from. The HTML standard falls back to left to right, so in an Arabic page the cursor jumps to the left before anyone has typed."
       },
       "examples": [],
@@ -345,11 +345,11 @@
         "en": "Phone numbers and dates do not reverse"
       },
       "rule": {
-        "ar": "إذا كتب رقم هاتف بمسافات، أو تاريخ بشرطات، عزل من اليسار، فتبقى أجزاؤه مرتبة.",
+        "ar": "إذا كُتب رقم هاتف بمسافات، أو تاريخ بشرطات، عُزل من اليسار، فتبقى أجزاؤه مرتّبة.",
         "en": "A phone number with spaces, or a date with hyphens, is isolated left to right, so its parts stay in order."
       },
       "why": {
-        "ar": "تعد الخوارزمية كل جزء عددا مستقلا، فترتبها من اليمين بعد كلمة عربية. فيقرأ الرقم من آخره.",
+        "ar": "تَعُدّ الخوارزمية كل جزء عددا مستقلا، فترتبها من اليمين بعد كلمة عربية. فيُقرأ الرقم من آخره.",
         "en": "The algorithm sees each part as a separate number, and after an Arabic word it lays them out from the right. The number is then read from its end."
       },
       "examples": [],
@@ -368,11 +368,11 @@
         "en": "Links and paths run from the left"
       },
       "rule": {
-        "ar": "يعرض الرابط والبريد ومسار الملف من اليسار، ولو كان فيها كلمات عربية.",
+        "ar": "يُعرض الرابط والبريد ومسار الملف من اليسار، ولو كان فيها كلمات عربية.",
         "en": "Web addresses, email addresses and file paths are shown from the left, even when they contain Arabic words."
       },
       "why": {
-        "ar": "ترتيب أجزاء الرابط هو معناه. فإن تبدلت ظن القارئ أنه في موقع آخر.",
+        "ar": "ترتيب أجزاء الرابط هو معناه. فإن تبدّلت ظنّ القارئ أنه في موقع آخر.",
         "en": "The order of the parts is what an address means. If they change places, a reader may think it leads to another site."
       },
       "examples": [],
@@ -435,7 +435,7 @@
         "en": "The minus stays before its number"
       },
       "rule": {
-        "ar": "تعرض إشارة السالب أو الموجب على يسار العدد، لا على يمينه.",
+        "ar": "تُعرض إشارة السالب أو الموجب على يسار العدد، لا على يمينه.",
         "en": "A minus or plus sign is shown on the left of its number, not on the right."
       },
       "why": {
@@ -503,7 +503,7 @@
         "en": "Selection follows the reading order"
       },
       "rule": {
-        "ar": "إذا حدد القارئ من موضع إلى موضع، شمل التحديد كل ما يقرأ بينهما، ونسخ بترتيبه.",
+        "ar": "إذا حدد القارئ من موضع إلى موضع، شمل التحديد كل ما يُقرأ بينهما، ونُسخ بترتيبه.",
         "en": "Selecting from one place to another takes everything that is read between them, and copies it in that order."
       },
       "why": {

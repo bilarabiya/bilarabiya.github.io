@@ -11,7 +11,7 @@ order: 14
 
 ## التثبيت
 
-لم تنشر في متاجر الإضافات بعد. لبنائها تحتاج إلى Node و pnpm وهدف `wasm32-unknown-unknown` للغة Rust:
+لم تُنشر في متاجر الإضافات بعد. لبنائها تحتاج إلى Node و pnpm وهدف `wasm32-unknown-unknown` للغة Rust:
 
 ```sh
 git clone https://github.com/bilarabiya/yusr
@@ -20,7 +20,7 @@ pnpm install
 pnpm build
 ```
 
-في كروم افتح `chrome://extensions` وفعل وضع المطور ثم حمل المجلد `extension/dist`.
+في كروم افتح `chrome://extensions` وفعّل وضع المطور ثم حمّل المجلد `extension/dist`.
 
 وفي فايرفوكس افتح `about:debugging#/runtime/this-firefox` واختر الملف `extension/dist/manifest.json`، ويبقى حتى تغلق المتصفح.
 

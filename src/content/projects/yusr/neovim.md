@@ -27,7 +27,7 @@ dabt add search
 
 ## مع Telescope
 
-`:Telescope yusr` يبحث في ملفات المشروع كلها، ويحتاج إلى [الأمر yusr](/projects/yusr/terminal/). و `:Telescope yusr files` يفتح الملفات بأسمائها كيفما كتبت. وكلاهما يحتاج إلى Neovim 0.11 أو أحدث.
+`:Telescope yusr` يبحث في ملفات المشروع كلها، ويحتاج إلى [الأمر yusr](/projects/yusr/terminal/). و `:Telescope yusr files` يفتح الملفات بأسمائها كيفما كُتبت. وكلاهما يحتاج إلى Neovim 0.11 أو أحدث.
 
 ```lua
 vim.keymap.set("n", "<leader>/", "<cmd>Telescope yusr<cr>")

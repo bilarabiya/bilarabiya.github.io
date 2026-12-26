@@ -13,7 +13,7 @@ const options = [
   <header class="title" slot="cover">
     <h1>شارك</h1>
     <Rule />
-    <p>هذا عمل لا يتم إلا بمن يستعمل العربية كل يوم.</p>
+    <p>هذا عمل لا يتم إلا بمَن يستعمل العربية كل يوم.</p>
   </header>
 
   <section class="ways">
@@ -21,11 +21,11 @@ const options = [
     <dl>
       <div>
         <dt>بما تراه</dt>
-        <dd>كلمة لم يجدها البحث، أو نص ظهر مقطعا، أو ملف نسخت منه فخرج معكوسا. اذكر البرنامج وما كنت تتوقعه، وهذا يكفي.</dd>
+        <dd>كلمة لم يجدها البحث، أو نص ظهر مقطّعا، أو ملف نسختَ منه فخرج معكوسا. اذكر البرنامج وما كنت تتوقعه، وهذا يكفي.</dd>
       </div>
       <div>
         <dt>بتجربتك</dt>
-        <dd>شغل <a href="/projects/arabic-terminal-tests/">الاختبارات</a> في طرفيتك، أو جرب أحد المشاريع على نظام لم نجربه، وأرسل النتيجة ولو كان كل شيء سليما.</dd>
+        <dd>شغّل <a href="/projects/arabic-terminal-tests/">الاختبارات</a> في طرفيتك، أو جرّب أحد المشاريع على نظام لم نجربه، وأرسل النتيجة ولو كان كل شيء سليما.</dd>
       </div>
       <div>
         <dt>بعلمك باللغة</dt>
@@ -37,7 +37,7 @@ const options = [
       </div>
       <div>
         <dt>بالشفرة</dt>
-        <dd>أصلح حدا من الحدود المعروفة في صفحة أي مشروع. <a href="#code">كيف تبدأ</a>.</dd>
+        <dd>أصلح حدّا من الحدود المعروفة في صفحة أي مشروع. <a href="#code">كيف تبدأ</a>.</dd>
       </div>
     </dl>
   </section>
@@ -92,7 +92,7 @@ const options = [
     </ol>
     <h2>ما الذي نقبله</h2>
     <p>
-      كل ما يجعل العربية تعمل في برنامج يستعمله الناس، ما دام صغيرا يمكن فهمه، ومجربا، وصادقا في حدوده. وقد نعتذر عن تغيير جيد إن كان يغير
+      كل ما يجعل العربية تعمل في برنامج يستعمله الناس، ما دام صغيرا يمكن فهمه، ومجرَّبا، وصادقا في حدوده. وقد نعتذر عن تغيير جيد إن كان يغير
       ما اعتاده الناس، وسنقول لك السبب.
     </p>
   </section>
@@ -103,8 +103,8 @@ const options = [
   const field = <T extends HTMLElement>(name: string) => form.elements.namedItem(name) as unknown as T & { value: string };
   const kinds: Record<string, { name: string; ask: string }> = {
     problem: { name: 'مشكلة', ask: 'ماذا حدث، وماذا كنت تتوقع؟' },
-    idea: { name: 'اقتراح', ask: 'ما الذي تقترحه، ومن ينتفع به؟' },
-    result: { name: 'نتيجة تجربة', ask: 'ماذا جربت، وماذا رأيت؟' },
+    idea: { name: 'اقتراح', ask: 'ما الذي تقترحه، ومَن ينتفع به؟' },
+    result: { name: 'نتيجة تجربة', ask: 'ماذا جرّبت، وماذا رأيت؟' },
   };
   const kind = () => field('kind').value || 'problem';
   const status = form.querySelector<HTMLElement>('[role=status]')!;
@@ -151,7 +151,7 @@ const options = [
     url.searchParams.set('title', title);
     url.searchParams.set('body', body);
     if (url.href.length > 7500) {
-      status.textContent = 'النص طويل على الرابط. انسخه والصقه في الصفحة التي ستفتح.';
+      status.textContent = 'النص طويل على الرابط. انسخه والصقه في الصفحة التي ستُفتح.';
       url.searchParams.delete('body');
     }
     window.open(url, '_blank', 'noopener');

@@ -13,7 +13,7 @@ const Frame = to ? 'a' : 'div';
   <Frame href={to} tabindex={to ? -1 : undefined} aria-hidden={to ? 'true' : undefined}>
     <video src={`/clips/${name}.mp4`} poster={`/clips/${name}.webp`} width="1000" height="560" muted loop playsinline preload="none" aria-label={alt}></video>
   </Frame>
-  <button type="button" aria-label={en ? 'Play or pause' : 'شغل العرض أو أوقفه'} hidden>
+  <button type="button" aria-label={en ? 'Play or pause' : 'شغّل العرض أو أوقفه'} hidden>
     <svg class="stop" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z" /></svg>
     <svg class="play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
   </button>

@@ -49,16 +49,16 @@ const rows = [strip(marked, 'مُحَمَّدٌ'), strip(styled, 'كلمة من�
     <Outcomes id="join" programs={python} />
     <h2>ما رأيناه</h2>
     <ul>
-      <li>من يعطي الكلمة كاملة لمكتبة تعرف الوصل يرسمها سليمة. وأكثر الخلل في ما يفعله البرنامج قبلها أو بعدها.</li>
+      <li>مَن يعطي الكلمة كاملة لمكتبة تعرف الوصل يرسمها سليمة. وأكثر الخلل في ما يفعله البرنامج قبلها أو بعدها.</li>
       <li>المباعدة تقطع الكلمة في <bdi>Pango</bdi> و <bdi>librsvg</bdi> و <bdi>WeasyPrint</bdi> و <bdi>Typst</bdi>. أما المتصفحان فيتركان المتصل متصلا.</li>
       <li>تلوين حرف يقطع الكلمة في <bdi>librsvg</bdi> و <bdi>WeasyPrint</bdi> و <bdi>Typst</bdi>. و<a href="/reference/join/use/#إذا-انقطعت-الكلمة-عند-التلوين-أو-التغليظ">لذلك حيلة</a> نجحت فيها كلها.</li>
-      <li>ترسم <bdi>Pillow</bdi> العربية سليمة مع <bdi>Raqm</bdi>، ومقطعة معكوسة من دونها، ولا تنبهك.</li>
+      <li>ترسم <bdi>Pillow</bdi> العربية سليمة مع <bdi>Raqm</bdi>، ومقطّعة معكوسة من دونها، ولا تنبهك.</li>
       <li>تعامل <bdi>libass</bdi> كل جزء ملون أو مباعد كلمة وحده، وترتب الأجزاء من اليسار، كما تفعل برامج الترجمة القديمة. جربناها بإعداد <bdi>FFmpeg</bdi> المعتاد.</li>
       <li>الذي يخالف قاعدة اختيار ليس مخطئا، فهي توصيتنا.</li>
     </ul>
     <h2>كيف جربنا كل برنامج</h2>
     <dl class="topics">{all.map((p) => <div><dt><bdi>{p.program}</bdi></dt><dd>{p.about.ar}. الإصدار <bdi>{p.version}</bdi>.</dd></div>)}</dl>
-    <p>وللطرفيات <a href="/projects/arabic-terminal-tests/">اختبارات مستقلة</a>. جربت برنامجا آخر؟ <a href="/contribute/?project=arabic-reference&kind=result#form">أرسل لنا النتيجة</a>. و<a href="/reference/join/use/#اختبر-برنامجك">طريقة الاختبار هنا</a>.</p>
+    <p>وللطرفيات <a href="/projects/arabic-terminal-tests/">اختبارات مستقلة</a>. جرّبت برنامجا آخر؟ <a href="/contribute/?project=arabic-reference&kind=result#form">أرسل لنا النتيجة</a>. و<a href="/reference/join/use/#اختبر-برنامجك">طريقة الاختبار هنا</a>.</p>
     </> : <>
     <h2 id="pages">Browsers and documents</h2>
     <p>Each program drew the cases with the test font on {date}, and the checker read the shapes from the picture. “Yes” means every case of the rule passed. A dot means the program does not offer it, or our adapter does not test it.</p>

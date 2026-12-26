@@ -8,7 +8,7 @@ const { laws, levels } = topics[id];
 const lang = langOf(Astro.url.pathname);
 const said: Record<string, string> = { ar: { passed: 'نعم', partly: 'بعضها', failed: 'لا' }, en: { passed: 'yes', partly: 'some', failed: 'no' } }[lang];
 const say = {
-  ar: { table: 'جدول النتائج', rule: 'القاعدة', untested: 'لم تجرب', lines: 'سطور خرجت كما كتبت', of: 'من' },
+  ar: { table: 'جدول النتائج', rule: 'القاعدة', untested: 'لم تُجرّب', lines: 'سطور خرجت كما كُتبت', of: 'من' },
   en: { table: 'Table of results', rule: 'Rule', untested: 'not tested', lines: 'Lines that came out as written', of: 'of' },
 }[lang];
 const groups = levels.map((l) => ({ ...l, laws: laws.filter((r) => r.level === l.id && programs.some((p) => p.rules[r.name])) })).filter((l) => l.laws.length);

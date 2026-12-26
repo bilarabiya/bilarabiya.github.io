@@ -30,7 +30,7 @@ export const home = (id: Id, lang: Lang) => `${lang === 'en' ? '/en' : ''}/refer
 export const levels = [
   { id: 'basic', name: { ar: 'أساسي', en: 'Basic' }, line: { ar: 'مخالفته خلل في البرنامج.', en: 'Breaking one is a bug in the program.' } },
   { id: 'forgiving', name: { ar: 'متسامح', en: 'Forgiving' }, line: { ar: 'حروف يكتبها الناس بعضها مكان بعض، وتساوي بينها بيانات يونيكود.', en: "Letters people write in place of each other, and Unicode's search data treats as equal." } },
-  { id: 'choice', name: { ar: 'اختيار', en: 'Choice' }, line: { ar: 'توصيتنا حيث لا يحسم مصدر رسمي. من خالفها لم يخطئ.', en: 'Our recommendation where no official source decides. Doing otherwise is not a mistake.' } },
+  { id: 'choice', name: { ar: 'اختيار', en: 'Choice' }, line: { ar: 'توصيتنا حيث لا يحسم مصدر رسمي. مَن خالفها لم يخطئ.', en: 'Our recommendation where no official source decides. Doing otherwise is not a mistake.' } },
 ] as const;
 
 export interface Example { query?: string; text?: string; match?: boolean; shown?: string; copied?: string; right?: boolean }
@@ -69,11 +69,11 @@ export const topics = {
     { id: 'behaviour', title: { ar: 'قواعد السلوك', en: 'Behaviour' } },
   ], { english: true, line: { ar: 'متى تكون الكلمتان كلمة واحدة، ومتى لا تكونان.', en: 'When two words are the same word, and when they are not.' } }),
   copy: make('copy', copy, copyCases, [
-    { id: 'read', title: { ar: 'على من يقرأ الملف', en: 'For programs that read files' } },
-    { id: 'make', title: { ar: 'على من يصنع الملف', en: 'For programs that make files' } },
+    { id: 'read', title: { ar: 'على مَن يقرأ الملف', en: 'For programs that read files' } },
+    { id: 'make', title: { ar: 'على مَن يصنع الملف', en: 'For programs that make files' } },
   ], {
     english: true,
-    line: { ar: 'أن يخرج النص من ملف PDF كما كتب، بحروفه وترتيبه ومسافاته.', en: 'Text should come out of a PDF as it was written, with its letters, order and spaces.' },
+    line: { ar: 'أن يخرج النص من ملف PDF كما كُتب، بحروفه وترتيبه ومسافاته.', en: 'Text should come out of a PDF as it was written, with its letters, order and spaces.' },
     forgiving: { ar: 'للحرف رمزان في يونيكود، وهو نفسه يعرف أنهما حرف واحد.', en: 'A letter with two codes in Unicode, which Unicode itself knows to be one letter.' },
   }),
   join: make('join', join, joinCases, [
@@ -86,8 +86,8 @@ export const topics = {
   }),
   direction: make('direction', direction, directionCases, [
     { id: 'order', title: { ar: 'الترتيب', en: 'Ordering' } },
-    { id: 'unknown', title: { ar: 'نص لا يعرف اتجاهه', en: 'Text of unknown direction' } },
-    { id: 'inside', title: { ar: 'ما يدرج في الجملة', en: 'Things placed inside a sentence' } },
+    { id: 'unknown', title: { ar: 'نص لا يُعرف اتجاهه', en: 'Text of unknown direction' } },
+    { id: 'inside', title: { ar: 'ما يُدرَج في الجملة', en: 'Things placed inside a sentence' } },
     { id: 'reading', title: { ar: 'القراءة والكتابة', en: 'Reading and writing' } },
   ], {
     english: true,
@@ -126,13 +126,13 @@ export const topics = {
     forgiving: { ar: 'توصي به معايير يونيكود، أو يعمل به أكثر البرامج.', en: "Recommended by Unicode's standards, or what most programs do." },
   }),
   spell: make('spell', spell, spellCases, [
-    { id: 'accept', title: { ar: 'ما لا يعد خطأ', en: 'What is not a mistake' } },
+    { id: 'accept', title: { ar: 'ما لا يُعَدّ خطأ', en: 'What is not a mistake' } },
     { id: 'correct', title: { ar: 'الخطأ وتصحيحه', en: 'Mistakes and corrections' } },
     { id: 'program', title: { ar: 'ما على البرنامج', en: 'What the program does' } },
   ], {
     english: true,
-    line: { ar: 'متى يوضع الخط الأحمر، وأي تصحيح يعرض أولا.', en: 'When to draw the red line, and which correction to offer first.' },
-    forgiving: { ar: 'تؤيده الأخطاء التي عددناها، أو يعمل به أكثر المدققات.', en: 'Supported by the mistakes we counted, or by what most checkers do.' },
+    line: { ar: 'متى يوضع الخط الأحمر، وأي تصحيح يُعرض أولا.', en: 'When to draw the red line, and which correction to offer first.' },
+    forgiving: { ar: 'تؤيده الأخطاء التي عدَدناها، أو يعمل به أكثر المدققات.', en: 'Supported by the mistakes we counted, or by what most checkers do.' },
   }),
 };
 
@@ -149,7 +149,7 @@ export const levelOf = (law: Law) => levels.find((l) => l.id === law.level)!;
 
 export const parts = [
   { to: '', text: { ar: 'القواعد', en: 'Rules' } },
-  { to: 'use/', text: { ar: 'طبقها في برنامجك', en: 'Use them' } },
+  { to: 'use/', text: { ar: 'طبّقها في برنامجك', en: 'Use them' } },
   { to: 'results/', text: { ar: 'نتائج البرامج', en: 'Results' } },
 ];
 

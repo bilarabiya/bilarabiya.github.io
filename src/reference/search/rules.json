@@ -43,7 +43,7 @@
     },
     "yusr": {
       "title": {
-        "ar": "قواعد يسر للحروف المتصلة",
+        "ar": "قواعد يُسر للحروف المتصلة",
         "en": "Yusr's rules for attached letters"
       },
       "url": "https://github.com/bilarabiya/yusr/blob/master/crates/core/src/attached.rs"
@@ -63,7 +63,7 @@
         "en": "The comparison ignores the short vowels, tanween, shadda, sukun, the small alef and Quranic marks, whether they are in the text or in the search."
       },
       "why": {
-        "ar": "التشكيل علامات تضاف إلى الحروف ولا تغيرها. وأكثر الناس يكتبون بلا تشكيل ويبحثون بلا تشكيل.",
+        "ar": "التشكيل علامات تُضاف إلى الحروف ولا تغيرها. وأكثر الناس يكتبون بلا تشكيل ويبحثون بلا تشكيل.",
         "en": "Marks are added to letters and do not change them. Most people write without them and search without them."
       },
       "examples": [
@@ -98,7 +98,7 @@
         "en": "The comparison ignores the stretching character ـ wherever it appears."
       },
       "why": {
-        "ar": "التطويل زينة تمد الكلمة على السطر. ليس حرفا ينطق، ولا يعرف الباحث أين وضعه الكاتب.",
+        "ar": "التطويل زينة تمد الكلمة على السطر. ليس حرفا يُنطق، ولا يعرف الباحث أين وضعه الكاتب.",
         "en": "Tatweel is decoration that stretches a word along the line. It is not pronounced, and the person searching cannot know where the writer put it."
       },
       "examples": [
@@ -127,7 +127,7 @@
         "en": "The comparison ignores direction marks and the invisible characters that join or separate letters."
       },
       "why": {
-        "ar": "هذه حروف تضبط الاتجاه والوصل ولا ترى على الشاشة. تدخل النص بالنسخ من المواقع والملفات، فلا يستطيع القارئ أن يعرف لماذا فشل بحثه.",
+        "ar": "هذه حروف تضبط الاتجاه والوصل ولا تُرى على الشاشة. تدخل النص بالنسخ من المواقع والملفات، فلا يستطيع القارئ أن يعرف لماذا فشل بحثه.",
         "en": "These characters control direction and joining and cannot be seen. They enter text when it is copied from websites and files, so the reader has no way to know why a search failed."
       },
       "examples": [
@@ -158,7 +158,7 @@
         "en": "أ stored as one character equals an alef followed by a hamza mark. The same goes for آ and إ and ؤ and ئ."
       },
       "why": {
-        "ar": "يعد يونيكود الصورتين نصا واحدا كتب بطريقتين، وتبدوان على الشاشة سواء. تصدر الصورة المفصولة عن بعض أنظمة الملفات والبرامج.",
+        "ar": "يَعُدّ يونيكود الصورتين نصا واحدا كُتب بطريقتين، وتبدوان على الشاشة سواء. تصدر الصورة المفصولة عن بعض أنظمة الملفات والبرامج.",
         "en": "Unicode treats the two forms as the same text written in two ways, and they look the same on screen. Some file systems and programs produce the separate form."
       },
       "examples": [
@@ -221,7 +221,7 @@
         "en": "٢ and ۲ and 2 are the same digit."
       },
       "why": {
-        "ar": "تستعمل البلدان العربية الشكلين، وقد يجتمعان في وثيقة واحدة. من يبحث عن سنة يريد السنة لا شكل رقمها.",
+        "ar": "تستعمل البلدان العربية الشكلين، وقد يجتمعان في وثيقة واحدة. مَن يبحث عن سنة يريد السنة لا شكل رقمها.",
         "en": "Arab countries use both shapes, and one document may hold both. Someone searching for a year wants the year, not the shape of its digits."
       },
       "examples": [
@@ -256,7 +256,7 @@
         "en": "أ and إ and آ equal ا."
       },
       "why": {
-        "ar": "أكثر ما يترك عند الكتابة السريعة همزة الألف. تعد بيانات يونيكود للبحث هذه الحروف متساوية.",
+        "ar": "أكثر ما يُترك عند الكتابة السريعة همزة الألف. تَعُدّ بيانات يونيكود للبحث هذه الحروف متساوية.",
         "en": "The hamza on alef is what people leave out most when typing quickly. Unicode's search data treats these letters as equal."
       },
       "examples": [
@@ -290,7 +290,7 @@
         "en": "ة equals ه."
       },
       "why": {
-        "ar": "تكتبان في آخر الكلمة بالرسم نفسه إلا النقطتين، ويخلط بينهما كثيرا. وهما حرفان مختلفان، ولهذا كانت القاعدة من التسامح لا من الأساس.",
+        "ar": "تُكتبان في آخر الكلمة بالرسم نفسه إلا النقطتين، ويُخلط بينهما كثيرا. وهما حرفان مختلفان، ولهذا كانت القاعدة من التسامح لا من الأساس.",
         "en": "At the end of a word the two are drawn the same except for the two dots, and people often mix them up. They are still different letters, which is why this rule is forgiving and not basic."
       },
       "examples": [
@@ -353,7 +353,7 @@
         "en": "ؤ equals و."
       },
       "why": {
-        "ar": "تترك همزة الواو كما تترك همزة الألف.",
+        "ar": "تُترك همزة الواو كما تُترك همزة الألف.",
         "en": "The hamza on waw is left out just as the hamza on alef is."
       },
       "examples": [
@@ -382,7 +382,7 @@
         "en": "ٱ equals ا."
       },
       "why": {
-        "ar": "تأتي في نصوص المصحف، ولا توجد على لوحات المفاتيح المعتادة. لا تساوي بينهما بيانات يونيكود للبحث، فمن بحث عن «الله» في نص مصحفي لم يجدها. لذلك نوصي بها.",
+        "ar": "تأتي في نصوص المصحف، ولا توجد على لوحات المفاتيح المعتادة. لا تساوي بينهما بيانات يونيكود للبحث، فمَن بحث عن «الله» في نص مصحفي لم يجدها. لذلك نوصي بها.",
         "en": "It appears in Quranic text and is not on ordinary keyboards. Unicode's search data does not treat the two as equal, so a search for الله in Quranic text finds nothing. That is why we recommend this rule."
       },
       "examples": [
@@ -471,7 +471,7 @@
       "level": "basic",
       "group": "letters",
       "title": {
-        "ar": "للتسامح حد",
+        "ar": "للتسامح حدّ",
         "en": "Different letters stay different"
       },
       "rule": {
@@ -505,15 +505,15 @@
       "level": "basic",
       "group": "behaviour",
       "title": {
-        "ar": "النص لا يمس",
+        "ar": "النص لا يُمَسّ",
         "en": "The text is never changed"
       },
       "rule": {
-        "ar": "تعرض النتيجة كما كتبها صاحبها بتشكيلها وهمزاتها. ما يوحد عند المقارنة لا يحفظ مكان الأصل ولا يعرض للقارئ.",
+        "ar": "تُعرض النتيجة كما كتبها صاحبها بتشكيلها وهمزاتها. ما يُوحَّد عند المقارنة لا يُحفظ مكان الأصل ولا يُعرض للقارئ.",
         "en": "A result is shown as its author wrote it, with its marks and hamzas. What is simplified for comparing never replaces the original and is never shown to the reader."
       },
       "why": {
-        "ar": "التوحيد حيلة للمقارنة وحدها. إن حل مكان النص ضاع ما كتبه الناس، ولا سبيل إلى استعادته.",
+        "ar": "التوحيد حيلة للمقارنة وحدها. إن حلّ مكان النص ضاع ما كتبه الناس، ولا سبيل إلى استعادته.",
         "en": "Simplifying is a tool for comparing and nothing else. If it replaces the text, what people wrote is lost and cannot be recovered."
       },
       "examples": [],
@@ -527,15 +527,15 @@
       "level": "basic",
       "group": "behaviour",
       "title": {
-        "ar": "التظليل يشمل ما وجد كاملا",
+        "ar": "التظليل يشمل ما وُجد كاملا",
         "en": "The highlight covers the whole match"
       },
       "rule": {
-        "ar": "يبدأ الموضع من أول حرف وجد، وينتهي بعد آخر حرف مع ما عليه من علامات، ويشمل ما بينهما من تطويل. ويعد كل موضع في السطر.",
+        "ar": "يبدأ الموضع من أول حرف وُجد، وينتهي بعد آخر حرف مع ما عليه من علامات، ويشمل ما بينهما من تطويل. ويُعَدّ كل موضع في السطر.",
         "en": "A match starts at the first letter found and ends after the last letter and the marks on it. It includes any stretching in between. Every match in the line counts."
       },
       "why": {
-        "ar": "إن وقف التظليل قبل الشدة أو انزاح حرفا ظن القارئ أن البرنامج وجد شيئا آخر. وينزاح الموضع حين يحسب على النص الموحد لا على الأصل.",
+        "ar": "إن وقف التظليل قبل الشدة أو انزاح حرفا ظن القارئ أن البرنامج وجد شيئا آخر. وينزاح الموضع حين يُحسب على النص الموحد لا على الأصل.",
         "en": "If the highlight stops before the shadda or shifts by one letter, the reader thinks the program found something else. It shifts when places are counted in the simplified text instead of the original."
       },
       "examples": [
@@ -563,7 +563,7 @@
         "en": "If احمد finds أحمد, then a search for أحمد finds احمد."
       },
       "why": {
-        "ar": "قد يكون الباحث هو من كتب الهمزة، وصاحب النص هو من تركها. ويصف يونيكود طريقة أخرى يكون فيها ما كتبه الباحث بدقة شرطا، وهي تصلح لوضع خاص لا للمعتاد.",
+        "ar": "قد يكون الباحث هو مَن كتب الهمزة، وصاحب النص هو مَن تركها. ويصف يونيكود طريقة أخرى يكون فيها ما كتبه الباحث بدقة شرطا، وهي تصلح لوضع خاص لا للمعتاد.",
         "en": "The person searching may be the one who typed the hamza, and the author the one who left it out. Unicode also describes a method in which whatever the searcher typed precisely becomes a condition. That suits a special mode, not the usual one."
       },
       "examples": [
@@ -591,7 +591,7 @@
         "en": "A forgiving program offers a mode that tells على from علي and أحمد from احمد, and that mode keeps all the basic rules."
       },
       "why": {
-        "ar": "المدقق اللغوي ومن يصحح نصا يحتاجان إلى الحرف بعينه. لكنهما أيضا لا يريدان أن يمنعهما تشكيل أو حرف خفي.",
+        "ar": "المدقق اللغوي ومَن يصحح نصا يحتاجان إلى الحرف بعينه. لكنهما أيضا لا يريدان أن يمنعهما تشكيل أو حرف خفي.",
         "en": "Proofreaders and people correcting a text need the exact letter. They still do not want a vowel mark or an invisible character to get in the way."
       },
       "examples": [
@@ -620,11 +620,11 @@
         "en": "Searching for a mark alone"
       },
       "rule": {
-        "ar": "إذا لم يبق من كلمة البحث شيء بعد إهمال العلامات، يبحث البرنامج عما كتب حرفيا.",
+        "ar": "إذا لم يبق من كلمة البحث شيء بعد إهمال العلامات، يبحث البرنامج عما كُتب حرفيا.",
         "en": "If nothing is left of the search after ignoring marks, the program searches for exactly what was typed."
       },
       "why": {
-        "ar": "من كتب فتحة وحدها يريد الفتحة. وهناك جوابان آخران: ألا يجد شيئا، أو أن يجد كل سطر. الأول يحير الباحث والثاني يغرقه.",
+        "ar": "مَن كتب فتحة وحدها يريد الفتحة. وهناك جوابان آخران: ألا يجد شيئا، أو أن يجد كل سطر. الأول يحيّر الباحث والثاني يُغرقه.",
         "en": "Someone who types a fatha alone wants the fatha. There are two other answers: find nothing, or find every line. The first puzzles the reader and the second drowns them."
       },
       "examples": [],

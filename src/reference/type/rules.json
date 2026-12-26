@@ -91,7 +91,7 @@
     "en": "One press of Backspace removes the last mark and leaves its letter."
    },
    "why": {
-    "ar": "كتب الحركة بضغطة، فيمحوها بضغطة. ومن محا الحرف معها أعاد كتابته كله ليصلح فتحة.",
+    "ar": "كتب الحركة بضغطة، فيمحوها بضغطة. ومَن محا الحرف معها أعاد كتابته كله ليصلح فتحة.",
     "en": "The mark took one press to type, so it takes one to remove. Otherwise the whole letter has to be typed again to fix a fatha."
    },
    "examples": [],
@@ -114,7 +114,7 @@
     "en": "Backspace after لا removes the alef and leaves the lam."
    },
    "why": {
-    "ar": "هما حرفان في النص وإن رسما شكلا واحدا.",
+    "ar": "هما حرفان في النص وإن رُسما شكلا واحدا.",
     "en": "They are two letters in the text, though they are drawn as one shape."
    },
    "examples": [],
@@ -202,7 +202,7 @@
     "en": "Shift with the left arrow selects what is on the left, and with the right arrow what is on the right."
    },
    "why": {
-    "ar": "السهم مرسوم على المفتاح. ومن رآه يحدد في الجهة الأخرى حذف غير ما أراد.",
+    "ar": "السهم مرسوم على المفتاح. ومَن رآه يحدد في الجهة الأخرى حذف غير ما أراد.",
     "en": "The arrow is drawn on the key. When it selects the other way, people delete the wrong text."
    },
    "examples": [],
@@ -268,7 +268,7 @@
     "en": "Selection stops before the comma, the semicolon and the question mark."
    },
    "why": {
-    "ar": "من ينسخ كلمة لا يريد الفاصلة التي بعدها.",
+    "ar": "مَن ينسخ كلمة لا يريد الفاصلة التي بعدها.",
     "en": "Someone who copies a word does not want the comma after it."
    },
    "examples": [],
@@ -286,11 +286,11 @@
     "en": "A number is one word"
    },
    "rule": {
-    "ar": "يؤخذ ١٢٫٥ و ١٬٢٣٤ كاملين بنقرة مزدوجة.",
+    "ar": "يُؤخذ ١٢٫٥ و ١٬٢٣٤ كاملين بنقرة مزدوجة.",
     "en": "A double click takes ١٢٫٥ and ١٬٢٣٤ whole."
    },
    "why": {
-    "ar": "من نسخ ١٢ وهو يريد ١٢٫٥ أخطأ في السعر ولم ينتبه.",
+    "ar": "مَن نسخ ١٢ وهو يريد ١٢٫٥ أخطأ في السعر ولم ينتبه.",
     "en": "Someone who copies ١٢ instead of ١٢٫٥ has the wrong price and may not notice."
    },
    "examples": [],
@@ -312,7 +312,7 @@
     "en": "The لا key types lam and alef, not the old single character U+FEFB. A program that receives that character converts it."
    },
    "why": {
-    "ar": "وضع يونيكود هذا الحرف للتوافق وحده. ومن بحث عن «سلام» لم يجد كلمة كتبت به.",
+    "ar": "وضع يونيكود هذا الحرف للتوافق وحده. ومَن بحث عن «سلام» لم يجد كلمة كُتبت به.",
     "en": "Unicode keeps that character for compatibility only. A search for سلام does not find a word typed with it."
    },
    "examples": [],
@@ -415,15 +415,15 @@
    "level": "choice",
    "group": "fields",
    "title": {
-    "ar": "الحركات لا تحسب في الطول",
+    "ar": "الحركات لا تُحسب في الطول",
     "en": "Marks do not count in the length"
    },
    "rule": {
-    "ar": "إذا حددت طول النص فعد الحروف واترك الحركات.",
+    "ar": "إذا حددت طول النص فعُدّ الحروف واترك الحركات.",
     "en": "When you limit the length of a text, count the letters and leave the marks out."
    },
    "why": {
-    "ar": "يعد ⁦maxlength⁩ الحركات، فيقطع كِتَابٌ عند خمسة إلى كِتَا.",
+    "ar": "يَعُدّ ⁦maxlength⁩ الحركات، فيقطع كِتَابٌ عند خمسة إلى كِتَا.",
     "en": "maxlength counts marks, so a limit of five cuts كِتَابٌ to كِتَا."
    },
    "examples": [],
@@ -446,7 +446,7 @@
     "en": "A name field accepts Arabic letters and their marks: \\p{L} for letters and \\p{M} for marks."
    },
    "why": {
-    "ar": "من اكتفى بالحروف رفض مُحَمَّد وقبل محمد.",
+    "ar": "مَن اكتفى بالحروف رفض مُحَمَّد وقبل محمد.",
     "en": "With letters alone, محمد is accepted and مُحَمَّد is refused."
    },
    "examples": [],
@@ -464,7 +464,7 @@
     "en": "Do not change the text while it is typed"
    },
    "rule": {
-    "ar": "لا تحذف الحركات ولا توحد الهمزات والكاتب يكتب. نظف نسخة للبحث، واحفظ ما كتبه.",
+    "ar": "لا تحذف الحركات ولا توحد الهمزات والكاتب يكتب. نظّف نسخة للبحث، واحفظ ما كتبه.",
     "en": "Do not remove marks or merge hamzas while someone types. Clean a copy for searching, and keep what was written."
    },
    "why": {

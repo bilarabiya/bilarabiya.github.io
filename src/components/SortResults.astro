@@ -9,7 +9,7 @@ const all = results as unknown as Program[];
 const [browsers, bases, languages, systems] = ['browser', 'base', 'language', 'system'].map((kind) => all.filter((p) => p.kind === kind));
 const lang = langOf(Astro.url.pathname);
 const say = {
-  ar: { title: 'نتائج البرامج في الترتيب', description: 'ما وجدناه حين رتبت المتصفحات وقواعد البيانات ولغات البرمجة وأوامر لينكس قوائم عربية.', line: 'كيف يرتب اثنا عشر برنامجا القائمة نفسها.' },
+  ar: { title: 'نتائج البرامج في الترتيب', description: 'ما وجدناه حين رتّبت المتصفحات وقواعد البيانات ولغات البرمجة وأوامر لينكس قوائم عربية.', line: 'كيف يرتب اثنا عشر برنامجا القائمة نفسها.' },
   en: { title: 'Arabic sorting results by program', description: 'What we found when browsers, databases, programming languages and Linux commands sorted Arabic lists.', line: 'How twelve programs sort the same list.' },
 }[lang];
 const notes: Record<string, [string, string]> = {
@@ -46,17 +46,17 @@ const date = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', {
     <Outcomes id="sort" programs={systems} />
     <h2>ما رأيناه</h2>
     <ul>
-      <li>الترتيب العربي السليم كله من مصدر واحد، هو <bdi>ICU</bdi>. فمن طلبه منها نجح، ومنهم المتصفحات و<bdi>PostgreSQL</bdi>.</li>
-      <li>لغة النظام <bdi>ar_EG</bdi> على لينكس رتبت قوائمنا التجريبية كما رتبتها الإنجليزية. فضبط الجهاز على العربية لا يصلح ترتيب الملفات.</li>
+      <li>الترتيب العربي السليم كله من مصدر واحد، هو <bdi>ICU</bdi>. فمَن طلبه منها نجح، ومنهم المتصفحات و<bdi>PostgreSQL</bdi>.</li>
+      <li>لغة النظام <bdi>ar_EG</bdi> على لينكس رتّبت قوائمنا التجريبية كما رتّبتها الإنجليزية. فضبط الجهاز على العربية لا يصلح ترتيب الملفات.</li>
       <li>ليس في <bdi>MariaDB</bdi> و <bdi>SQLite</bdi> ترتيب عربي. ومع <a href="/reference/sort/use/#إن-كانت-قاعدتك-بلا-ترتيب-عربي">مفتاح للترتيب</a> أجابتا عن كل حالاتنا العربية.</li>
-      <li>من يرتب بأرقام الحروف يبعد الكلمة المشكولة عن أختها، ويؤخر پ و گ بعد الياء.</li>
+      <li>مَن يرتب بأرقام الحروف يبعد الكلمة المشكولة عن أختها، ويؤخر پ و گ بعد الياء.</li>
       <li>يرتب <bdi>ls</bdi> و <bdi>PHP</bdi> و <bdi>MariaDB</bdi> الملفات المرقمة بقيمة 2 و 10، ولا يفعلون ذلك مع ٢ و ١٠.</li>
       <li>تترك المتصفحات الكلمتين المتساويتين كما جاءتا، فقد يتبدل موضعهما. احسم بينهما بنفسك.</li>
       <li>الذي يخالف قاعدة اختيار ليس مخطئا، فهي توصيتنا.</li>
     </ul>
     <h2>كيف جربنا كل برنامج</h2>
     <dl class="topics">{all.map((p) => <div><dt><bdi>{p.program}</bdi></dt><dd>{p.about.ar}. الإصدار <bdi>{p.version}</bdi>.</dd></div>)}</dl>
-    <p>جربت برنامجا آخر؟ <a href="/contribute/?project=arabic-reference&kind=result#form">أرسل لنا النتيجة</a>. و<a href="/reference/sort/use/#اختبر-برنامجك">طريقة الاختبار هنا</a>.</p>
+    <p>جرّبت برنامجا آخر؟ <a href="/contribute/?project=arabic-reference&kind=result#form">أرسل لنا النتيجة</a>. و<a href="/reference/sort/use/#اختبر-برنامجك">طريقة الاختبار هنا</a>.</p>
     </> : <>
     <h2 id="browsers">Browsers</h2>
     <p>We gave each program shuffled lists on {date} and compared its answer with the right order. “Yes” means every list of the rule passed. A dot means the program does not offer it, or we did not test it.</p>

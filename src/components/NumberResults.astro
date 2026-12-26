@@ -8,7 +8,7 @@ const all = results as unknown as Program[];
 const [readers, bases, showers] = ['read', 'base', 'show'].map((kind) => all.filter((p) => p.kind === kind));
 const lang = langOf(Astro.url.pathname);
 const say = {
-  ar: { title: 'نتائج البرامج في الأرقام والتواريخ', description: 'ما وجدناه حين كتبنا ١٢٣ في المتصفحات ولغات البرمجة وقواعد البيانات، وحين طلبنا منها أعداد كل بلد وتواريخه.', line: 'من يقرأ ١٢٣، ومن يجعلها صفرا.' },
+  ar: { title: 'نتائج البرامج في الأرقام والتواريخ', description: 'ما وجدناه حين كتبنا ١٢٣ في المتصفحات ولغات البرمجة وقواعد البيانات، وحين طلبنا منها أعداد كل بلد وتواريخه.', line: 'مَن يقرأ ١٢٣، ومَن يجعلها صفرا.' },
   en: { title: 'Arabic numbers and dates: results by program', description: 'What we found when we gave ١٢٣ to browsers, programming languages and databases, and asked them for the numbers and dates of each country.', line: 'Which programs read ١٢٣, and which make it zero.' },
 }[lang];
 const given: [string, string, string, string, boolean][] = [
@@ -44,8 +44,8 @@ const date = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', {
     <Outcomes id="number" programs={showers} />
     <h2>ما رأيناه</h2>
     <ul>
-      <li>حقل العدد في <bdi>Chromium</bdi> يسقط الأرقام العربية ساعة كتابتها، ويعد الحقل الخالي صحيحا ما لم يكن مطلوبا. وهو كذلك ولغته العربية.</li>
-      <li>ويكتب فيه <bdi>12,5</bdi> فيصير <bdi>125</bdi>.</li>
+      <li>حقل العدد في <bdi>Chromium</bdi> يسقط الأرقام العربية ساعة كتابتها، ويَعُدّ الحقل الخالي صحيحا ما لم يكن مطلوبا. وهو كذلك ولغته العربية.</li>
+      <li>ويُكتب فيه <bdi>12,5</bdi> فيصير <bdi>125</bdi>.</li>
       <li>يقرأ <bdi>Firefox</bdi> الأرقام العربية ويحولها، ويرفض فاصلة الآلاف <bdi>٬</bdi> ويخبر.</li>
       <li>ست لغات وقواعد بيانات تجعل ١٢٣ صفرا بلا خطأ: <bdi>PHP</bdi> و <bdi>Perl</bdi> و <bdi>Ruby</bdi> و <bdi>awk</bdi> و <bdi>MariaDB</bdi> و <bdi>SQLite</bdi>. وفي بعضها طريقة أخرى ترفض النص وتخبر.</li>
       <li>المتصفحان يكتبان الأعداد والتواريخ سليمة في كل حالاتنا.</li>
@@ -54,7 +54,7 @@ const date = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', {
     </ul>
     <h2>كيف جربنا كل برنامج</h2>
     <dl class="topics">{all.map((p) => <div><dt><bdi>{p.program}</bdi></dt><dd>{p.about.ar}. الإصدار <bdi>{p.version}</bdi>.</dd></div>)}</dl>
-    <p>جربت برنامجا آخر؟ <a href="/contribute/?project=arabic-reference&kind=result#form">أرسل لنا النتيجة</a>. و<a href="/reference/number/use/#اختبر-برنامجك">طريقة الاختبار هنا</a>.</p>
+    <p>جرّبت برنامجا آخر؟ <a href="/contribute/?project=arabic-reference&kind=result#form">أرسل لنا النتيجة</a>. و<a href="/reference/number/use/#اختبر-برنامجك">طريقة الاختبار هنا</a>.</p>
     </> : <>
     <h2 id="read">Reading a number: browsers and languages</h2>
     <p>We gave each program numbers as people write them on {date}, and typed them into the browsers' fields key by key. “Yes” means every case of the rule passed. A dot means the program does not offer it, or we did not test it.</p>

@@ -36,7 +36,7 @@ export const comparisons: Comparison[] = [
       { name: same('pdftotext'), value: 42.8 },
     ],
     how: {
-      ar: 'تسعة ملفات للأمم المتحدة فيها 118 ألف كلمة، لم يرها نسخ من قبل. تنشرها الأمم المتحدة بصيغة وورد أيضا، فالنص الصحيح معروف. هذه نتيجة الإصدار الأول من نسخ، والإصدار الحالي مثله على ثمانية ملفات أخرى.',
+      ar: 'تسعة ملفات للأمم المتحدة فيها 118 ألف كلمة، لم يرها نسخٌ من قبل. تنشرها الأمم المتحدة بصيغة وورد أيضا، فالنص الصحيح معروف. هذه نتيجة الإصدار الأول من نسخ، والإصدار الحالي مثله على ثمانية ملفات أخرى.',
       en: 'Nine United Nations files with 118 thousand words that Naskh had not seen before. The UN also publishes them as Word files, so the right text is known. This is the result of the first Naskh release, and the current one does equally well on eight other files.',
     },
     to: 'naskh',
@@ -51,7 +51,7 @@ export const comparisons: Comparison[] = [
       { name: same('Tesseract 5.5'), value: 61.6 },
     ],
     how: {
-      ar: 'خمسة عشر كتابا مطبوعا من ويكي مصدر، لم يرها كشف من قبل، وراجع القراء نصها. لم نحسب اختلاف الهمزة. وإن حسبناه فالنتيجة 87.2% مقابل 56.4%. جربنا Tesseract بطريقتين وأخذنا أفضلهما.',
+      ar: 'خمسة عشر كتابا مطبوعا من ويكي مصدر، لم يرها كشفٌ من قبل، وراجع القرّاء نصها. لم نحسب اختلاف الهمزة. وإن حسبناه فالنتيجة 87.2% مقابل 56.4%. جربنا Tesseract بطريقتين وأخذنا أفضلهما.',
       en: 'Fifteen printed books from Wikisource that Kashf had not seen before, with text checked by readers. Differences in hamza were not counted. When they are, the result is 87.2% against 56.4%. We ran Tesseract in two ways and kept the better one.',
     },
     to: 'kashf',
@@ -60,7 +60,7 @@ export const comparisons: Comparison[] = [
   {
     id: 'copy',
     title: { ar: 'النسخ من قارئ PDF', en: 'Copying from a PDF reader' },
-    measure: { ar: 'السطور التي خرجت كما كتبت، من 72', en: 'Lines that came out as written, out of 72' },
+    measure: { ar: 'السطور التي خرجت كما كُتبت، من 72', en: 'Lines that came out as written, out of 72' },
     of: 72,
     rows: [
       { name: same('poppler-arabic'), value: 38, ours: true },
@@ -70,7 +70,7 @@ export const comparisons: Comparison[] = [
       { name: same('PDF.js'), value: 12, note: { ar: 'في فيرفكس', en: 'in Firefox' } },
     ],
     how: {
-      ar: 'سطور صعبة عمدا، صنعتها ستة برامج، ولا نقبل السطر إلا إن خرج كما كتب تماما. نحن الأفضل هنا، لكننا ما زلنا نخطئ في نحو نصفها.',
+      ar: 'سطور صعبة عمدا، صنعتها ستة برامج، ولا نقبل السطر إلا إن خرج كما كُتب تماما. نحن الأفضل هنا، لكننا ما زلنا نخطئ في نحو نصفها.',
       en: 'Deliberately hard lines, made by six programs, and a line only counts if it comes out exactly as written. Ours is the best here, but it still gets about half of them wrong.',
     },
     to: 'poppler-arabic',
@@ -85,7 +85,7 @@ export const comparisons: Comparison[] = [
       { name: same('Ayaspell 3.5'), value: 60, note: { ar: 'القاموس الذي بنينا عليه', en: 'the dictionary we built on' } },
     ],
     how: {
-      ar: 'أخطاء حقيقية كتبها ناس لم نبن على أخطائهم. النسبة مما اكتشفه كل قاموس. وفي أربعين مقالة من ويكيبيديا وضع إملاء الخط الأحمر تحت 2.0% من الكلمات، ووضعه Ayaspell تحت 3.2%.',
+      ar: 'أخطاء حقيقية كتبها ناس لم نَبنِ على أخطائهم. النسبة مما اكتشفه كل قاموس. وفي أربعين مقالة من ويكيبيديا وضع إملاءٌ الخط الأحمر تحت 2.0% من الكلمات، ووضعه Ayaspell تحت 3.2%.',
       en: 'Real mistakes by people whose mistakes we did not build on. The share is of the mistakes each dictionary noticed. In forty Wikipedia articles Imla underlined 2.0% of the words, and Ayaspell 3.2%.',
     },
     to: 'imla',

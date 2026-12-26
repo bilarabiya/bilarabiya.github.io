@@ -10,7 +10,7 @@ export GTK_IM_MODULE=xim
 
 ويتوقف بذلك `Ctrl+Shift+U` في برامج GTK 3، وهو اختصار يكتب الحرف برقمه. ولا ينفع هذا السطر في Wayland.
 
-4. إن كان سطح مكتبك من نوع Wayland فشغل برنامج الإدخال fcitx5، وإعداده المعتاد يكفي. جربناه في sway، فكتب مفتاح «لا» حرفين في Chromium و Firefox و GTK و Qt. ولم نجربه في GNOME و KDE.
+4. إن كان سطح مكتبك من نوع Wayland فشغّل برنامج الإدخال fcitx5، وإعداده المعتاد يكفي. جربناه في sway، فكتب مفتاح «لا» حرفين في Chromium و Firefox و GTK و Qt. ولم نجربه في GNOME و KDE.
 
 5. في Vim اكتب هذا في ملف الإعداد، فتمحو Backspace الحركة وحدها، والألف وحدها من «لا»:
 
@@ -20,7 +20,7 @@ set delcombine
 
 ## إن كنت تصنع صفحة ويب
 
-1. حول الحرف القديم من مفتاح «لا» ساعة كتابته. في [editing.js](https://github.com/bilarabiya/arabic-reference/blob/main/type/examples/editing.js) دالة تفعل هذا ولا تحرك المؤشر من مكانه:
+1. حوّل الحرف القديم من مفتاح «لا» ساعة كتابته. في [editing.js](https://github.com/bilarabiya/arabic-reference/blob/main/type/examples/editing.js) دالة تفعل هذا ولا تحرك المؤشر من مكانه:
 
 ```js
 import { repair } from './editing.js';
@@ -50,7 +50,7 @@ addEventListener('keydown', (event) => {
 <input type="url" name="site" dir="ltr">
 ```
 
-4. عد الحروف بغير حركاتها، واقبل الحركات في الأسماء. واترك `maxlength` لحد واسع يحمي الخادم:
+4. عُدّ الحروف بغير حركاتها، واقبل الحركات في الأسماء. واترك `maxlength` لحد واسع يحمي الخادم:
 
 ```js
 import { count, name } from './editing.js';
@@ -61,7 +61,7 @@ field.setCustomValidity(!name(value) ? 'اكتب الاسم بالحروف' : co
 
 ## إن كنت تحفظ ما كتبه غيرك
 
-حول الحرف القديم قبل الحفظ، ففي النصوص الموجودة كثير منه:
+حوّل الحرف القديم قبل الحفظ، ففي النصوص الموجودة كثير منه:
 
 ```python
 from editing import letters
@@ -90,7 +90,7 @@ const [from, to] = word('قلم، كتاب', 1);
 
 1. لا تكتب `event.key === 'c'` وحدها، فهي لا تعمل واللوحة عربية.
 2. لا تكتب `[a-zA-Z]` في حقل الاسم، ولا `\p{L}` وحدها.
-3. لا تغير النص والكاتب يكتب. نظف نسخة للبحث.
+3. لا تغير النص والكاتب يكتب. نظّف نسخة للبحث.
 
 ## اختبر برنامجك
 
@@ -107,6 +107,6 @@ python3 check.py type ./your-adapter
 "كتبَ|"
 ```
 
-العلامة `|` مكان المؤشر، والقوسان `[ ]` حول ما حدد. الوضع `edit` مفاتيح معتادة، و`arabic` بلوحة عربية معها إنجليزية، و`only` بلوحة عربية وحدها، و`click` نقر مزدوج وجوابه الكلمة. وللدوال ثلاثة أوضاع: `fix` و`count` و`name`. أجب بـ `null` إذا لم يكن هذا في برنامجك.
+العلامة `|` مكان المؤشر، والقوسان `[ ]` حول ما حُدّد. الوضع `edit` مفاتيح معتادة، و`arabic` بلوحة عربية معها إنجليزية، و`only` بلوحة عربية وحدها، و`click` نقر مزدوج وجوابه الكلمة. وللدوال ثلاثة أوضاع: `fix` و`count` و`name`. أجب بـ `null` إذا لم يكن هذا في برنامجك.
 
-في [type.mjs](https://github.com/bilarabiya/arabic-reference/blob/main/adapters/type.mjs) و [type.py](https://github.com/bilarabiya/arabic-reference/blob/main/adapters/type.py) وصلات للبرامج التي جربناها، وفي [desk.sh](https://github.com/bilarabiya/arabic-reference/blob/main/adapters/desk.sh) سطح مكتب خفي تضغط فيه المفاتيح ولا تشغل شاشتك.
+في [type.mjs](https://github.com/bilarabiya/arabic-reference/blob/main/adapters/type.mjs) و [type.py](https://github.com/bilarabiya/arabic-reference/blob/main/adapters/type.py) وصلات للبرامج التي جربناها، وفي [desk.sh](https://github.com/bilarabiya/arabic-reference/blob/main/adapters/desk.sh) سطح مكتب خفي تُضغط فيه المفاتيح ولا تشغل شاشتك.

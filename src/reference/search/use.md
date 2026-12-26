@@ -14,7 +14,7 @@ same.compare('احمد', 'أَحْمَد') === 0
 
 ## لإيجاد الكلمة في النص وتظليلها
 
-لا بد أن تحفظ مكان كل حرف في الأصل وأنت توحده. كتبنا ذلك في ملف قصير بلغتين، يجتاز الحالات كلها إلا ما يخص [البحث بالكلمة الكاملة](/reference/search/#search-article):
+لا بد أن تحفظ مكان كل حرف في الأصل وأنت توحّده. كتبنا ذلك في ملف قصير بلغتين، يجتاز الحالات كلها إلا ما يخص [البحث بالكلمة الكاملة](/reference/search/#search-article):
 
 1. [search.js](https://github.com/bilarabiya/arabic-reference/blob/main/search/examples/search.js)
 2. [search.py](https://github.com/bilarabiya/arabic-reference/blob/main/search/examples/search.py)
@@ -29,7 +29,7 @@ find("احمد", "ذهب أَحْمَدُ اليوم")
 
 ## في SQLite
 
-لا تعرف SQLite هذه القواعد وحدها. تضيفها إضافة [يسر](/projects/yusr/sqlite/)، ومعها «ال» والحروف المتصلة:
+لا تعرف SQLite هذه القواعد وحدها. تضيفها إضافة [يُسر](/projects/yusr/sqlite/)، ومعها «ال» والحروف المتصلة:
 
 ```sql
 CREATE VIRTUAL TABLE notes USING fts5(body, tokenize = 'yusr');
@@ -62,6 +62,6 @@ python3 check.py search ./your-adapter
 {"mode": "forgiving", "query": "احمد", "text": "ذهب أحمد اليوم"}
 ```
 
-وتجيب بسطر واحد: مواضع ما وجدت، مثل `[[4,8]]`، تعد بالحروف من الصفر ولا يدخل فيها الموضع الأخير. ويكفي `true` أو `false` إن كان برنامجك لا يعرف المواضع، و `null` إن لم يكن فيه هذا الوضع. والأوضاع ثلاثة: `forgiving` متسامح، و `strict` دقيق، و `words` للكلمة الكاملة.
+وتجيب بسطر واحد: مواضع ما وجدت، مثل `[[4,8]]`، تُعدّ بالحروف من الصفر ولا يدخل فيها الموضع الأخير. ويكفي `true` أو `false` إن كان برنامجك لا يعرف المواضع، و `null` إن لم يكن فيه هذا الوضع. والأوضاع ثلاثة: `forgiving` متسامح، و `strict` دقيق، و `words` للكلمة الكاملة.
 
 ابدأ بالأساسي وحده إن شئت: `python3 check.py search --level basic ./your-adapter`. وأضف `--whole` إن كان برنامجك لا يبحث إلا عن كلمات كاملة. أما قواعد الاختيار فيذكرها التقرير ولا يحسبها خطأ. وفي مجلد [adapters](https://github.com/bilarabiya/arabic-reference/tree/main/adapters) وصلات جاهزة تنقل عنها.

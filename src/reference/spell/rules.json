@@ -64,7 +64,7 @@
     },
     "words": {
       "title": {
-        "ar": "عد الكلمات في ويكيبيديا العربية",
+        "ar": "عَدّ الكلمات في ويكيبيديا العربية",
         "en": "Words counted in the Arabic Wikipedia"
       },
       "url": "https://github.com/bilarabiya/imla/blob/main/words/SOURCES.md"
@@ -85,7 +85,7 @@
         "en": "كِتَابٌ is as correct as كتاب. The checker looks at the letters and leaves the marks alone."
       },
       "why": {
-        "ar": "القواميس تحفظ الكلمات بلا حركات. فمن قارنها كما كتبت وضع الخط الأحمر تحت كل آية وبيت شعر.",
+        "ar": "القواميس تحفظ الكلمات بلا حركات. فمَن قارنها كما كُتبت وضع الخط الأحمر تحت كل آية وبيت شعر.",
         "en": "Dictionaries keep words without marks. A checker that compares them as typed underlines every verse and poem."
       },
       "examples": [],
@@ -105,7 +105,7 @@
       },
       "short": "كتـــاب",
       "rule": {
-        "ar": "لا يعد خطأ: التطويل، والحروف الخفية، وأشكال الحروف القديمة، والهمزة المخزنة وحدها بعد حرفها.",
+        "ar": "لا يُعَدّ خطأ: التطويل، والحروف الخفية، وأشكال الحروف القديمة، والهمزة المخزنة وحدها بعد حرفها.",
         "en": "None of these is a mistake: tatweel, hidden characters, old letter shapes, and a hamza stored on its own after its letter."
       },
       "why": {
@@ -125,7 +125,7 @@
       "level": "basic",
       "group": "accept",
       "title": {
-        "ar": "، ؛ ؟ خارج الكلمة، والأرقام لا تدقق",
+        "ar": "، ؛ ؟ خارج الكلمة، والأرقام لا تُدقَّق",
         "en": "، ؛ ؟ are outside the word, and numbers are not checked"
       },
       "short": "كتاب،",
@@ -134,7 +134,7 @@
         "en": "A word ends at the Arabic comma, its sisters and brackets. Numbers and dates are never underlined."
       },
       "why": {
-        "ar": "إن حسبت الفاصلة من الكلمة صارت كل كلمة قبلها خطأ.",
+        "ar": "إن حُسبت الفاصلة من الكلمة صارت كل كلمة قبلها خطأ.",
         "en": "If the comma counts as part of the word, every word before a comma becomes a mistake."
       },
       "examples": [],
@@ -171,12 +171,12 @@
       "level": "basic",
       "group": "accept",
       "title": {
-        "ar": "العربية تدقق بالعربية",
+        "ar": "العربية تُدقَّق بالعربية",
         "en": "Arabic is checked as Arabic"
       },
       "short": "في Firefox",
       "rule": {
-        "ar": "تدقق الكلمة العربية بقاموس عربي وإن كان البرنامج بالإنجليزية أو كان في السطر كلام بلغة أخرى.",
+        "ar": "تُدقَّق الكلمة العربية بقاموس عربي وإن كان البرنامج بالإنجليزية أو كان في السطر كلام بلغة أخرى.",
         "en": "An Arabic word is checked with an Arabic dictionary, even when the program is in English or the line has another language in it."
       },
       "why": {
@@ -203,7 +203,7 @@
         "en": "Do not refuse a real word because it looks like a common slip. علية is an attic, not a slip for عليه (on him), and كأن (as if) is not كان (was)."
       },
       "why": {
-        "ar": "من كتب الكلمة النادرة قصدها. وخط أحمر تحت كلمة صحيحة يعلم الناس ألا يصدقوا المدقق.",
+        "ar": "مَن كتب الكلمة النادرة قصدها. وخط أحمر تحت كلمة صحيحة يُعلّم الناس ألا يصدقوا المدقق.",
         "en": "Whoever writes a rare word means it. A red line under a correct word teaches people to ignore the checker."
       },
       "examples": [],
@@ -223,11 +223,11 @@
       },
       "short": "مسؤول، مسئول",
       "rule": {
-        "ar": "تقبل «مسؤول» و«مسئول»، و«شؤون» و«شئون»، و«مئة» و«مائة». ولا تصحح إحداهما إلى الأخرى.",
+        "ar": "تُقبل «مسؤول» و«مسئول»، و«شؤون» و«شئون»، و«مئة» و«مائة». ولا تُصحَّح إحداهما إلى الأخرى.",
         "en": "Accept مسؤول and مسئول (responsible), شؤون and شئون (affairs), مئة and مائة (hundred). Never correct one into the other."
       },
       "why": {
-        "ar": "تستعمل الصورتان كلتاهما في نصوص محررة. وفي ويكيبيديا العربية «مسؤول» أكثر من «مسئول» بنحو عشر مرات، و«مائة» أكثر من «مئة».",
+        "ar": "تُستعمل الصورتان كلتاهما في نصوص محررة. وفي ويكيبيديا العربية «مسؤول» أكثر من «مسئول» بنحو عشر مرات، و«مائة» أكثر من «مئة».",
         "en": "Both appear in edited text. In the Arabic Wikipedia مسؤول is about ten times as common as مسئول, and مائة is more common than مئة."
       },
       "examples": [],
@@ -241,16 +241,16 @@
       "level": "choice",
       "group": "accept",
       "title": {
-        "ar": "موضع التنوين لا يعد خطأ",
+        "ar": "موضع التنوين لا يُعَدّ خطأ",
         "en": "Either place for tanween is accepted"
       },
       "short": "شكرًا، شكراً",
       "rule": {
-        "ar": "تقبل «شكرًا» والتنوين قبل الألف، و«شكراً» وهو عليها.",
+        "ar": "تُقبل «شكرًا» والتنوين قبل الألف، و«شكراً» وهو عليها.",
         "en": "Accept the mark before the final alef and on it."
       },
       "why": {
-        "ar": "الناس على الوجهين، والحروف واحدة. ومن اختار وجها لمجلته فلها دليل أسلوبها.",
+        "ar": "الناس على الوجهين، والحروف واحدة. ومَن اختار وجها لمجلته فلها دليل أسلوبها.",
         "en": "People write both, and the letters are the same. A magazine that prefers one has its own style guide for that."
       },
       "examples": [],
@@ -269,7 +269,7 @@
       },
       "short": "ڤيديو",
       "rule": {
-        "ar": "تقبل «ڤيديو» كما تقبل «فيديو»، و«پاريس» كما تقبل «باريس». ولا يوضع الخط بسبب الحرف وحده.",
+        "ar": "تُقبل «ڤيديو» كما تُقبل «فيديو»، و«پاريس» كما تُقبل «باريس». ولا يوضع الخط بسبب الحرف وحده.",
         "en": "Accept ڤيديو like فيديو (video), and پاريس like باريس (Paris). The letter alone is no reason for a line."
       },
       "why": {
@@ -296,7 +296,7 @@
         "en": "Underline الانسان, الى and أستخدام. A search forgives these. A spelling check points them out."
       },
       "why": {
-        "ar": "هذا أكثر أخطاء الكتابة: 55% من الأخطاء التي عددناها. ومن شغل المدقق يريد أن يعرفها.",
+        "ar": "هذا أكثر أخطاء الكتابة: 55% من الأخطاء التي عدَدناها. ومَن شغّل المدقق يريد أن يعرفها.",
         "en": "This is the most common mistake in writing: 55% of the ones we counted. Someone who turns on a checker wants to know."
       },
       "examples": [],
@@ -316,11 +316,11 @@
       },
       "short": "المدرسه",
       "rule": {
-        "ar": "قبل أي اقتراح آخر، جرب همزة الألف، ثم ي و ى في آخر الكلمة، ثم ة و ه.",
+        "ar": "قبل أي اقتراح آخر، جرّب همزة الألف، ثم ي و ى في آخر الكلمة، ثم ة و ه.",
         "en": "Before any other suggestion, try the hamza of the alef, then final ي and ى, then ة and ه."
       },
       "why": {
-        "ar": "هذه الثلاثة 81% من الأخطاء التي عددناها. ومدقق يجرب حذف الحروف أولا يعرض كلمات غريبة قبل الصواب.",
+        "ar": "هذه الثلاثة 81% من الأخطاء التي عدَدناها. ومدقق يجرب حذف الحروف أولا يعرض كلمات غريبة قبل الصواب.",
         "en": "These three make up 81% of the mistakes we counted. A checker that first tries removing letters shows odd words before the right one."
       },
       "examples": [],
@@ -340,11 +340,11 @@
       },
       "short": "لاكن",
       "rule": {
-        "ar": "«لاكن» تصحح إلى «لكن»، و«هاذا» إلى «هذا»، و«شيئ» إلى «شيء». احفظ هذه في قائمة قصيرة.",
+        "ar": "«لاكن» تُصحَّح إلى «لكن»، و«هاذا» إلى «هذا»، و«شيئ» إلى «شيء». احفظ هذه في قائمة قصيرة.",
         "en": "Correct لاكن to لكن (but), هاذا to هذا (this) and شيئ to شيء (thing). Keep these in a short list."
       },
       "why": {
-        "ar": "الكاتب يكتب ما يسمع، والمد في هذه الكلمات ينطق ولا يكتب. وحساب الشبه وحده لا يصل إلى الصواب دائما.",
+        "ar": "الكاتب يكتب ما يسمع، والمد في هذه الكلمات يُنطق ولا يُكتب. وحساب الشبه وحده لا يصل إلى الصواب دائما.",
         "en": "People write what they hear, and the long vowel in these words is spoken but not written. Measuring likeness alone does not always find the right word."
       },
       "examples": [],
@@ -364,7 +364,7 @@
       },
       "short": "والانسان",
       "rule": {
-        "ar": "«والانسان» تصحح إلى «والإنسان»، لا إلى «الإنسان».",
+        "ar": "«والانسان» تُصحَّح إلى «والإنسان»، لا إلى «الإنسان».",
         "en": "Correct والانسان (and the human) to والإنسان, not to الإنسان."
       },
       "why": {
@@ -382,12 +382,12 @@
       "level": "forgiving",
       "group": "correct",
       "title": {
-        "ar": "المسافة الناقصة تقترح",
+        "ar": "المسافة الناقصة تُقترح",
         "en": "A missing space is suggested"
       },
       "short": "عبدالله",
       "rule": {
-        "ar": "«عبدالله» تصحح إلى «عبد الله»، و«انشاءالله» إلى «إن شاء الله».",
+        "ar": "«عبدالله» تُصحَّح إلى «عبد الله»، و«انشاءالله» إلى «إن شاء الله».",
         "en": "Correct عبدالله to عبد الله (Abdullah), and انشاءالله to إن شاء الله (God willing)."
       },
       "why": {
@@ -405,12 +405,12 @@
       "level": "forgiving",
       "group": "correct",
       "title": {
-        "ar": "الحرف المكرر للمد يرد إلى أصله",
+        "ar": "الحرف المكرر للمد يُردّ إلى أصله",
         "en": "Letters repeated for emphasis are reduced"
       },
       "short": "جدااا",
       "rule": {
-        "ar": "«جدااا» تصحح إلى «جدا»، و«جميييل» إلى «جميل».",
+        "ar": "«جدااا» تُصحَّح إلى «جدا»، و«جميييل» إلى «جميل».",
         "en": "Correct جدااا to جدا (very), and جميييل to جميل (beautiful)."
       },
       "why": {
@@ -436,7 +436,7 @@
         "en": "Offer only words your dictionary accepts and a reader would know. If there are none, say so."
       },
       "why": {
-        "ar": "من لا يثق بإملائه يختار من القائمة. فإن كان فيها ما ليس كلمة كتب خطأ جديدا.",
+        "ar": "مَن لا يثق بإملائه يختار من القائمة. فإن كان فيها ما ليس كلمة كتب خطأ جديدا.",
         "en": "People who are unsure of their spelling choose from the list. A word that does not exist becomes a new mistake."
       },
       "examples": [],
@@ -450,7 +450,7 @@
       "level": "choice",
       "group": "correct",
       "title": {
-        "ar": "ما يتوقف على الجملة يعرض على أنه احتمال",
+        "ar": "ما يتوقف على الجملة يُعرض على أنه احتمال",
         "en": "A mistake that depends on the sentence is shown as a possibility"
       },
       "rule": {
@@ -458,7 +458,7 @@
         "en": "إن and أن, or على (on) and علي (Ali), are all correct words. If your program points at them, use another colour and ask instead of stating."
       },
       "why": {
-        "ar": "نحو ربع الأخطاء التي عددناها يقبله قاموس يفحص الكلمة وحدها، وأكثره كلمة صحيحة في غير موضعها. والمخطئ هنا قد يكون البرنامج.",
+        "ar": "نحو ربع الأخطاء التي عدَدناها يقبله قاموس يفحص الكلمة وحدها، وأكثره كلمة صحيحة في غير موضعها. والمخطئ هنا قد يكون البرنامج.",
         "en": "A dictionary that checks single words accepts about a quarter of the mistakes we counted, mostly because the result is another real word. Here the program may be the one that is wrong."
       },
       "examples": [],
@@ -495,16 +495,16 @@
       "level": "forgiving",
       "group": "program",
       "title": {
-        "ar": "الكلمة التي يضيفها الكاتب تقبل بما يتصل بها",
+        "ar": "الكلمة التي يضيفها الكاتب تُقبل بما يتصل بها",
         "en": "A word the user adds is accepted with what joins it"
       },
       "short": "نيوفيم، ونيوفيم",
       "rule": {
-        "ar": "من أضاف «نيوفيم» قبلت منه «ونيوفيم» و«بنيوفيم»، ومشكولة أيضا.",
+        "ar": "مَن أضاف «نيوفيم» قُبلت منه «ونيوفيم» و«بنيوفيم»، ومشكولة أيضا.",
         "en": "Someone who adds نيوفيم (Neovim) can then write ونيوفيم (and Neovim), بنيوفيم (with Neovim), and the word with marks."
       },
       "why": {
-        "ar": "الاسم في العربية لا يبقى وحده. وإن لم يقبل إلا كما أضيف أضافه الكاتب خمس مرات.",
+        "ar": "الاسم في العربية لا يبقى وحده. وإن لم يُقبل إلا كما أُضيف أضافه الكاتب خمس مرات.",
         "en": "A name in Arabic rarely stands alone. If only the exact form is accepted, the writer has to add it five times."
       },
       "examples": [],
@@ -526,7 +526,7 @@
         "en": "Draw the line below the dots of ب and ي, not over them. Lay the list of suggestions out from right to left."
       },
       "why": {
-        "ar": "النقطة هي الفرق بين حرف وحرف. ومن يبحث عن خطئه يحتاج أن يراها.",
+        "ar": "النقطة هي الفرق بين حرف وحرف. ومَن يبحث عن خطئه يحتاج أن يراها.",
         "en": "A dot is the difference between one letter and another. Someone looking for a mistake needs to see it."
       },
       "examples": [],

@@ -6,7 +6,7 @@ import results from '../reference/search/results.json';
 
 const lang = langOf(Astro.url.pathname);
 const say = {
-  ar: { title: 'نتائج البرامج في البحث', description: 'ما وجدناه حين جربنا قواعد البحث العربي على ICU و Chromium و SQLite و ripgrep ويسر.', line: 'ما يلقاه من يبحث بالعربية في برامج يستعملها الناس.' },
+  ar: { title: 'نتائج البرامج في البحث', description: 'ما وجدناه حين جربنا قواعد البحث العربي على ICU و Chromium و SQLite و ripgrep ويُسر.', line: 'ما يلقاه مَن يبحث بالعربية في برامج يستعملها الناس.' },
   en: { title: 'Arabic search results by program', description: 'What we found when we ran the Arabic search rules on ICU, Chromium, SQLite, ripgrep and yusr.', line: 'What people searching in Arabic meet in programs they use.' },
 }[lang];
 const date = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(results[0].date));
@@ -21,14 +21,14 @@ const date = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', {
     <h2>كيف نقرأ الجدول</h2>
     <ul>
       <li>البرنامج الذي يخالف قاعدة اختيار ليس مخطئا، فهي توصيتنا.</li>
-      <li>الذي لا يجد شيئا ينجح بطبعه في القواعد التي تمنع المساواة، مثل «للتسامح حد»، فاقرأ «نعم» فيها مع بقية السطور.</li>
-      <li><bdi>SQLite</bdi> و <bdi>ripgrep</bdi> لا يزعمان دعم هذه القواعد، وهما من أنفع البرامج. أردنا أن نعرف ما يلقاه من يبحث بالعربية فيهما.</li>
+      <li>الذي لا يجد شيئا ينجح بطبعه في القواعد التي تمنع المساواة، مثل «للتسامح حدّ»، فاقرأ «نعم» فيها مع بقية السطور.</li>
+      <li><bdi>SQLite</bdi> و <bdi>ripgrep</bdi> لا يزعمان دعم هذه القواعد، وهما من أنفع البرامج. أردنا أن نعرف ما يلقاه مَن يبحث بالعربية فيهما.</li>
     </ul>
     <h2>كيف جربنا كل برنامج</h2>
     <dl class="topics">
       {results.map((p) => <div><dt><bdi>{p.program}</bdi></dt><dd>{p.about.ar}. الإصدار <bdi>{p.version}</bdi>.{p.whole && ' لا يبحث إلا عن كلمات كاملة، فتركنا الحالات التي تقع داخل كلمة.'}</dd></div>)}
     </dl>
-    <p>جربت برنامجا آخر؟ <a href="/contribute/?project=arabic-reference&kind=result#form">أرسل لنا النتيجة</a>. و<a href="/reference/search/use/#اختبر-برنامجك">طريقة الاختبار هنا</a>.</p>
+    <p>جرّبت برنامجا آخر؟ <a href="/contribute/?project=arabic-reference&kind=result#form">أرسل لنا النتيجة</a>. و<a href="/reference/search/use/#اختبر-برنامجك">طريقة الاختبار هنا</a>.</p>
     </> : <>
     <h2>How to read the table</h2>
     <ul>

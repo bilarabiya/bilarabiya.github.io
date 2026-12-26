@@ -35,7 +35,7 @@ create collation arabic_people (provider = icu, locale = 'ar-u-ka-shifted');
 
 ## إن كانت قاعدتك بلا ترتيب عربي
 
-ليس في SQLite ولا في MariaDB ترتيب عربي. فاحفظ مع كل اسم مفتاحا للترتيب، ورتب به. وهذه شفرة قصيرة تصنعه، بلغتين: [sorting.py](https://github.com/bilarabiya/arabic-reference/blob/main/sort/examples/sorting.py) و [sorting.js](https://github.com/bilarabiya/arabic-reference/blob/main/sort/examples/sorting.js)، ومعهما الجدول [letters.json](https://github.com/bilarabiya/arabic-reference/blob/main/sort/letters.json).
+ليس في SQLite ولا في MariaDB ترتيب عربي. فاحفظ مع كل اسم مفتاحا للترتيب، ورتّب به. وهذه شفرة قصيرة تصنعه، بلغتين: [sorting.py](https://github.com/bilarabiya/arabic-reference/blob/main/sort/examples/sorting.py) و [sorting.js](https://github.com/bilarabiya/arabic-reference/blob/main/sort/examples/sorting.js)، ومعهما الجدول [letters.json](https://github.com/bilarabiya/arabic-reference/blob/main/sort/letters.json).
 
 ```python
 from sorting import key
@@ -53,17 +53,17 @@ base.executemany("update people set place = ? where id = ?", [(key(name), id) fo
 base.execute("select name from people order by place")
 ```
 
-في MariaDB اجعل العمود `utf8mb4_bin`. وإذا تغير الاسم فغير مفتاحه. وفي الشفرة أيضا `heading` تعطيك [عنوان الحرف](/reference/sort/#sort-heading) لكل اسم. وهي للعربية وحدها، أما الفارسية والأردية فخذهما من ICU.
+في MariaDB اجعل العمود `utf8mb4_bin`. وإذا تغير الاسم فغيّر مفتاحه. وفي الشفرة أيضا `heading` تعطيك [عنوان الحرف](/reference/sort/#sort-heading) لكل اسم. وهي للعربية وحدها، أما الفارسية والأردية فخذهما من ICU.
 
 ## إن كنت تعرض قائمة لقارئ
 
-1. رتب بلغة القارئ، لا بلغة الخادم.
+1. رتّب بلغة القارئ، لا بلغة الخادم.
 2. إن أهملت «ال»، فاحفظ لكل اسم أين يبدأ ترتيبه، ولا تحذفها بالتخمين.
 3. اجعل ترتيب العناوين هو ترتيب الأسماء نفسه.
 
 ## ما ينبغي تجنبه
 
-1. لا تغير الاسم المحفوظ ليترتب. غير المفتاح وحده.
+1. لا تغير الاسم المحفوظ ليترتب. غيّر المفتاح وحده.
 2. لا تظن أن ضبط لغة النظام على العربية يكفي. جربناه على لينكس فلم يتغير شيء.
 3. لا تستعمل ترتيب البحث مكان ترتيب القوائم. ما يتساوى في البحث قد يتباعد هنا.
 
@@ -75,7 +75,7 @@ cd arabic-reference
 python3 check.py sort ./your-adapter
 ```
 
-لا تحتاج إلا إلى بايثون. تقرأ وصلتك في كل سطر قائمة، وتجيب بها مرتبة:
+لا تحتاج إلا إلى بايثون. تقرأ وصلتك في كل سطر قائمة، وتجيب بها مرتّبة:
 
 ```json
 {"mode": "list", "language": "ar", "list": ["قلم", "احمد", "باب", "أحمد"]}
