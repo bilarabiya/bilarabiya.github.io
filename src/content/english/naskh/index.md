@@ -60,7 +60,7 @@ On Linux one command does it with [Dabt](/en/projects/dabt/): `dabt add pdf`.
 Or download the ready made version from the [releases page](https://github.com/bilarabiya/naskh/releases). It is for 64 bit Intel and AMD computers, and runs on any Linux distribution.
 
 ```sh
-tar xzf naskh-0.2.1-x86_64.tar.gz
+tar xzf naskh-0.2.2-x86_64.tar.gz
 mkdir -p ~/.local/bin
 cp naskh/naskh ~/.local/bin/
 ```

@@ -68,7 +68,7 @@ alt: صفحة في كروم تنسخ فتلصق حروفا مبعثرة في ل�
 أو نزل النسخة الجاهزة من [صفحة الإصدارات](https://github.com/bilarabiya/naskh/releases). هي لأجهزة إنتل و AMD ذات 64 بت، وتعمل على أي توزيعة لينكس.
 
 ```sh
-tar xzf naskh-0.2.1-x86_64.tar.gz
+tar xzf naskh-0.2.2-x86_64.tar.gz
 mkdir -p ~/.local/bin
 cp naskh/naskh ~/.local/bin/
 ```
