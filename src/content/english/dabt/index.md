@@ -1,7 +1,7 @@
 ---
 title: Dabt, Arabic on Linux in one command
 line: One command that sets up Arabic on Linux and adds what is missing
-works: Arch, Debian and Fedora, with Python 3.9 or later
+works: Ubuntu, Debian, Fedora and Arch, with Python 3.9 or later
 license: MIT
 alt: A terminal shows Arabic backwards, so Dabt opens its report in the browser and adds a terminal that shows it joined and in order
 ---
@@ -64,11 +64,34 @@ What matters most is what it does not do. It changes nothing before asking, neve
 
 ## Installing
 
-With [pipx](https://pipx.pypa.io):
+Start with the line for your system. It installs [pipx](https://pipx.pypa.io), which downloads and updates Dabt.
+
+Ubuntu and Debian:
 
 ```sh
+sudo apt install pipx git
+```
+
+Fedora:
+
+```sh
+sudo dnf install pipx git
+```
+
+Arch:
+
+```sh
+sudo pacman -S python-pipx git
+```
+
+Then, on any system:
+
+```sh
+pipx ensurepath
 pipx install git+https://github.com/bilarabiya/dabt
 ```
+
+Open a new terminal window and type `dabt --en`.
 
 Or try it without installing:
 
@@ -82,7 +105,7 @@ It writes in Arabic. Add `--en` to any command for English.
 
 ## Using it
 
-1. `dabt` checks and changes nothing.
+1. `dabt` checks and changes nothing. The first time, it asks whether your terminal shows Arabic correctly and remembers the answer. `dabt --ask` asks again.
 2. `dabt fix` repairs, and asks before every change.
 3. `dabt add` shows what can be added, and asks about each one.
 4. `dabt remove` takes away what you added, and `dabt update` brings newer versions, of Dabt itself too.
@@ -117,7 +140,7 @@ Dabt connects to the internet only when you add or update something or agree to 
 1. Programs that draw Arabic by themselves need a repair of their own, which Dabt does not do.
 2. It adds nothing to LibreOffice or Firefox installed from Flatpak or Snap.
 3. Firefox sees the dictionary after you log out and in.
-4. On systems other than Arch, Debian and Fedora the check works, but it does not know the commands that install what is missing.
+4. On systems other than Ubuntu, Debian, Fedora and Arch the check works, but it does not know the commands that install what is missing.
 5. A font rule of your own may win over its rule. It then shows you your file and leaves it as it is.
 6. It cannot see the keyboard on some Wayland desktops.
 7. On Fedora, the added terminal leaves an empty space for colour emoji.

@@ -4,6 +4,7 @@ import Rule from '../components/Rule.astro';
 import Demo from '../components/Demo.astro';
 import Clip from '../components/Clip.astro';
 import Bars from '../components/Bars.astro';
+import Start from '../components/Start.astro';
 import Pair from '../components/Pair.astro';
 import { front } from '../compare';
 import { desktops } from '../pictures';
@@ -21,6 +22,7 @@ const troubles = [
     <h1>بالعربية</h1>
     <Rule />
     <p>العربية تعمل على حاسوبك كما ينبغي</p>
+    <p class="go"><a class="button" href="#start">أصلح العربية على جهازك</a></p>
   </section>
   <Demo />
 
@@ -55,6 +57,8 @@ const troubles = [
       }
     </ul>
   </section>
+
+  <Start />
 
   <section class="measured">
     <h2>قسناها بغيرها</h2>

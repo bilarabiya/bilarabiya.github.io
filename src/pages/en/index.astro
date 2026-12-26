@@ -1,0 +1,37 @@
+---
+import Page from '../../layouts/Page.astro';
+import Rule from '../../components/Rule.astro';
+import Clip from '../../components/Clip.astro';
+import Start from '../../components/Start.astro';
+import { address, englishOf, projects } from '../../projects';
+
+const shown = projects.flatMap((p) => {
+  const text = englishOf(p)?.data;
+  return text ? [{ to: `/en${address(p)}`, clip: p.data.clip, name: text.title.split(',')[0], line: text.line, alt: text.alt ?? '' }] : [];
+});
+---
+
+<Page description="Free programs and research that make Arabic work on computers the way it should: joined, in order, and found by search however it was written." other="/">
+  <header class="title" slot="cover">
+    <h1 lang="ar">بالعربية</h1>
+    <Rule />
+    <p>Arabic on your computer, working the way it should</p>
+  </header>
+
+  <Start lang="en" />
+
+  <section class="list">
+    <h2>What we made</h2>
+    <ul>
+      {shown.map((p) => (
+        <li>
+          <Clip name={p.clip} alt={p.alt} to={p.to} />
+          <a href={p.to}>
+            <bdi class="name">{p.name}</bdi>
+            <span>{p.line}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Page>

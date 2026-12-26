@@ -69,7 +69,7 @@ const links = en ? [
     <a class="skip" href="#content">{en ? 'Skip to content' : 'إلى المحتوى'}</a>
     <div class="cover">
     <header class="top">
-      <a class="home" href="/" aria-label={en ? 'Bilarabiya, home page in Arabic' : 'بالعربية، الصفحة الأولى'}><Logo /></a>
+      <a class="home" href={en ? '/en/' : '/'} aria-label={en ? 'Bilarabiya, home page' : 'بالعربية، الصفحة الأولى'}><Logo /></a>
       <div class="tools">
       <button id="menu" type="button" popovertarget="links" aria-label={en ? 'Menu' : 'القائمة'}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="one" d="M4 8.500h16" /><path class="two" d="M4 15.500h16" /></svg>
@@ -95,13 +95,13 @@ const links = en ? [
     <footer>
       <div class="map">
         <div class="us">
-          <a class="home" href="/" aria-label="Bilarabiya, home page in Arabic"><Logo /></a>
+          <a class="home" href="/en/" aria-label="Bilarabiya, home page"><Logo /></a>
           <p>Bilarabiya makes Arabic work on computers the way it should. Free programs, with source code open to anyone who wants to read or change it.</p>
         </div>
         <nav aria-label="Browse">
           <h2>Browse</h2>
           <ul>
-            <li><a href="/en/projects/dabt/">Dabt</a></li>
+            <li><a href="/en/">Programs</a></li>
             <li><a href="/en/reference/search/">Reference</a></li>
           </ul>
         </nav>
@@ -115,7 +115,7 @@ const links = en ? [
       </div>
       <div class="rights">
         <p>© {new Date().getFullYear()} Bilarabiya</p>
-        <p>{path.startsWith('/en/projects/') ? 'Each program has its own free license, shown on its page.' : 'The text is under CC BY 4.0, the code and tests under MIT.'}</p>
+        <p>{path === '/en/' || path.startsWith('/en/projects/') ? 'Each program has its own free license, shown on its page.' : 'The text is under CC BY 4.0, the code and tests under MIT.'}</p>
       </div>
     </footer>
     ) : (

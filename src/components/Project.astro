@@ -110,6 +110,8 @@ const slug = project.data.repo.split('/').pop();
 </Page>
 
 <script>
+  import '../copy';
+
   const en = document.documentElement.lang === 'en';
   const caption = (p: Element | null, word: string) => {
     const em = p?.querySelector(':scope > em:only-child');
@@ -148,25 +150,5 @@ const slug = project.data.repo.split('/').pop();
     figure.append(stage, words);
     first.before(figure);
     for (const old of [first, said, second, then]) old.remove();
-  }
-
-  for (const pre of document.querySelectorAll<HTMLElement>('.prose pre')) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    const copy = en ? 'Copy' : 'نسخ';
-    button.textContent = copy;
-    button.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(pre.textContent?.trimEnd() ?? '');
-        button.textContent = en ? 'Copied' : 'تم النسخ';
-      } catch {
-        button.textContent = en ? 'Could not copy' : 'تعذر النسخ';
-      }
-      setTimeout(() => (button.textContent = copy), 1600);
-    });
-    const frame = document.createElement('div');
-    frame.className = 'code';
-    pre.replaceWith(frame);
-    frame.append(pre, button);
   }
 </script>

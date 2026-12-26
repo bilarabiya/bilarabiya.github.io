@@ -136,6 +136,24 @@ input[aria-invalid='true'] { border-color: var(--wrong); }
   .list li:last-child:nth-child(odd) .name { margin-top: 0; }
 }
 
+.hero .go { margin-top: 1.75rem; }
+.hero .button { background: var(--gold-deep); color: #1d2b2f; }
+.hero .button:hover { background: var(--on-deep); }
+.start { width: min(100% - 2.5rem, var(--wide)); margin: 4.5rem auto; display: grid; grid-template-columns: 1fr 1.7fr; gap: 1.5rem 3.5rem; scroll-margin-top: 2rem; }
+.start > div { min-width: 0; }
+.start h2 { font: 400 2.5rem/1.7 var(--hand); }
+.start fieldset { border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.start legend { padding: 0; font-size: 1.0625rem; color: var(--soft); }
+.start label { cursor: pointer; }
+.start input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.start label span { border-bottom: 2px solid transparent; padding-block: 0.2rem; }
+.start input:checked + span { border-color: var(--gold); font-weight: 600; }
+.start input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 3px; }
+.start .code { margin-block: 1rem; }
+.start .code pre { padding-top: 2.6rem; font-size: 1rem; }
+.steps { display: none; }
+.start:has([value='ubuntu']:checked) [data-system='ubuntu'], .start:has([value='fedora']:checked) [data-system='fedora'], .start:has([value='arch']:checked) [data-system='arch'] { display: block; }
+
 .call {
   width: min(100% - 2.5rem, var(--wide));
   margin: 4.5rem auto;
@@ -236,15 +254,13 @@ input[aria-invalid='true'] { border-color: var(--wrong); }
 .prose img { display: block; width: 100%; height: auto; }
 .prose p:has(> img) { margin-block: 2rem; }
 .prose p:has(> img) + p > em:only-child { display: block; text-align: center; font-style: normal; font-size: 1rem; color: var(--soft); margin-top: -1.25rem; }
-.prose code { font-family: var(--code); font-size: 0.86em; font-variant-ligatures: none; }
+.prose code, .start code, .start pre { font-family: var(--code); font-size: 0.86em; font-variant-ligatures: none; }
 .prose :not(pre) > code { unicode-bidi: plaintext; overflow-wrap: anywhere; background: var(--raised); padding: 0.1em 0.4em; border-radius: 4px; }
 
 .code { position: relative; margin-block: 1.5rem; }
-.prose pre { direction: ltr; text-align: left; overflow-x: auto; padding: 1.1rem 1.25rem; border-radius: 6px; font-size: 1.0625rem; line-height: 1.9; background: var(--raised) !important; tab-size: 4; }
-.code button { position: absolute; top: 0.45rem; right: 0.5rem; border: 0; background: var(--raised); color: var(--soft); font: 400 0.95rem/1.8 var(--text); padding: 0 0.6rem; cursor: pointer; opacity: 0; transition: opacity 0.2s; }
-.code:hover button, .code button:focus-visible { opacity: 1; }
+.prose pre, .start pre { direction: ltr; text-align: left; overflow-x: auto; padding: 1.1rem 1.25rem; border-radius: 6px; font-size: 1.0625rem; line-height: 1.9; background: var(--raised) !important; tab-size: 4; }
+.code button { position: absolute; top: 0.45rem; right: 0.5rem; border: 0; background: var(--raised); color: var(--soft); font: 400 0.95rem/1.8 var(--text); padding: 0 0.6rem; cursor: pointer; }
 .code button:hover { color: var(--ink); }
-@media (hover: none) { .code button { opacity: 1; } }
 
 .astro-code, .astro-code span { color: light-dark(var(--shiki-light), var(--shiki-dark)); }
 
@@ -539,7 +555,7 @@ footer { background: var(--deep); color: var(--on-deep); font-size: 1.0625rem; }
 .map h2 { font-size: 1.0625rem; font-weight: 600; color: var(--gold-deep); }
 
 @media (max-width: 56rem) {
-  .lead, .troubles li, .call, .shelf article, .body, .reference { grid-template-columns: minmax(0, 1fr); }
+  .lead, .troubles li, .start, .call, .shelf article, .body, .reference { grid-template-columns: minmax(0, 1fr); }
   .lead h2 { grid-row: auto; }
   .body aside { position: static; }
   .body dl { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; }

@@ -44,7 +44,14 @@ The United Nations publishes its documents both as PDF and as Word files, so the
 3. PDFium, the engine in Chrome: 44.3%, and arafix the same.
 4. pdftotext: 42.8%.
 
-We then took six more new documents, and it got 99.6%. Those are the results of the first version. After writing it again, we measured both versions on eight documents neither had seen, with 49,000 words, and both got 99.9%. All of these come from one publisher. Files from other publishers have no correct text to measure against, so we read some of their pages and compared them with their pictures.
+We then took six more new documents, and it got 99.6%. Those are the results of the first version. After writing it again, we measured both versions on eight documents neither had seen, with 49,000 words, and both got 99.9%. All of these come from one publisher, and were made by Word.
+
+Version 0.2.0 made many mistakes in files made by LibreOffice, and version 0.2.1 repairs that. We took real Arabic Word files from the web and had LibreOffice turn them into PDF:
+
+1. In common fonts, 66 files: 98.3%, up from 95.5%.
+2. In the Noto fonts, which Fedora uses for Arabic, 38 files: 99.3%, up from 74.7%.
+
+Files from other publishers have no correct text to measure against, so we read some of their pages and compared them with their pictures.
 
 ## Installing
 
@@ -53,7 +60,7 @@ On Linux one command does it with [Dabt](/en/projects/dabt/): `dabt add pdf`.
 Or download the ready made version from the [releases page](https://github.com/bilarabiya/naskh/releases). It is for 64 bit Intel and AMD computers, and runs on any Linux distribution.
 
 ```sh
-tar xzf naskh-0.2.0-x86_64.tar.gz
+tar xzf naskh-0.2.1-x86_64.tar.gz
 mkdir -p ~/.local/bin
 cp naskh/naskh ~/.local/bin/
 ```

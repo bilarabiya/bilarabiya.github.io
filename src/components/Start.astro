@@ -1,0 +1,36 @@
+---
+interface Props {
+  lang?: 'ar' | 'en';
+}
+const { lang = 'ar' } = Astro.props;
+const en = lang === 'en';
+const systems = [
+  { id: 'ubuntu', name: en ? 'Ubuntu and Debian' : 'أوبنتو ودبيان', first: 'sudo apt install pipx git' },
+  { id: 'fedora', name: en ? 'Fedora' : 'فيدورا', first: 'sudo dnf install pipx git' },
+  { id: 'arch', name: en ? 'Arch' : 'آرتش', first: 'sudo pacman -S python-pipx git' },
+];
+const rest = 'pipx ensurepath &&\npipx install git+https://github.com/bilarabiya/dabt';
+---
+
+<section class="start" id="start">
+  <div>
+    <h2>{en ? 'Start with one program' : 'ابدأ من هنا'}</h2>
+    {en ? (
+      <p><a href="/en/projects/dabt/">Dabt</a> checks Arabic on your Linux computer, repairs it after asking you, and adds the rest of our programs if you want them. One command puts everything back.</p>
+    ) : (
+      <p><a href="/projects/dabt/">ضبط</a> يفحص العربية على جهازك إن كان يعمل بلينكس، ويصلحها بعد أن يسألك، ويضيف ما تريد من بقية برامجنا. ويعيد كل شيء كما كان بأمر واحد.</p>
+    )}
+  </div>
+  <div>
+    <fieldset>
+      <legend>{en ? 'Your system' : 'نظامك'}</legend>
+      {systems.map((s, n) => <label><input type="radio" name="system" value={s.id} checked={n === 0} /><span>{s.name}</span></label>)}
+    </fieldset>
+    {systems.map((s) => <div class="steps" data-system={s.id}><pre dir="ltr" tabindex="0">{`${s.first} &&\n${rest}`}</pre></div>)}
+    {en ? <p>Then open a new terminal window and type <code>dabt --en</code>.</p> : <p>ثم افتح نافذة طرفية جديدة واكتب <code>dabt</code>.</p>}
+  </div>
+</section>
+
+<script>
+  import '../copy';
+</script>
