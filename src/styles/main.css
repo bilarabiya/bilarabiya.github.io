@@ -65,7 +65,6 @@ ul { list-style: none; padding: 0; }
 footer .logo { --under: var(--deep); --dot: #9a6820; width: 4rem; height: 4rem; }
 footer .home { margin-bottom: 0.75rem; }
 .tools { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2rem); }
-[dir='ltr'] .top nav { column-gap: clamp(0.9rem, 1.9vw, 2rem); }
 .top nav { display: flex; flex-wrap: wrap; gap: clamp(1rem, 4vw, 2rem); font-size: 1.0625rem; }
 
 .rule { display: block; width: min(26rem, 78vw); margin-inline: auto; color: var(--gold); overflow: visible; }
@@ -138,9 +137,9 @@ input[aria-invalid='true'] { border-color: var(--wrong); }
   .list li:last-child:nth-child(odd) .name { margin-top: 0; }
 }
 
-.hero .go { margin-top: 1.75rem; }
-.hero .button { background: var(--gold-deep); color: #1d2b2f; }
-.hero .button:hover { background: var(--on-deep); }
+.cover .go { margin-top: 1.75rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1rem; }
+.cover .go .button { background: var(--gold-deep); color: #1d2b2f; border: 1px solid var(--gold-deep); }
+.cover .go .button:hover { background: var(--on-deep); border-color: var(--on-deep); color: #1d2b2f; }
 .start { width: min(100% - 2.5rem, var(--wide)); margin: 4.5rem auto 0; display: grid; grid-template-columns: 1fr 1.7fr; gap: 1.5rem 3.5rem; scroll-margin-top: 2rem; }
 .start > div { min-width: 0; }
 .start h2 { font: 400 2.5rem/1.7 var(--hand); }
@@ -276,8 +275,24 @@ input[aria-invalid='true'] { border-color: var(--wrong); }
 
 #links { inset: auto; margin: 0; padding: 0; border: 0; width: auto; height: auto; overflow: visible; background: none; color: inherit; }
 @media (min-width: 40.01rem) { #links { position: static; display: flex; } }
-#menu, #links .head, #links .foot, #links .rules p, #links small, #links .small { display: none; }
-#links .rules { display: contents; }
+#menu, #links .head, #links .foot, .group > p { display: none; }
+.group { position: relative; }
+.group > button { display: flex; align-items: center; gap: 0.45rem; border: 0; border-bottom: 2px solid transparent; background: none; color: inherit; font: inherit; padding: 0.2rem 0; cursor: pointer; }
+.group > button:hover, .group > button[aria-expanded='true'] { color: var(--link); }
+.group > button.on { border-color: var(--gold); }
+.group > button svg { width: 0.7rem; }
+.group > button[aria-expanded='true'] svg { rotate: 180deg; }
+.direct { display: contents; }
+.cover:has(.group > [aria-expanded='true']) { z-index: 5; }
+@media (min-width: 40.01rem) {
+  .group > ul { display: none; position: absolute; top: calc(100% + 0.6rem); inset-inline-start: -1.25rem; width: max-content; padding: 0.5rem 0; background: #192426; border: 1px solid var(--edge); border-top: 2px solid var(--gold); box-shadow: 0 1rem 2rem rgb(0 0 0 / 0.35); }
+  .group > [aria-expanded='true'] ~ ul { display: grid; }
+  .group > ul.short { grid-template-columns: 1fr 1fr; }
+  .group li a { display: block; padding: 0.4rem 1.25rem; border: 0; }
+  .group li a:hover, .group li a:focus-visible { background: rgb(211 165 92 / 0.12); }
+  .group li small { display: block; color: var(--soft); font-size: 0.95rem; line-height: 1.6; }
+  .group li a[aria-current] { color: var(--gold); }
+}
 #theme, #menu, .close { place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
 #menu svg, .close svg { width: 1.6rem; height: 1.6rem; }
 #theme { display: grid; }
@@ -610,18 +625,17 @@ footer { background: var(--deep); color: var(--on-deep); font-size: 1.0625rem; }
   }
   #links:popover-open { display: flex; flex-flow: column; gap: 0; }
   #links::backdrop { background: rgb(8 13 14 / 0.6); }
-  #links .head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; }
+  #links .head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.25rem; }
   #links .close { display: grid; margin-inline-end: -0.6rem; }
-  #links .to { position: relative; display: block; padding-block: 0.4rem 0.55rem; border-bottom: 1px solid var(--hair); font: 400 1.625rem/1.5 var(--hand); }
-  #links .to small { display: block; font: 400 1rem/1.5 var(--text); color: var(--soft); }
   #links [aria-current] { color: var(--gold); }
-  @media (max-height: 46rem) { #links .to small { display: none; } }
-  #links .to[aria-current]::before { content: ''; position: absolute; inset-block: 0.6rem; inset-inline-start: -1.25rem; width: 3px; background: var(--gold); }
-  :lang(en) #links .to { font: 600 1.25rem/1.6 var(--text); }
-  #links .rules { display: grid; grid-template-columns: 1fr 1fr; padding-block: 0.75rem; }
-  #links .rules p { display: block; grid-column: 1 / -1; font-size: 1rem; color: var(--soft); }
-  #links .rules a { padding-block: 0.3rem; border: 0; font-size: 1.125rem; }
-  #links .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; position: sticky; bottom: -1.5rem; margin-top: auto; padding-block: 1.25rem 1.5rem; margin-bottom: -1.5rem; background: #192426; }
+  .group > button, .group small { display: none; }
+  .group > p { display: block; font: 400 1.375rem/1.5 var(--hand); color: var(--gold); }
+  :lang(en) .group > p { font: 600 1.0625rem/1.8 var(--text); }
+  .group, #links .direct { padding-block: 0.25rem 0.35rem; border-bottom: 1px solid var(--hair); }
+  .group ul, #links .direct { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+  #links .group a, #links .direct a { display: block; padding-block: 0.2rem; border: 0; font-size: 1.0625rem; line-height: 1.7; white-space: nowrap; }
+  :lang(en) #links .group a { font-size: 1rem; }
+  #links .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; position: sticky; bottom: -1.5rem; margin-top: auto; padding-block: 0.9rem 1rem; margin-bottom: -1.5rem; background: #192426; }
   #links .foot a { padding-block: 0.4rem; border: 0; }
   #links .foot .button { flex: 1 0 100%; padding-inline: 0.5rem; font-size: 1.0625rem; background: var(--gold); color: #1d2b2f; text-align: center; }
   html:has(#links:popover-open) { overflow: hidden; }

@@ -41,6 +41,7 @@ const slug = project.data.repo.split('/').pop();
     <h1 class={/^[a-z]/i.test(project.data.name) ? 'latin' : undefined} lang="ar"><bdi>{project.data.name}</bdi></h1>
     <Rule />
     <p>{line}</p>
+    {project.data.online && <p class="go"><a class="button" href={`${en ? '/en' : ''}${project.data.online}`}>{en ? 'Use it now in your browser' : 'استعمله الآن في متصفحك'}</a></p>}
   </header>
 
   <article class="project">

@@ -15,30 +15,53 @@ const en = path.startsWith('/en/');
 const site = en ? 'Bilarabiya' : 'بالعربية';
 const full = title ? `${title} | ${site}` : site;
 const url = new URL(Astro.url.pathname, Astro.site);
-const links = en ? [
-  { to: '/en/', text: 'Programs', hint: 'Free programs you can install', small: true },
-  { to: '/en/compare/', text: 'Compared', hint: 'Our programs beside others' },
-  { to: '/en/irab/', text: 'Grammar', hint: 'Sentences explained word by word' },
+interface Way { to: string; text: string; hint?: string }
+const groups: { name: string; ways: Way[] }[] = en ? [
+  { name: 'Tools', ways: [
+    { to: '/en/naskh/', text: 'Text from a PDF', hint: 'Correct Arabic text, in your browser' },
+    { to: '/en/reference/copy/#try', text: 'Check pasted text', hint: 'Finds letters broken by copying' },
+    { to: '/en/reference/spell/#try', text: 'Check spelling', hint: 'Marks mistakes in a sentence' },
+    { to: '/en/reference/sort/#try', text: 'Sort a list', hint: 'Names in Arabic order' },
+    { to: '/en/reference/number/#try', text: 'Numbers, dates', hint: 'As each Arab country writes them' },
+  ] },
+  { name: 'Programs', ways: [
+    { to: '/en/', text: 'All programs', hint: 'Free, for your computer' },
+    { to: '/en/projects/dabt/', text: 'Dabt', hint: 'Start here on Linux' },
+    { to: '/en/compare/', text: 'Compared', hint: 'Our programs beside others' },
+  ] },
+  { name: 'Rules', ways: [
+    { to: '/en/reference/search/', text: 'Searching' },
+    { to: '/en/reference/copy/', text: 'Copying' },
+    { to: '/en/reference/join/', text: 'Joining' },
+    { to: '/en/reference/direction/', text: 'Direction' },
+    { to: '/en/reference/sort/', text: 'Sorting' },
+    { to: '/en/reference/number/', text: 'Numbers' },
+    { to: '/en/reference/type/', text: 'Typing' },
+    { to: '/en/reference/spell/', text: 'Spelling' },
+  ] },
 ] : [
-  { to: '/about/', text: 'الفكرة', hint: 'لماذا بدأنا وكيف نعمل' },
-  { to: '/projects/', text: 'المشاريع', hint: 'برامج حرة تثبّتها على جهازك' },
-  { to: '/compare/', text: 'المقارنات', hint: 'برامجنا وغيرها أمام النص نفسه' },
-  { to: '/reference/', text: 'المرجع', hint: 'قواعد العربية على الحاسوب' },
-  { to: '/irab/', text: 'الإعراب', hint: 'جمل مُعرَبة تحكم عليها بنفسك' },
-  { to: '/research/', text: 'الأبحاث', hint: 'أين تنكسر العربية ولماذا' },
-  { to: '/contribute/', text: 'شارك', hint: 'أبلغ عن مشكلة أو ساعدنا' },
+  { name: 'أدوات', ways: [
+    { to: '/naskh/', text: 'نص من ملف PDF', hint: 'سليما، وفي متصفحك' },
+    { to: '/reference/copy/#try', text: 'فحص نص منسوخ', hint: 'يكشف ما أفسده النسخ' },
+    { to: '/reference/spell/#try', text: 'تدقيق جملة', hint: 'يبيّن أخطاء الإملاء وصوابها' },
+    { to: '/reference/sort/#try', text: 'ترتيب قائمة', hint: 'أسماء مرتّبة بقواعد العربية' },
+    { to: '/reference/number/#try', text: 'أعداد وتواريخ', hint: 'كما تُكتب في كل بلد عربي' },
+  ] },
+  { name: 'برامج', ways: [
+    { to: '/projects/', text: 'كل المشاريع', hint: 'برامج حرة لجهازك' },
+    { to: '/projects/dabt/', text: 'ضبط', hint: 'ابدأ به على لينكس' },
+    { to: '/compare/', text: 'المقارنات', hint: 'برامجنا أمام غيرها' },
+  ] },
+  { name: 'تعلّم', ways: [
+    { to: '/reference/', text: 'المرجع', hint: 'قواعد العربية على الحاسوب' },
+    { to: '/research/', text: 'الأبحاث', hint: 'أين تنكسر العربية ولماذا' },
+    { to: '/irab/', text: 'الإعراب', hint: 'جمل مُعرَبة تحكم عليها بنفسك' },
+  ] },
 ];
-const rules = en ? [
-  { to: '/en/reference/search/', text: 'Searching' },
-  { to: '/en/reference/copy/', text: 'Copying' },
-  { to: '/en/reference/join/', text: 'Joining' },
-  { to: '/en/reference/direction/', text: 'Direction' },
-  { to: '/en/reference/sort/', text: 'Sorting' },
-  { to: '/en/reference/number/', text: 'Numbers' },
-  { to: '/en/reference/type/', text: 'Typing' },
-  { to: '/en/reference/spell/', text: 'Spelling' },
-] : [];
-const here = (to: string) => ((to === '/en/' ? path === to || path.startsWith('/en/projects/') : path.startsWith(to)) ? 'page' : undefined);
+const plain: Way[] = en ? [{ to: '/en/irab/', text: 'Grammar' }] : [{ to: '/about/', text: 'الفكرة' }, { to: '/contribute/', text: 'شارك' }];
+const fits = (to: string) => (to === '/en/' ? path === to || path.startsWith('/en/projects/') : path.startsWith(to));
+const best = [...groups.flatMap((g) => g.ways), ...plain].map((w) => w.to).filter(fits).sort((a, b) => b.length - a.length)[0];
+const here = (to: string) => (to === best ? 'page' : undefined);
 ---
 
 <!doctype html>
@@ -56,6 +79,7 @@ const here = (to: string) => ((to === '/en/' ? path === to || path.startsWith('/
     </script>
     <title>{full}</title>
     <meta name="description" content={description} />
+    <noscript><style is:inline>.group:focus-within > ul, .group:hover > ul { display: grid !important; }</style></noscript>
     <link rel="canonical" href={url} />
     {other && <link rel="alternate" hreflang={en ? 'ar' : 'en'} href={new URL(other, Astro.site)} />}
     {other && <link rel="alternate" hreflang={en ? 'en' : 'ar'} href={url} />}
@@ -84,8 +108,18 @@ const here = (to: string) => ((to === '/en/' ? path === to || path.startsWith('/
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
           </button>
         </div>
-        {links.map((l) => <a class:list={['to', 'small' in l && 'small']} href={l.to} aria-current={here(l.to)}>{l.text}<small>{l.hint}</small></a>)}
-        {rules.length > 0 && <div class="rules"><p>Rules for Arabic in software</p>{rules.map((l) => <a href={l.to} aria-current={here(l.to)}>{l.text}</a>)}</div>}
+        {groups.map((g, i) => (
+          <div class="group">
+            <button type="button" aria-expanded="false" aria-controls={`ways${i}`} class:list={{ on: g.ways.some((w) => here(w.to)) }}>
+              {g.name}<svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l4 4 4-4" /></svg>
+            </button>
+            <p>{g.name}</p>
+            <ul id={`ways${i}`} class:list={{ short: !g.ways[0].hint }}>
+              {g.ways.map((w) => <li><a href={w.to} aria-current={here(w.to)}>{w.text}{w.hint && <small>{w.hint}</small>}</a></li>)}
+            </ul>
+          </div>
+        ))}
+        <div class="direct">{plain.map((w) => <a href={w.to} aria-current={here(w.to)}>{w.text}</a>)}</div>
         <div class="foot">
           <a class="button" href={en ? '/en/#start' : '/#start'}>{en ? 'Fix Arabic on your computer' : 'أصلح العربية على جهازك'}</a>
           <a href="https://github.com/bilarabiya">GitHub</a>
@@ -114,6 +148,7 @@ const here = (to: string) => ((to === '/en/' ? path === to || path.startsWith('/
           <h2>Browse</h2>
           <ul>
             <li><a href="/en/">Programs</a></li>
+            <li><a href="/en/naskh/">Text from a PDF file</a></li>
             <li><a href="/en/reference/search/">Reference</a></li>
           </ul>
         </nav>
@@ -141,6 +176,7 @@ const here = (to: string) => ((to === '/en/' ? path === to || path.startsWith('/
           <h2>تصفح</h2>
           <ul>
             <li><a href="/projects/">المشاريع</a></li>
+            <li><a href="/naskh/">استخراج نص PDF</a></li>
             <li><a href="/compare/">المقارنات</a></li>
             <li><a href="/reference/">المرجع</a></li>
             <li><a href="/irab/">الإعراب</a></li>
@@ -186,7 +222,27 @@ const here = (to: string) => ((to === '/en/' ? path === to || path.startsWith('/
       show();
       const links = document.querySelector<HTMLElement>('#links')!;
       links.addEventListener('click', (event) => {
-        if ((event.target as Element).closest('a') && links.matches(':popover-open')) links.hidePopover();
+        if (!(event.target as Element).closest('a')) return;
+        fold();
+        if (links.matches(':popover-open')) links.hidePopover();
+      });
+      const names = [...links.querySelectorAll<HTMLButtonElement>('.group > button')];
+      const fold = (but?: HTMLButtonElement) => names.forEach((b) => b !== but && b.setAttribute('aria-expanded', 'false'));
+      for (const name of names) {
+        name.addEventListener('click', () => {
+          fold(name);
+          name.setAttribute('aria-expanded', String(name.getAttribute('aria-expanded') !== 'true'));
+        });
+        name.parentElement!.addEventListener('focusout', (event) => {
+          if (event.relatedTarget && !name.parentElement!.contains(event.relatedTarget as Node)) name.setAttribute('aria-expanded', 'false');
+        });
+      }
+      document.addEventListener('click', (event) => (event.target as Element).closest('.group') || fold());
+      document.addEventListener('keydown', (event) => {
+        const open = event.key === 'Escape' && names.find((b) => b.getAttribute('aria-expanded') === 'true');
+        if (!open) return;
+        if (open.parentElement!.contains(document.activeElement)) open.focus();
+        fold();
       });
     </script>
   </body>

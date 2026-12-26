@@ -22,6 +22,7 @@ const projects = defineCollection({
         basis: z.string().optional(),
         research: z.array(z.string()).default([]),
         clip: z.string(),
+        online: z.string().optional(),
         alt: z.string(),
       }),
       z.object({

@@ -8,8 +8,6 @@ alt: A page copied from Chrome pastes as scattered letters in LibreOffice, then 
 
 Some Arabic PDF files never give correct text, whichever reader you open them in, because the mistake is stored in the file. Naskh (نسخ, "copying", and the name of the script most Arabic books are set in) takes the file and writes out its correct text, to put in a document, search, or hear with a screen reader. It all runs on your computer, and your file is sent to nobody.
 
-**[Try it now in your browser](/en/naskh/)**, with nothing to install.
-
 ![The page as Chrome shows it, with every word correct](../../../assets/naskh-page.png)
 
 *The page as you see it*
@@ -64,7 +62,7 @@ On Linux one command does it with [Dabt](/en/projects/dabt/): `dabt add pdf`.
 Or download the ready made version from the [releases page](https://github.com/bilarabiya/naskh/releases). It is for 64 bit Intel and AMD computers, and runs on any Linux distribution.
 
 ```sh
-tar xzf naskh-0.2.2-x86_64.tar.gz
+tar xzf naskh-0.2.3-x86_64.tar.gz
 mkdir -p ~/.local/bin
 cp naskh/naskh ~/.local/bin/
 ```
