@@ -11,13 +11,13 @@ import { home, levels, repo, topics } from '../../reference/topics';
     <p>ما الصواب في العربية على الحاسوب، وكيف تعرف أن برنامجك عليه.</p>
   </header>
 
-  <div class="prose long">
+  <div class="prose long broad">
     <p>
       القواعد موجودة، لكنها متفرقة في وثائق إنجليزية كُتبت للمختصين، وفي أدلة تقول «ادعم العربية» ولا تقول ما النتيجة الصحيحة. هنا نجمعها:
       كل قاعدة بلغة واضحة، وسببها، ومصدرها، ومثال صحيح وآخر خطأ، وحالات يُختبر بها أي برنامج نفسه.
     </p>
     <p>
-      ليس هذا معيارا رسميا. المعايير تصدر عن <a href="https://www.unicode.org/">يونيكود</a> و<a href="https://www.w3.org/TR/alreq/">W3C</a>
+      ليس هذا معيارا رسميا. المعايير تصدر عن <a href="https://www.unicode.org/">يونيكود</a> و<a href="https://www.w3.org/TR/alreq/">W3C</a>{' '}
       وغيرهما، ونحن نشير إليها في كل موضع. وحيث لا تجيب نقول إن الجواب اختيارنا.
     </p>
 
@@ -26,7 +26,10 @@ import { home, levels, repo, topics } from '../../reference/topics';
       {Object.values(topics).map((t) => (
         <div>
           <dt><a href={home(t.id, 'ar')}>{t.title.ar}</a></dt>
-          <dd>{t.line.ar} {t.laws.length} قاعدة. {t.english && <a href={home(t.id, 'en')} lang="en">English</a>}</dd>
+          <dd>
+            {t.line.ar} {t.laws.length} قاعدة.
+            <span class="to"><a href={`${home(t.id, 'ar')}use/#اختبر-برنامجك`}>اختبر برنامجك</a>{t.english && <a href={home(t.id, 'en')} lang="en" hreflang="en">English</a>}</span>
+          </dd>
         </div>
       ))}
     </dl>
@@ -39,7 +42,7 @@ import { home, levels, repo, topics } from '../../reference/topics';
 
     <h2>كيف تستعمله</h2>
     <p>
-      <strong>إن كنت تبني برنامجا</strong> فابدأ بالقواعد الأساسية، ثم شغّل الحالات عليه: <a href="/reference/search/use/#اختبر-برنامجك">طريقة البحث</a>، و<a href="/reference/copy/use/#اختبر-برنامجك">طريقة النسخ</a>، و<a href="/reference/join/use/#اختبر-برنامجك">طريقة الوصل</a>، و<a href="/reference/direction/use/#اختبر-برنامجك">طريقة الاتجاه</a>، و<a href="/reference/sort/use/#اختبر-برنامجك">طريقة الترتيب</a>، و<a href="/reference/number/use/#اختبر-برنامجك">طريقة الأرقام</a>، و<a href="/reference/type/use/#اختبر-برنامجك">طريقة الكتابة</a>، و<a href="/reference/spell/use/#اختبر-برنامجك">طريقة الإملاء</a>.
+      <strong>إن كنت تبني برنامجا</strong> فابدأ بالقواعد الأساسية، ثم شغّل الحالات عليه. والطريقة في «اختبر برنامجك» عند كل موضوع.
     </p>
     <p>
       <strong>وإن كنت تبلغ عن مشكلة</strong> في برنامج يستعمله الناس، فلكل قاعدة رابط ثابت تضعه في رسالتك، ومعه المصدر الذي يُحتجّ به.

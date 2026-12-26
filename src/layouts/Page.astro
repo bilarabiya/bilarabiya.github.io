@@ -16,7 +16,19 @@ const site = en ? 'Bilarabiya' : 'بالعربية';
 const full = title ? `${title} | ${site}` : site;
 const url = new URL(Astro.url.pathname, Astro.site);
 const links = en ? [
-  { to: '/en/compare/', text: 'Compared' },
+  { to: '/en/', text: 'Programs', hint: 'Free programs you can install', small: true },
+  { to: '/en/compare/', text: 'Compared', hint: 'Our programs beside others' },
+  { to: '/en/irab/', text: 'Grammar', hint: 'Sentences explained word by word' },
+] : [
+  { to: '/about/', text: 'الفكرة', hint: 'لماذا بدأنا وكيف نعمل' },
+  { to: '/projects/', text: 'المشاريع', hint: 'برامج حرة تثبّتها على جهازك' },
+  { to: '/compare/', text: 'المقارنات', hint: 'برامجنا وغيرها أمام النص نفسه' },
+  { to: '/reference/', text: 'المرجع', hint: 'قواعد العربية على الحاسوب' },
+  { to: '/irab/', text: 'الإعراب', hint: 'جمل مُعرَبة تحكم عليها بنفسك' },
+  { to: '/research/', text: 'الأبحاث', hint: 'أين تنكسر العربية ولماذا' },
+  { to: '/contribute/', text: 'شارك', hint: 'أبلغ عن مشكلة أو ساعدنا' },
+];
+const rules = en ? [
   { to: '/en/reference/search/', text: 'Searching' },
   { to: '/en/reference/copy/', text: 'Copying' },
   { to: '/en/reference/join/', text: 'Joining' },
@@ -25,17 +37,8 @@ const links = en ? [
   { to: '/en/reference/number/', text: 'Numbers' },
   { to: '/en/reference/type/', text: 'Typing' },
   { to: '/en/reference/spell/', text: 'Spelling' },
-  { to: '/en/irab/', text: 'Grammar' },
-  { to: 'https://github.com/bilarabiya', text: 'GitHub' },
-] : [
-  { to: '/about/', text: 'الفكرة' },
-  { to: '/projects/', text: 'المشاريع' },
-  { to: '/compare/', text: 'المقارنات' },
-  { to: '/reference/', text: 'المرجع' },
-  { to: '/irab/', text: 'الإعراب' },
-  { to: '/research/', text: 'الأبحاث' },
-  { to: '/contribute/', text: 'شارك' },
-];
+] : [];
+const here = (to: string) => ((to === '/en/' ? path === to || path.startsWith('/en/projects/') : path.startsWith(to)) ? 'page' : undefined);
 ---
 
 <!doctype html>
@@ -75,10 +78,19 @@ const links = en ? [
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="one" d="M4 8.500h16" /><path class="two" d="M4 15.500h16" /></svg>
       </button>
       <nav id="links" popover aria-label={en ? 'Main' : 'التنقل'}>
-        <button class="close" type="button" popovertarget="links" popovertargetaction="hide" aria-label={en ? 'Close the menu' : 'أغلق القائمة'}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-        </button>
-        {links.map((l) => <a href={l.to} aria-current={path.startsWith(l.to) ? 'page' : undefined}>{l.text}</a>)}
+        <div class="head">
+          <a class="home" href={en ? '/en/' : '/'} aria-label={en ? 'Bilarabiya, home page' : 'بالعربية، الصفحة الأولى'}><Logo /></a>
+          <button class="close" type="button" popovertarget="links" popovertargetaction="hide" aria-label={en ? 'Close the menu' : 'أغلق القائمة'}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+        {links.map((l) => <a class:list={['to', 'small' in l && 'small']} href={l.to} aria-current={here(l.to)}>{l.text}<small>{l.hint}</small></a>)}
+        {rules.length > 0 && <div class="rules"><p>Rules for Arabic in software</p>{rules.map((l) => <a href={l.to} aria-current={here(l.to)}>{l.text}</a>)}</div>}
+        <div class="foot">
+          <a class="button" href={en ? '/en/#start' : '/#start'}>{en ? 'Fix Arabic on your computer' : 'أصلح العربية على جهازك'}</a>
+          <a href="https://github.com/bilarabiya">GitHub</a>
+          <a href={other ?? (en ? '/' : '/en/')} lang={en ? 'ar' : 'en'} hreflang={en ? 'ar' : 'en'}>{en ? 'العربية' : 'English'}</a>
+        </div>
       </nav>
       <button id="theme" type="button" aria-label={en ? 'Dark theme' : 'المظهر الداكن'} title={en ? 'Light or dark' : 'فاتح أو داكن'} aria-pressed="false">
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500Z" /></svg>
@@ -129,7 +141,9 @@ const links = en ? [
           <h2>تصفح</h2>
           <ul>
             <li><a href="/projects/">المشاريع</a></li>
+            <li><a href="/compare/">المقارنات</a></li>
             <li><a href="/reference/">المرجع</a></li>
+            <li><a href="/irab/">الإعراب</a></li>
             <li><a href="/research/">الأبحاث</a></li>
           </ul>
         </nav>
@@ -139,6 +153,7 @@ const links = en ? [
             <li><a href="/contribute/?kind=problem#form">أبلغ عن مشكلة</a></li>
             <li><a href="/contribute/?kind=idea#form">اقترح</a></li>
             <li><a href="https://github.com/bilarabiya">GitHub</a></li>
+            <li><a href={other ?? '/en/'} lang="en" hreflang="en">English</a></li>
           </ul>
         </nav>
       </div>
@@ -169,6 +184,10 @@ const links = en ? [
       });
       system.addEventListener('change', show);
       show();
+      const links = document.querySelector<HTMLElement>('#links')!;
+      links.addEventListener('click', (event) => {
+        if ((event.target as Element).closest('a') && links.matches(':popover-open')) links.hidePopover();
+      });
     </script>
   </body>
 </html>

@@ -3,50 +3,143 @@ import Page from '../../../layouts/Page.astro';
 import Rule from '../../../components/Rule.astro';
 import IrabNav from '../../../components/IrabNav.astro';
 import { data } from '../../../irab/data';
-import type { Sentence } from '../../../irab/shared';
 
-const line = (s: Sentence) => s.w.map((w) => w.w + (w.g ? '' : ' ')).join('').trim();
+const SIZE = 12;
+const roles: [string, string[]][] = [
+  ['المبتدأ والخبر', ['مبتدأ', 'مبتدأ مؤخر', 'مبتدأ ثان', 'خبر']],
+  ['الفاعل', ['فاعل']],
+  ['نائب الفاعل', ['نائب فاعل']],
+  ['المفعول به', ['مفعول به', 'مفعول به ثان']],
+  ['المفعول المطلق', ['مفعول مطلق', 'نائب عن المفعول المطلق']],
+  ['المفعول لأجله', ['مفعول لأجله']],
+  ['كان وأخواتها', ['اسم كان', 'خبر كان']],
+  ['إن وأخواتها', ['اسم إن', 'خبر إن']],
+  ['الظرف', ['ظرف زمان', 'ظرف مكان']],
+  ['الحال', ['حال']],
+  ['التمييز', ['تمييز']],
+  ['المستثنى', ['مستثنى', 'منصوب على الاستثناء']],
+  ['النعت', ['نعت']],
+  ['العطف', ['معطوف']],
+  ['البدل', ['بدل']],
+];
+const having = (kinds: string[]) => data.sentences.filter((s) => s.w.some((w) => w.i && kinds.includes(w.k!))).length;
+const shown = roles.map(([name, kinds]) => ({ name, kinds, count: having(kinds) })).filter((r) => r.count);
 ---
 
 <Page title="جمل الإعراب" description="كل الجمل التي أعربناها، بموقع كل كلمة وعلامتها.">
   <header class="title" slot="cover">
     <h1>كل الجمل</h1>
     <Rule />
-    <p>افتح أي جملة لترى إعرابها كاملا.</p>
+    <p>اختر جملة لترى إعرابها كاملا.</p>
   </header>
   <IrabNav />
-  <section class="irab every">
-    <p><label for="find">ابحث في الجمل</label> <input id="find" type="search" autocomplete="off" /> <small data-found aria-live="polite"></small></p>
-    {data.sentences.map((s) => (
-      <details id={`s${s.n}`}>
-        <summary>{line(s)}</summary>
-        <dl>{s.w.filter((w) => w.i).map((w) => <div data-w={w.q && w.i}><dt>{w.s}</dt><dd>{w.x}{w.n && `. ${w.n}`}{w.d && <small>ترددنا هنا: {w.d}</small>}</dd></div>)}</dl>
-        <p><a href={`/irab/?sentence=${s.n}`}>احكم على كلمات هذه الجملة</a></p>
-      </details>
-    ))}
+  <section class="irab every" data-size={SIZE}>
+    <form role="search">
+      <p>
+        <label for="find">كلمة في الجملة</label>
+        <input id="find" type="search" autocomplete="off" enterkeyhint="search" />
+      </p>
+      <p>
+        <label for="role">فيها من الإعراب</label>
+        <select id="role">
+          <option value="">أي شيء</option>
+          {shown.map((r) => <option value={r.kinds.join('|')}>{r.name} ({r.count})</option>)}
+        </select>
+      </p>
+    </form>
+    <p class="soft" data-found aria-live="polite">{data.sentences.length} جملة</p>
+    <div class="all">
+      {data.sentences.map((s, i) => (
+        <details id={`s${s.n}`} name="sentence" hidden={i >= SIZE}>
+          <summary><span>{s.w.map((w) => <Fragment>{w.i ? <span data-k={w.k}>{w.w}</span> : w.w}{w.g ? '' : ' '}</Fragment>)}</span></summary>
+          <dl>{s.w.filter((w) => w.i).map((w) => <div data-w={w.q && w.i} data-k={w.k}><dt>{w.s}</dt><dd>{w.x}{w.n && `. ${w.n}`}{w.d && <small>ترددنا هنا: {w.d}</small>}</dd></div>)}</dl>
+          <p><a href={`/irab/?sentence=${s.n}`}>احكم على كلمات هذه الجملة</a></p>
+        </details>
+      ))}
+    </div>
+    <nav class="pager" aria-label="صفحات الجمل" hidden>
+      <button type="button" data-go="-1">السابق</button>
+      <span data-page></span>
+      <button type="button" data-go="1">التالي</button>
+    </nav>
+    <noscript><style is:inline>.irab.every .all details[hidden] { display: block !important; } .every form { display: none; }</style></noscript>
   </section>
 </Page>
 
 <script>
-  import { results } from '../../../irab/shared';
+  import { count, results } from '../../../irab/shared';
 
-  const root = document.querySelector('.every')!;
+  const root = document.querySelector<HTMLElement>('.every')!;
+  const size = Number(root.dataset.size);
   const all = [...root.querySelectorAll('details')];
-  const plain = (t: string) => t.normalize('NFKC').replace(/[\u064b-\u0652\u0670\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+  const find = root.querySelector<HTMLInputElement>('#find')!;
+  const role = root.querySelector<HTMLSelectElement>('#role')!;
+  const pager = root.querySelector<HTMLElement>('.pager')!;
+  const [back, on] = pager.querySelectorAll('button');
+  const plain = (t: string) => t.normalize('NFKC').replace(/[\u064b-\u0652\u0670\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ');
   const text = all.map((d) => plain(d.querySelector('summary')!.textContent!));
-  root.querySelector<HTMLInputElement>('#find')!.addEventListener('input', (e) => {
-    const q = plain((e.target as HTMLInputElement).value.trim());
-    let n = 0;
-    all.forEach((d, i) => {
-      d.hidden = !text[i].includes(q);
-      if (!d.hidden) n++;
-    });
-    root.querySelector('[data-found]')!.textContent = q ? (n ? `الجمل التي وجدناها: ${n}` : 'لا جملة فيها هذا.') : '';
+  const kinds = all.map((d) => new Set([...d.querySelectorAll<HTMLElement>('dl [data-k]')].map((w) => w.dataset.k!)));
+  let page = 0;
+  let fit = all;
+
+  const choose = () => {
+    const q = plain(find.value.trim());
+    const wanted = role.value ? role.value.split('|') : [];
+    fit = all.filter((_, i) => text[i].includes(q) && (!wanted.length || wanted.some((k) => kinds[i].has(k))));
+    for (const w of root.querySelectorAll<HTMLElement>('[data-k]')) w.classList.toggle('sought', wanted.includes(w.dataset.k!));
+  };
+  const show = () => {
+    const pages = Math.max(1, Math.ceil(fit.length / size));
+    page = Math.min(Math.max(page, 0), pages - 1);
+    const now = new Set(fit.slice(page * size, (page + 1) * size));
+    for (const d of all) {
+      d.hidden = !now.has(d);
+      if (d.hidden) d.open = false;
+    }
+    root.querySelector('[data-found]')!.textContent = fit.length ? count(fit.length, 'جملة واحدة', 'جملتان', 'جمل', 'جملة') : 'لا جملة بهذا الاختيار. جرّب كلمة أقصر، أو اختر «أي شيء».';
+    pager.hidden = pages < 2;
+    pager.querySelector('[data-page]')!.textContent = `صفحة ${page + 1} من ${pages}`;
+    back.disabled = page === 0;
+    on.disabled = page === pages - 1;
+  };
+  const keep = () => {
+    const url = new URL(location.href);
+    for (const [name, value] of [['q', find.value.trim()], ['role', role.value], ['page', page ? String(page + 1) : '']]) value ? url.searchParams.set(name, value) : url.searchParams.delete(name);
+    url.hash = '';
+    history.replaceState(null, '', url);
+  };
+  const again = () => { page = 0; choose(); show(); keep(); };
+  find.addEventListener('input', again);
+  role.addEventListener('change', again);
+  root.querySelector('form')!.addEventListener('submit', (event) => event.preventDefault());
+  pager.addEventListener('click', (event) => {
+    const go = (event.target as HTMLElement).closest<HTMLElement>('[data-go]');
+    if (!go) return;
+    page += Number(go.dataset.go);
+    show();
+    keep();
+    root.scrollIntoView();
+    fit[page * size].querySelector('summary')!.focus({ preventScroll: true });
   });
   const open = () => {
-    const d = location.hash && document.querySelector<HTMLDetailsElement>(`details${CSS.escape(location.hash).replace('\\#', '#')}`);
-    if (d) d.open = true;
+    const d = all.find((x) => `#${x.id}` === location.hash);
+    if (!d) return;
+    if (!fit.includes(d)) {
+      find.value = role.value = '';
+      choose();
+    }
+    page = Math.floor(fit.indexOf(d) / size);
+    show();
+    d.open = true;
+    d.scrollIntoView();
   };
+  const given = new URLSearchParams(location.search);
+  find.value = given.get('q') ?? '';
+  role.value = given.get('role') ?? '';
+  if (role.selectedIndex < 0) role.value = '';
+  page = (Number(given.get('page')) || 1) - 1;
+  choose();
+  show();
   open();
   addEventListener('hashchange', open);
   results().then((r) => {
@@ -58,14 +151,34 @@ const line = (s: Sentence) => s.w.map((w) => w.w + (w.g ? '' : ' ')).join('').tr
 </script>
 
 <style is:global>
-  .every input { max-width: 100%; width: 20rem; }
+  .every { scroll-margin-top: 0; }
+  .every form { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1rem 1.5rem; }
+  .every form label { display: block; color: var(--soft); font-size: 1.0625rem; }
+  .every form :is(input, select) { width: 100%; height: 3.25rem; margin: 0; }
+  .every > [data-found] { margin-block: 1.25rem 0.5rem; }
   .every details { border-top: 1px solid var(--hair); }
-  .every summary { cursor: pointer; padding-block: 0.6rem; font-size: 1.25rem; }
+  .every .all { border-bottom: 1px solid var(--hair); }
+  .every summary { display: flex; align-items: baseline; justify-content: space-between; gap: 1.25rem; cursor: pointer; padding-block: 0.7rem; font-size: 1.25rem; line-height: 1.9; list-style: none; }
+  .every summary::-webkit-details-marker { display: none; }
+  .every summary::after { content: ''; flex: none; width: 0.55rem; height: 0.55rem; margin-inline-end: 0.35rem; border: solid var(--edge); border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -0.25rem; }
+  .every details[open] summary::after { rotate: 225deg; translate: 0 0.1rem; border-color: var(--gold); }
   .every summary:hover { color: var(--link); }
+  .every summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .every details[open] summary { font-weight: 600; }
+  .every .sought, .every .sought dt { color: var(--link); }
+  .every summary .sought { text-decoration: underline 2px var(--gold); text-underline-offset: 0.45em; }
   .every dl { padding-inline: 1.25rem; background: var(--raised); }
-  .every dl div { display: grid; grid-template-columns: 8rem 1fr; gap: 0 1.25rem; padding-block: 0.35rem; border-bottom: 1px solid var(--hair); }
+  .every dl div { display: grid; grid-template-columns: 8rem 1fr; gap: 0 1.25rem; padding-block: 0.35rem; }
+  .every dl div + div { border-top: 1px solid var(--hair); }
   .every dt { font-weight: 600; font-size: 1.25rem; }
   .every dd small { display: block; }
   .every details > p { padding-block: 0.6rem 1.25rem; }
-  @media (max-width: 34rem) { .every dl div { grid-template-columns: 1fr; } }
+  .pager { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; }
+  .pager button { font: inherit; padding: 0.15rem 1.5rem; color: var(--ink); background: none; border: 1px solid var(--edge); border-radius: 3px; cursor: pointer; }
+  .pager button:hover:enabled { color: var(--link); border-color: var(--gold); }
+  .pager button:disabled { opacity: 0.4; cursor: default; }
+  @media (max-width: 34rem) {
+    .every form { grid-template-columns: 1fr; gap: 0.75rem; }
+    .every dl div { grid-template-columns: 1fr; }
+  }
 </style>
