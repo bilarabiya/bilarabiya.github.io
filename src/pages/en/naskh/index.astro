@@ -1,0 +1,26 @@
+---
+import Page from '../../../layouts/Page.astro';
+import Rule from '../../../components/Rule.astro';
+import Naskh from '../../../components/Naskh.astro';
+---
+
+<Page title="Arabic text from a PDF file" description="Give it a PDF file and get its correct Arabic text, in your browser, with the file sent nowhere." other="/naskh/">
+  <header class="title" slot="cover">
+    <h1 lang="ar">نسخ</h1>
+    <Rule />
+    <p>Give Naskh a PDF file, and get its correct Arabic text</p>
+  </header>
+  <Naskh lang="en" />
+  <div class="prose long">
+    <h2>When do you need it?</h2>
+    <p>When you copy from a PDF file and paste scattered or reversed letters, or search it for a word you can see and find nothing. The page is sound, but the list stored behind it is wrong. Naskh does not rely on that list alone. It looks at the drawing of the letters, and at the words. <a href="/en/projects/naskh/">How it works, and how often it is right</a></p>
+    <h2>Before you rely on the text</h2>
+    <ol>
+      <li>Check whatever cannot be wrong, numbers first. We doubt the coloured words, and may miss a mistake elsewhere.</li>
+      <li>It does not read scanned pages. For those we made <a href="/en/projects/kashf/">Kashf</a>, which runs on Linux.</li>
+      <li>It does not keep the layout of tables, and footnotes or columns may come out in a different order.</li>
+      <li>Long books take seconds, and more on a phone. On Linux <a href="/en/projects/naskh/">the same program</a> reads them faster from the terminal.</li>
+    </ol>
+    <p>Did a public file come out wrong? <a href="https://github.com/bilarabiya/naskh/issues">Send us its link</a> and the page number.</p>
+  </div>
+</Page>

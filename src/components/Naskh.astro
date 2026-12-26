@@ -1,0 +1,235 @@
+---
+interface Props {
+  lang: 'ar' | 'en';
+}
+const { lang } = Astro.props;
+const say = {
+  ar: {
+    pick: 'اختر ملف PDF', drop: 'أو اسحبه إلى هذه الصفحة', kept: 'يُقرأ ملفك داخل متصفحك، ولا يُرسل إلى أي مكان.', first: 'في المرة الأولى يُنزَّل البرنامج، وحجمه 7 ميغابايت.',
+    example: 'ليس عندك ملف الآن؟ جرّب مثالا', named: 'مثال', stop: 'أوقف',
+    load: 'يُنزَّل البرنامج', pages: 'يقرأ الصفحات', shapes: 'يتعرّف على أشكال الحروف', write: 'يكتب النص', of: 'من',
+    locked: 'هذا الملف مقفل بكلمة سر. افتحه بقارئك واحفظ منه نسخة بلا كلمة سر، ثم أعد المحاولة.', broken: 'هذا ليس ملف PDF سليما. جرّب أن تنزّله من جديد.',
+    failed: 'لم يكتمل العمل. قد يكون الملف أكبر من ذاكرة المتصفح، والبرنامج نفسه على لينكس يقرأ الملفات الكبيرة.', offline: 'لم يُنزَّل البرنامج. تأكد من اتصالك بالشبكة ثم أعد المحاولة.', old: 'متصفحك أقدم مما يحتاج إليه البرنامج. حدّثه ثم أعد المحاولة.',
+    scan: 'لا نص في هذا الملف، ولعل صفحاته صُوَر.', bare: 'صفحات بلا نص، ولعلها صُوَر:', kashf: 'كشف يقرأ الصفحات المصورة', kashfTo: '/projects/kashf/',
+    page: 'صفحة', doubt: 'كلمات نشك فيها، وهي الملونة:', sure: 'لم نشك في أي كلمة.', marks: 'ضع [؟] بعد الكلمات المشكوك فيها', copy: 'انسخ النص', copied: 'نُسخ', uncopied: 'تعذّر النسخ', save: 'نزّله ملفا نصيا', text: 'النص',
+    script: 'تحتاج هذه الصفحة إلى JavaScript.',
+  },
+  en: {
+    pick: 'Choose a PDF file', drop: 'or drop it on this page', kept: 'Your file is read inside your browser and sent nowhere.', first: 'The first time, the program is downloaded. It is 7 MB.',
+    example: 'No file at hand? Try an example', named: 'example', stop: 'Stop',
+    load: 'Downloading the program', pages: 'Reading pages', shapes: 'Recognising the letter shapes', write: 'Writing the text', of: 'of',
+    locked: 'This file is locked with a password. Open it in your reader, save a copy without the password, then try again.', broken: 'This is not a whole PDF file. Try downloading it again.',
+    failed: 'The work did not finish. The file may be too big for the memory of your browser. The same program on Linux reads big files.', offline: 'The program could not be downloaded. Check your connection, then try again.', old: 'Your browser is older than the program needs. Update it, then try again.',
+    scan: 'There is no text in this file. Its pages are probably pictures.', bare: 'Pages without text, probably pictures:', kashf: 'Kashf reads scanned pages', kashfTo: '/en/projects/kashf/',
+    page: 'Page', doubt: 'Words we doubt, shown in colour:', sure: 'We doubted no word.', marks: 'Put [؟] after doubtful words', copy: 'Copy the text', copied: 'Copied', uncopied: 'Could not copy', save: 'Download as a text file', text: 'The text',
+    script: 'This page needs JavaScript.',
+  },
+}[lang];
+---
+
+<section class="reader" data-say={JSON.stringify(say)}>
+  <label class="drop">
+    <input type="file" accept="application/pdf,.pdf" />
+    <span class="button">{say.pick}</span>
+    <span>{say.drop}</span>
+    <small>{say.kept} {say.first}</small>
+  </label>
+  <p class="try"><button type="button" data-try>{say.example}</button></p>
+  <div class="work" hidden>
+    <p><bdi data-name></bdi> <button type="button" data-stop>{say.stop}</button></p>
+    <progress max="1" value="0" aria-label={say.pages}></progress>
+    <p class="soft" data-stage></p>
+  </div>
+  <p class="told" role="status"></p>
+  <div class="found" hidden>
+    <h2 tabindex="-1"><bdi data-title></bdi></h2>
+    <p class="soft" data-doubts></p>
+    <p class="soft" data-bare hidden><span></span> <a href={say.kashfTo}>{say.kashf}</a></p>
+    <p class="actions">
+      <button class="button" type="button" data-copy>{say.copy}</button>
+      <a data-save href="#">{say.save}</a>
+      <label data-marks><input type="checkbox" checked /> {say.marks}</label>
+    </p>
+    <div class="text" lang="ar" dir="rtl" tabindex="0" role="region" aria-label={say.text}></div>
+  </div>
+  <noscript><p>{say.script}</p></noscript>
+</section>
+
+<script>
+  import { load } from '../naskh/load';
+
+  const root = document.querySelector<HTMLElement>('.reader')!;
+  const say = JSON.parse(root.dataset.say!) as Record<string, string>;
+  const get = <T extends HTMLElement>(what: string) => root.querySelector<T>(what)!;
+  const [input, work, told, found, bar, stage, box] = [
+    get<HTMLInputElement>('.drop input'), get('.work'), get('.told'), get('.found'), get<HTMLProgressElement>('progress'), get('[data-stage]'), get('.text'),
+  ];
+  const marks = get<HTMLInputElement>('[data-marks] input');
+  const save = get<HTMLAnchorElement>('[data-save]');
+  const copy = get<HTMLButtonElement>('[data-copy]');
+  const DOUBT = '[؟]';
+  let worker: Worker | undefined;
+  let turn = 0;
+  let name = '';
+  let text = '';
+
+  const show = (part: number, line: string) => {
+    bar.value = part;
+    stage.textContent = line;
+  };
+  const rest = (line = '') => {
+    worker?.terminate();
+    worker = undefined;
+    work.hidden = true;
+    told.textContent = line;
+  };
+  const chosen = () => (marks.checked ? text : text.replaceAll(DOUBT, ''));
+  const renew = () => {
+    URL.revokeObjectURL(save.href);
+    save.href = URL.createObjectURL(new Blob([chosen()], { type: 'text/plain;charset=utf-8' }));
+    save.download = `${name}.txt`;
+  };
+  const written = (page: string, number: number) => {
+    const part = document.createElement('section');
+    const title = document.createElement('h3');
+    const body = document.createElement('div');
+    title.textContent = `${say.page} ${number}`;
+    title.lang = document.documentElement.lang;
+    let at = 0;
+    for (const word of page.matchAll(/(\S+?)\[؟\]/g)) {
+      const mark = document.createElement('mark');
+      mark.textContent = word[1];
+      body.append(page.slice(at, word.index), mark);
+      at = word.index + word[0].length;
+    }
+    body.append(page.slice(at));
+    part.append(title, body);
+    return part;
+  };
+  const finish = (state: number, all: string) => {
+    if (state) return rest([say.locked, say.broken, say.failed][state - 1]);
+    const pages = all.split('\f').map((page, i) => ({ page, number: i + 1 }));
+    const full = pages.filter((p) => p.page.trim());
+    const bare = pages.filter((p) => !p.page.trim()).map((p) => p.number);
+    rest();
+    const none = get('[data-bare]');
+    none.hidden = !bare.length;
+    none.firstElementChild!.textContent = full.length ? `${say.bare} ${bare.join(lang === 'ar' ? '، ' : ', ')}.` : say.scan;
+    text = full.map((p) => p.page).join('\n\n') + '\n';
+    const doubts = text.split(DOUBT).length - 1;
+    get('[data-title]').textContent = name;
+    get('[data-doubts]').textContent = !full.length ? '' : doubts ? `${say.doubt} ${doubts.toLocaleString('en')}.` : say.sure;
+    get('[data-marks]').hidden = !doubts;
+    get('.found .actions').hidden = box.hidden = !full.length;
+    box.replaceChildren(...full.map((p) => written(p.page, p.number)));
+    box.classList.toggle('one', pages.length === 1);
+    box.scrollTop = 0;
+    renew();
+    found.hidden = false;
+    get('.found h2').focus({ preventScroll: true });
+    found.scrollIntoView();
+  };
+  const lang = document.documentElement.lang;
+  const read = async (title: string, take: () => Promise<ArrayBuffer>) => {
+    const mine = ++turn;
+    rest();
+    name = title.replace(/\.pdf$/i, '');
+    found.hidden = true;
+    work.hidden = false;
+    get('[data-name]').textContent = name;
+    show(0, say.load);
+    work.scrollIntoView({ block: 'nearest' });
+    if (!('DecompressionStream' in window) || !('WebAssembly' in window)) return rest(say.old);
+    let module: WebAssembly.Module;
+    let bytes: ArrayBuffer;
+    try {
+      [module, bytes] = await Promise.all([load((part) => mine === turn && show(part, `${say.load}: ${Math.round(part * 100)}%`)), take()]);
+    } catch (error) {
+      if (mine === turn) rest(error instanceof WebAssembly.CompileError ? say.old : say.offline);
+      return;
+    }
+    if (mine !== turn) return;
+    show(0, say.pages);
+    worker = new Worker(new URL('../naskh/worker.ts', import.meta.url), { type: 'module' });
+    worker.onerror = () => mine === turn && rest(say.failed);
+    worker.onmessage = ({ data }) => {
+      if (mine !== turn) return;
+      if ('state' in data) return finish(data.state, data.text);
+      const part = data.done / data.all;
+      if (data.stage === 0) show(part * 0.35, `${say.pages}: ${data.done} ${say.of} ${data.all}`);
+      else if (part < 1) show(0.35 + part * 0.4, `${say.shapes}: ${Math.round(part * 100)}%`);
+      else show(0.8, say.write);
+    };
+    worker.postMessage({ module, bytes }, [bytes]);
+  };
+  const open = (file?: File | null) => file && read(file.name, () => file.arrayBuffer());
+
+  input.addEventListener('change', () => {
+    open(input.files?.[0]);
+    input.value = '';
+  });
+  get('[data-try]').addEventListener('click', () => read(say.named, () => fetch('/naskh/example.pdf').then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error())))));
+  get('[data-stop]').addEventListener('click', () => {
+    turn++;
+    rest();
+    input.focus();
+  });
+  const over = (on: boolean) => root.classList.toggle('over', on);
+  addEventListener('dragover', (event) => {
+    if (!event.dataTransfer?.types.includes('Files')) return;
+    event.preventDefault();
+    over(true);
+  });
+  addEventListener('dragleave', (event) => event.relatedTarget || over(false));
+  addEventListener('drop', (event) => {
+    if (!event.dataTransfer?.types.includes('Files')) return;
+    event.preventDefault();
+    over(false);
+    open(event.dataTransfer.files[0]);
+  });
+  marks.addEventListener('change', renew);
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(chosen());
+      copy.textContent = say.copied;
+    } catch {
+      copy.textContent = say.uncopied;
+    }
+    setTimeout(() => (copy.textContent = say.copy), 1600);
+  });
+</script>
+
+<style is:global>
+  .reader { width: min(100% - 2.5rem, 52rem); margin: 2.5rem auto 0; }
+  .reader [hidden] { display: none !important; }
+  .reader .soft { color: var(--soft); font-size: 1.0625rem; }
+  .drop { position: relative; display: grid; justify-items: center; gap: 0.6rem; padding: 2.75rem 1.25rem 2.25rem; border: 2px dashed var(--edge); text-align: center; cursor: pointer; }
+  .drop:hover, .reader.over .drop { border-color: var(--gold); background: var(--raised); }
+  .drop:focus-within { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .drop small { margin-top: 0.75rem; max-width: 34rem; font-size: 1.0625rem; color: var(--soft); text-wrap: balance; }
+  .reader :is(.try, .work) button { border: 0; background: none; padding: 0.35rem 0; font: inherit; color: var(--link); text-decoration: underline; cursor: pointer; }
+  .try { margin-top: 0.75rem; text-align: center; }
+  .work { margin-top: 1.25rem; scroll-margin-block: 2rem; }
+  .work p:first-child { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; }
+  .work bdi, .found h2 { overflow-wrap: anywhere; }
+  .work progress { display: block; appearance: none; width: 100%; height: 0.5rem; border: 0; background: var(--raised); }
+  .work progress::-webkit-progress-bar { background: var(--raised); }
+  .work progress::-webkit-progress-value { background: var(--gold); }
+  .work progress::-moz-progress-bar { background: var(--gold); }
+  .told:not(:empty) { margin-top: 1.25rem; padding: 0.9rem 1.25rem; background: var(--raised); }
+  .found { margin-top: 2.25rem; scroll-margin-top: 1.5rem; }
+  .found h2 { font: 600 1.5rem/1.7 var(--text); }
+  .found h2:focus { outline: 0; }
+  .found .actions { margin-block: 1rem; }
+  .found .actions label { margin-inline-start: auto; cursor: pointer; font-size: 1.0625rem; }
+  .found .actions input { width: auto; accent-color: var(--gold); }
+  .found .text { max-height: min(40rem, 75vh); overflow-y: auto; padding: 1rem 1.5rem 1.5rem; background: var(--raised); }
+  .found .text:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .found .text section + section { margin-top: 1.5rem; border-top: 1px solid var(--edge); padding-top: 0.75rem; }
+  .found .text h3 { font: 400 1rem/1.8 var(--text); color: var(--soft); }
+  .found .text.one h3 { display: none; }
+  .found .text div { font-size: 1.25rem; line-height: 2; white-space: pre-wrap; unicode-bidi: plaintext; text-align: start; overflow-wrap: anywhere; }
+  .found mark { background: none; color: var(--link); text-decoration: underline dotted var(--gold); text-underline-offset: 0.4em; }
+  @media (max-width: 40rem) { .found .actions label { margin-inline-start: 0; } .found .text { padding-inline: 1rem; } }
+</style>

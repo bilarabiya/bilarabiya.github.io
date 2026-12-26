@@ -15,10 +15,12 @@ const rest = 'pipx ensurepath &&\npipx install git+https://github.com/bilarabiya
 <section class="start" id="start">
   <div>
     <h2>{en ? 'Start with one program' : 'ابدأ من هنا'}</h2>
-    {en ? (
+    {en ? (<>
       <p><a href="/en/projects/dabt/">Dabt</a> checks Arabic on your Linux computer, repairs it after asking you, and adds the rest of our programs if you want them. One command puts everything back.</p>
-    ) : (
+      <p>Not on Linux? <a href="/en/naskh/">Get the Arabic text out of a PDF file</a> in your browser, on any computer.</p></>
+    ) : (<>
       <p><a href="/projects/dabt/">ضبط</a> يفحص العربية على جهازك إن كان يعمل بلينكس، ويصلحها بعد أن يسألك، ويضيف ما تريد من بقية برامجنا. ويعيد كل شيء كما كان بأمر واحد.</p>
+      <p>لست على لينكس؟ <a href="/naskh/">استخرج النص العربي من ملف PDF</a> في متصفحك، على أي حاسوب.</p></>
     )}
   </div>
   <div>

@@ -1,12 +1,14 @@
 ---
 title: Naskh, Arabic text from PDF files
 line: Correct Arabic text out of PDF files
-works: Linux, from the terminal
+works: Any modern browser, and Linux from the terminal
 license: GPL 3 or later
 alt: A page copied from Chrome pastes as scattered letters in LibreOffice, then Naskh extracts its text and it pastes correctly
 ---
 
 Some Arabic PDF files never give correct text, whichever reader you open them in, because the mistake is stored in the file. Naskh (نسخ, "copying", and the name of the script most Arabic books are set in) takes the file and writes out its correct text, to put in a document, search, or hear with a screen reader. It all runs on your computer, and your file is sent to nobody.
+
+**[Try it now in your browser](/en/naskh/)**, with nothing to install.
 
 ![The page as Chrome shows it, with every word correct](../../../assets/naskh-page.png)
 
@@ -55,6 +57,8 @@ Files from other publishers have no correct text to measure against, so we read 
 
 ## Installing
 
+The [browser page](/en/naskh/) needs no installing, and gives the same text as the program: we tried both on 84 files and found no difference. The program is faster, and suits many files.
+
 On Linux one command does it with [Dabt](/en/projects/dabt/): `dabt add pdf`.
 
 Or download the ready made version from the [releases page](https://github.com/bilarabiya/naskh/releases). It is for 64 bit Intel and AMD computers, and runs on any Linux distribution.
@@ -78,7 +82,7 @@ It puts `[؟]` after each word it doubts so that you can check it, as in the pic
 1. It does not read scanned pages, and tells you their numbers. For those we made [Kashf](/en/projects/kashf/).
 2. The marks miss most of the mistakes that remain, and may fall on a correct word. Check whatever cannot be wrong, numbers first.
 3. It does not keep the layout of tables, and footnotes or side by side columns may come out in a different order.
-4. We have not tried it with Persian or Urdu, or on anything but Linux.
+4. We have not tried it with Persian or Urdu. We tried the browser page in Chromium and Firefox on Linux, and not on a real phone yet.
 
 If searching inside your reader is all that troubles you, see [poppler-arabic](/en/projects/poppler-arabic/). It repairs the reader itself, for files that are sound.
 
